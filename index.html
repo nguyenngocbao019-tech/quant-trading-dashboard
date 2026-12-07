@@ -104,7 +104,7 @@
 
     .grid-main {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: 1.55fr 1fr;
       gap: 8px;
       padding: 8px;
       flex: 1;
@@ -138,7 +138,7 @@
 
     canvas {
       width: 100%;
-      height: 240px;
+      height: 290px;
       display: block;
       background: #070b11;
       border-radius: 4px;
@@ -196,7 +196,7 @@
     th { color: var(--dim); font-size: 10px; }
 
     .table-wrap {
-      max-height: 190px;
+      max-height: 185px;
       overflow-y: auto;
     }
 
@@ -227,11 +227,10 @@
   </header>
 
   <main class="grid-main">
-    <!-- CỘT TRÁI: ĐỒ HỌA ĐỘNG + VỊ THẾ + LỊCH SỬ -->
     <div class="col-stack">
       <section class="panel">
         <div class="panel-head">
-          <span>LUỒNG ĐỒ HỌA & GIÁ ĐỘNG (60 FPS)</span>
+          <span>3D TORUS & LUỒNG ĐỒ HỌA ĐỘNG (60 FPS)</span>
           <span id="activePairBadge" class="amber">BTC-PERP</span>
         </div>
 
@@ -302,7 +301,6 @@
       </section>
     </div>
 
-    <!-- CỘT PHẢI: BẢNG ĐẶT LỆNH GIAO DỊCH + NHẬT KÝ -->
     <div class="col-stack">
       <section class="panel">
         <div class="panel-head">
@@ -369,9 +367,9 @@
     };
 
     const priceSeries = {
-      'BTC-PERP': Array.from({ length: 80 }, () => 94250 + (Math.random() - 0.5) * 400),
-      'ETH-PERP': Array.from({ length: 80 }, () => 3420 + (Math.random() - 0.5) * 35),
-      'SOL-PERP': Array.from({ length: 80 }, () => 218.5 + (Math.random() - 0.5) * 4)
+      'BTC-PERP': Array.from({ length: 60 }, () => 94250 + (Math.random() - 0.5) * 400),
+      'ETH-PERP': Array.from({ length: 60 }, () => 3420 + (Math.random() - 0.5) * 35),
+      'SOL-PERP': Array.from({ length: 60 }, () => 218.5 + (Math.random() - 0.5) * 4)
     };
 
     let balance = 100000;
@@ -534,21 +532,28 @@
       });
     }
 
-    // Cập nhật giá & chuyển động liên tục
     setInterval(() => {
       document.getElementById('utcClock').textContent = new Date().toISOString().substr(11, 8) + ' UTC';
       Object.keys(prices).forEach(k => {
         const vol = k === 'BTC-PERP' ? 140 : k === 'ETH-PERP' ? 12 : 1.2;
         prices[k] = Math.max(1, prices[k] + (Math.random() - 0.495) * vol);
         priceSeries[k].push(prices[k]);
-        if (priceSeries[k].length > 80) priceSeries[k].shift();
+        if (priceSeries[k].length > 60) priceSeries[k].shift();
       });
       updateUI();
     }, 650);
 
+    // HÌNH TRÒN 3D XOAY TRÒN + ĐỒ HỌA ĐỘNG
     const canvas = document.getElementById('motionCanvas');
     const ctx = canvas.getContext('2d');
-    let phase = 0;
+    let angle = 0;
+
+    const torusPoints = Array.from({ length: 650 }, () => ({
+      u: Math.random() * Math.PI * 2,
+      v: Math.random() * Math.PI * 2,
+      speed: 0.005 + Math.random() * 0.01,
+      spark: Math.random() > 0.94
+    }));
 
     function renderCanvas() {
       const rect = canvas.getBoundingClientRect();
@@ -556,52 +561,72 @@
       canvas.height = rect.height;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      phase += 0.03;
+      angle += 0.014;
+
+      const cx = canvas.width * 0.34;
+      const cy = canvas.height * 0.52;
+      const R = Math.min(canvas.width * 0.22, canvas.height * 0.28);
+      const r = R * 0.48;
+      const tilt = 0.55;
+
+      // Vẽ hình tròn xuyến 3D xoay tròn
+      torusPoints.forEach(p => {
+        p.u += p.speed;
+        const x3d = (R + r * Math.cos(p.v)) * Math.cos(p.u + angle);
+        const y3d = (R + r * Math.cos(p.v)) * Math.sin(p.u + angle);
+        const z3d = r * Math.sin(p.v);
+
+        const yRot = y3d * Math.cos(tilt) - z3d * Math.sin(tilt);
+        const zRot = y3d * Math.sin(tilt) + z3d * Math.cos(tilt);
+
+        const scale = 280 / (280 + zRot);
+        const px = cx + x3d * scale;
+        const py = cy + yRot * scale;
+
+        if (p.spark) {
+          ctx.fillStyle = '#ffb800';
+          ctx.beginPath();
+          ctx.arc(px, py, 2.2 * scale, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const alpha = Math.max(0.15, (scale - 0.55) * 0.95);
+          ctx.fillStyle = `rgba(185, 220, 255, ${alpha})`;
+          ctx.fillRect(px, py, 1.5 * scale, 1.5 * scale);
+        }
+      });
+
+      // Biểu đồ đường giá nhỏ bên phải
       const curPair = pairSelect.value;
       const series = priceSeries[curPair];
       const minV = Math.min(...series);
       const maxV = Math.max(...series);
       const span = Math.max(0.01, maxV - minV);
 
-      // Lưới nền động
-      ctx.strokeStyle = 'rgba(0, 210, 255, 0.08)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < canvas.width; x += 40) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
-        ctx.stroke();
-      }
+      const gx = canvas.width * 0.62;
+      const gw = canvas.width * 0.34;
+      const gy = 30;
+      const gh = canvas.height - 60;
 
-      // Đường giá động
+      ctx.strokeStyle = 'rgba(0, 210, 255, 0.14)';
+      ctx.strokeRect(gx, gy, gw, gh);
+
       ctx.strokeStyle = '#00f59b';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       series.forEach((val, idx) => {
-        const x = (idx / (series.length - 1)) * canvas.width;
-        const y = canvas.height - 24 - ((val - minV) / span) * (canvas.height - 48);
+        const x = gx + (idx / (series.length - 1)) * gw;
+        const y = gy + gh - ((val - minV) / span) * gh;
         idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       });
-      ctx.stroke();
-
-      // Sóng tín hiệu phụ
-      ctx.strokeStyle = 'rgba(0, 210, 255, 0.55)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      for (let x = 0; x <= canvas.width; x += 6) {
-        const y = canvas.height * 0.5 + Math.sin(x * 0.025 + phase * 2.2) * 18;
-        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-      }
       ctx.stroke();
 
       requestAnimationFrame(renderCanvas);
     }
 
     updateUI();
-    addLog('Hệ thống mô phỏng giao dịch đã khởi động.');
+    addLog('Đã khôi phục hình tròn 3D xoay tròn cùng trình giao dịch.');
     renderCanvas();
 
-    // Cài đặt ứng dụng từ Google Chrome
     let installPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
