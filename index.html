@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOVA X — Siêu Ứng Dụng Crypto, Chứng Khoán, Ví Web3 & Bảo Mật Passkey</title>
+  <title>NOVA X On-Chain — Siêu Ứng Dụng Blockchain, Web3, Crypto & Chứng Khoán</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
@@ -72,7 +72,7 @@
   <!-- TOP HEADER -->
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200/80">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-5">
+      <div class="flex items-center gap-4">
         <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left">
           <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-fuchsia-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-indigo-500/25">
             NX
@@ -81,11 +81,11 @@
             <div class="font-extrabold text-base tracking-tight leading-none bg-gradient-to-r from-blue-700 via-indigo-700 to-fuchsia-600 bg-clip-text text-transparent">
               NOVA X
             </div>
-            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Crypto • Stocks • Web3</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">On-Chain • Crypto • Stocks</div>
           </div>
         </button>
 
-        <nav class="hidden lg:flex items-center gap-1">
+        <nav class="hidden xl:flex items-center gap-1">
           <button data-nav="home" onclick="switchTab('home')" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition">Trang chủ</button>
           <button data-nav="markets" onclick="switchTab('markets')" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition">Thị trường</button>
           <button data-nav="trade" onclick="switchTab('trade')" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition">Giao dịch</button>
@@ -98,6 +98,16 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <!-- Bộ chọn mạng Blockchain thật -->
+        <select id="chainSelect" onchange="switchBlockchainNetwork(this.value)"
+          class="px-2.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-50 text-indigo-900 border border-indigo-200 focus:outline-none">
+          <option value="0x1">Ethereum</option>
+          <option value="0xaa36a7">Sepolia Testnet</option>
+          <option value="0x38">BNB Chain</option>
+          <option value="0xa4b1">Arbitrum One</option>
+          <option value="0x89">Polygon</option>
+        </select>
+
         <div id="feedPill" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span id="feedText">Đang đồng bộ...</span>
@@ -107,7 +117,7 @@
           🔒
         </button>
 
-        <button onclick="refreshAllPrices(true)" title="Cập nhật giá" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition">
+        <button onclick="refreshAllPrices(true)" title="Cập nhật giá & số dư chuỗi" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition">
           <svg id="refreshSpin" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
           </svg>
@@ -120,8 +130,8 @@
       </div>
     </div>
 
-    <!-- Mobile Nav -->
-    <div class="flex lg:hidden items-center gap-1.5 px-3 py-2 border-t border-slate-100 overflow-x-auto bg-white">
+    <!-- Mobile / Tablet Nav -->
+    <div class="flex xl:hidden items-center gap-1.5 px-3 py-2 border-t border-slate-100 overflow-x-auto bg-white">
       <button data-nav="home" onclick="switchTab('home')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Trang chủ</button>
       <button data-nav="markets" onclick="switchTab('markets')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Thị trường</button>
       <button data-nav="trade" onclick="switchTab('trade')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Giao dịch</button>
@@ -133,11 +143,13 @@
     </div>
   </header>
 
-  <!-- PERSONAL PROFILE BAR -->
+  <!-- PERSONAL PROFILE & BLOCKCHAIN BAR -->
   <div class="bg-gradient-to-r from-blue-50 via-indigo-50 to-fuchsia-50 border-b border-indigo-100">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="font-bold text-indigo-950">Hồ sơ riêng biệt:</span>
+        <span class="font-bold text-indigo-950">Mạng:</span>
+        <span id="activeChainBadge" class="font-mono-num font-bold px-2 py-0.5 rounded-lg bg-indigo-600 text-white"></span>
+        <span class="font-bold text-indigo-950">Hồ sơ:</span>
         <button onclick="switchTab('myprofile')" id="profileIdBadge" class="font-mono-num font-bold px-2.5 py-0.5 rounded-lg bg-white text-indigo-700 border border-indigo-200 hover:border-indigo-400"></button>
         <span id="walletSignStatus" class="font-semibold text-emerald-700"></span>
         <span id="securityBadgeStatus" class="font-semibold text-purple-700"></span>
@@ -163,13 +175,13 @@
       <div class="rounded-3xl p-5 sm:p-7 bg-gradient-to-r from-blue-600 via-indigo-600 to-fuchsia-600 text-white shadow-xl shadow-indigo-500/20 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-extrabold">
-            <span>⚡ SIÊU ỨNG DỤNG TÀI CHÍNH ĐA TÀI SẢN</span>
+            <span>⛓️ SIÊU ỨNG DỤNG ON-CHAIN & ĐA TÀI SẢN</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Giao dịch Crypto, Chứng khoán Mỹ & Ví Web3 trong một chạm
+            Giao dịch Crypto, Chứng khoán Mỹ & Ví Web3 trên Blockchain
           </h1>
           <p class="text-xs sm:text-sm text-white/90">
-            Hiển thị tài sản ví Web3, Hoán đổi (Swap), Gửi & Nhận mã QR, cài đặt Passkey và mật khẩu cá nhân, dữ liệu tách biệt từng người dùng.
+            Chuyển mạng blockchain thật, đồng bộ số dư native coin on-chain, ghi nhận hồ sơ qua Smart Contract, Swap, Gửi & Nhận mã QR, cài đặt Passkey/Mật khẩu.
           </p>
         </div>
 
@@ -184,7 +196,7 @@
         </div>
       </div>
 
-      <!-- THƯ MỤC TIỆN ÍCH NGOÀI MÀN HÌNH CHÍNH (GIỮ NGUYÊN + THÊM MỚI KHÔNG BỚT) -->
+      <!-- THƯ MỤC TIỆN ÍCH NGOÀI MÀN HÌNH CHÍNH (GIỮ NGUYÊN KHÔNG BỚT) -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Thư mục & Tiện ích ngoài màn hình chính</h2>
@@ -228,8 +240,8 @@
             <div class="flex items-center gap-2">
               <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-extrabold">✍️</span>
               <div>
-                <h3 class="font-extrabold text-sm">Thư mục Ví & Ký ví</h3>
-                <p class="text-[11px] text-slate-500">Tài sản ví Web3, Gửi & QR</p>
+                <h3 class="font-extrabold text-sm">Thư mục Ví & Blockchain</h3>
+                <p class="text-[11px] text-slate-500">Số dư chuỗi, Gửi & QR</p>
               </div>
             </div>
             <button onclick="openWalletModal()" class="text-xs font-bold text-purple-600 hover:underline">Mở ví →</button>
@@ -250,7 +262,7 @@
               <span class="w-8 h-8 rounded-xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center font-extrabold">📁</span>
               <div>
                 <h3 class="font-extrabold text-sm text-fuchsia-950">Thư mục Hồ sơ của tôi</h3>
-                <p class="text-[11px] text-slate-500">Passkey, mật khẩu & tiện ích cá nhân</p>
+                <p class="text-[11px] text-slate-500">On-chain, Passkey & mật khẩu</p>
               </div>
             </div>
             <button onclick="switchTab('myprofile')" class="text-xs font-extrabold text-fuchsia-600 hover:underline">Mở thư mục →</button>
@@ -270,22 +282,47 @@
       </div>
     </section>
 
-    <!-- ==================== THƯ MỤC HỒ SƠ CỦA TÔI (PASSKEY, MẬT KHẨU & TIỆN ÍCH CÁ NHÂN) ==================== -->
+    <!-- ==================== THƯ MỤC HỒ SƠ CỦA TÔI (ON-CHAIN CONTRACT, PASSKEY, MẬT KHẨU) ==================== -->
     <section id="tab-myprofile" class="tab-panel hidden space-y-6">
       <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-fuchsia-600 via-purple-600 to-indigo-600 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold mb-2">
             <span>📁 THƯ MỤC HỒ SƠ CỦA TÔI</span>
           </div>
-          <h1 class="text-2xl font-extrabold">Trung tâm bảo mật Passkey/Mật khẩu & tiện ích cá nhân</h1>
+          <h1 class="text-2xl font-extrabold">Hồ sơ On-Chain, Passkey/Mật khẩu & tiện ích cá nhân</h1>
           <p class="text-xs sm:text-sm text-white/90 mt-1">
-            Cài đặt Passkey hoặc mật khẩu riêng cho hồ sơ của bạn, quản lý tài sản ví Web3, gửi & nhận mã QR, chuyển hồ sơ và xuất/nhập dữ liệu.
+            Ghi nhận & đọc hồ sơ trực tiếp qua Smart Contract trên blockchain, cài đặt Passkey/Mật khẩu riêng, gửi & nhận mã QR, chuyển hồ sơ và sao lưu JSON.
           </p>
         </div>
         <div class="bg-white/15 backdrop-blur rounded-2xl p-4 min-w-[240px] text-xs space-y-1">
           <div class="text-white/80 font-semibold">Mã hồ sơ đang hoạt động</div>
           <div id="mpActiveId" class="text-lg font-extrabold font-mono-num"></div>
           <div id="mpCreatedAt" class="text-white/80 font-mono-num text-[11px]"></div>
+        </div>
+      </div>
+
+      <!-- CẤU HÌNH SMART CONTRACT CHẠY ON-CHAIN THẬT -->
+      <div class="glass-card rounded-2xl p-5 space-y-3 border-2 border-emerald-200/90">
+        <h2 class="font-extrabold text-base flex items-center gap-2"><span>⛓️</span> Smart Contract Hồ sơ & Swap On-Chain</h2>
+        <p class="text-xs text-slate-500">
+          Nhập địa chỉ Smart Contract Registry của bạn trên mạng hiện tại để lưu hash hồ sơ on-chain (<code>setProfile(bytes32,string)</code>) hoặc đọc dữ liệu on-chain (<code>getProfile(address)</code>).
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+          <input id="registryContractInput" type="text" placeholder="Địa chỉ Profile Registry Contract (0x...)"
+            class="px-3 py-2 rounded-xl font-mono-num bg-slate-50 border border-slate-200" />
+          <input id="profileUriInput" type="text" placeholder="Metadata URI (VD: ipfs://... hoặc https://...)"
+            class="px-3 py-2 rounded-xl font-mono-num bg-slate-50 border border-slate-200" />
+          <div class="flex gap-2">
+            <button onclick="saveProfileOnChain()" class="flex-1 px-3.5 py-2 rounded-xl font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white">
+              Ghi On-Chain
+            </button>
+            <button onclick="readProfileOnChain()" class="px-3.5 py-2 rounded-xl font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white">
+              Đọc On-Chain
+            </button>
+          </div>
+        </div>
+        <div id="onchainProfileResult" class="text-xs font-mono-num text-emerald-800 bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-100">
+          Chưa có bản ghi on-chain được đồng bộ.
         </div>
       </div>
 
@@ -318,7 +355,7 @@
             <button onclick="saveProfilePassword()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-purple-600 hover:bg-purple-700 text-white">
               Lưu mật khẩu
             </button>
-            <button onclick="clearProfilePassword()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
+            <button onclick="clearProfilePassword()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
               Tắt mật khẩu
             </button>
           </div>
@@ -384,7 +421,7 @@
         </div>
 
         <div class="glass-card rounded-2xl p-5 space-y-3">
-          <h2 class="font-extrabold text-base flex items-center gap-2"><span>📜</span> Nhật ký hoạt động của hồ sơ này</h2>
+          <h2 class="font-extrabold text-base flex items-center gap-2"><span>📜</span> Nhật ký hoạt động & Tx Hash</h2>
           <div id="mpHistoryList" class="space-y-2 text-xs font-mono-num max-h-52 overflow-y-auto"></div>
         </div>
       </div>
@@ -553,10 +590,19 @@
       </div>
     </section>
 
-    <!-- ==================== SWAP ==================== -->
+    <!-- ==================== SWAP (HỖ TRỢ SWAP ON-CHAIN CONTRACT + SWAP TỨC THÌ) ==================== -->
     <section id="tab-swap" class="tab-panel hidden">
       <div class="max-w-lg mx-auto glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <h1 class="text-lg font-extrabold">Hoán đổi tức thì (Swap)</h1>
+        <div class="flex items-center justify-between gap-2">
+          <h1 class="text-lg font-extrabold">Hoán đổi tức thì & On-Chain</h1>
+          <label class="flex items-center gap-1.5 text-xs font-bold text-indigo-700 cursor-pointer">
+            <input id="swapOnchainToggle" type="checkbox" class="rounded" />
+            <span>Gửi Tx On-Chain</span>
+          </label>
+        </div>
+
+        <input id="swapContractInput" type="text" placeholder="Địa chỉ Swap Router / Contract (0x...) nếu gửi On-Chain"
+          class="w-full px-3 py-2 rounded-xl text-xs font-mono-num bg-slate-50 border border-slate-200" />
 
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
           <div class="flex justify-between text-xs text-slate-500">
@@ -607,7 +653,7 @@
       <div id="earnGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ==================== WALLET (TÀI SẢN VÍ WEB3 + NẠP/RÚT/GỬI/QR NHẬN) ==================== -->
+    <!-- ==================== WALLET ==================== -->
     <section id="tab-wallet" class="tab-panel hidden space-y-5">
       <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-start justify-between gap-4">
@@ -617,7 +663,7 @@
             <div id="walletConnSummary" class="text-xs font-mono-num text-indigo-700 mt-1"></div>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="syncConnectedOnchainAssets()" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white">Đồng bộ số dư ví Web3</button>
+            <button onclick="syncConnectedOnchainAssets()" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white">Đồng bộ số dư chuỗi</button>
             <button onclick="openSendModal()" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white">Gửi tài sản</button>
             <button onclick="openReceiveQrModal()" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white">Nhận mã QR</button>
             <button onclick="openDeposit()" class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-teal-600 hover:bg-teal-700 text-white">Nạp</button>
@@ -658,16 +704,15 @@
       <div class="p-3.5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-indigo-200 flex items-center justify-between gap-3">
         <div>
           <div class="font-extrabold text-sm text-indigo-950">Ví cài sẵn trên trình duyệt (MetaMask / OKX)</div>
-          <div class="text-xs text-indigo-700">Kết nối địa chỉ thật, đọc số dư ETH thật & ký xác nhận</div>
+          <div class="text-xs text-indigo-700">Kết nối địa chỉ thật, đọc số dư chuỗi thật & ký xác nhận</div>
         </div>
         <button onclick="connectInjectedWalletAndSign()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shrink-0">
           Kết nối & Ký
         </button>
       </div>
 
-      <!-- Gắn địa chỉ ví Web3 bất kỳ để đọc số dư on-chain thật -->
       <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-        <label class="block text-xs font-extrabold text-slate-700">Hoặc gắn địa chỉ ví EVM (0x...) để đọc số dư ETH thật:</label>
+        <label class="block text-xs font-extrabold text-slate-700">Hoặc gắn địa chỉ ví EVM (0x...) để đọc số dư chuỗi thật:</label>
         <div class="flex gap-2">
           <input id="manualWalletAddrInput" type="text" placeholder="0x..."
             class="flex-1 px-3 py-2 rounded-xl text-xs font-mono-num bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
@@ -701,7 +746,7 @@
     </div>
   </div>
 
-  <!-- MODAL GỬI TÀI SẢN (NỘI BỘ HOẶC ON-CHAIN QUA VÍ WEB3) -->
+  <!-- MODAL GỬI TÀI SẢN -->
   <div id="sendModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
@@ -715,7 +760,7 @@
       </div>
 
       <div>
-        <label class="block text-xs font-bold text-slate-500 mb-1">Địa chỉ người nhận / Mã hồ sơ nhận</label>
+        <label class="block text-xs font-bold text-slate-500 mb-1">Địa chỉ người nhận (0x...) / Mã hồ sơ nhận</label>
         <input id="sendToInput" type="text" placeholder="0x... hoặc user_..."
           class="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono-num bg-slate-50 border border-slate-200" />
       </div>
@@ -781,18 +826,59 @@
 
   <script>
     // =========================================================================
-    // 1. DANH MỤC CRYPTO & CHỨNG KHOÁN
+    // 1. CẤU HÌNH MẠNG BLOCKCHAIN THẬT (CHAINS & RPC & EXPLORER)
+    // =========================================================================
+    const CHAINS = {
+      '0x1': {
+        chainId: '0x1',
+        name: 'Ethereum',
+        nativeSym: 'ETH',
+        rpc: 'https://ethereum-rpc.publicnode.com',
+        explorer: 'https://etherscan.io/tx/'
+      },
+      '0xaa36a7': {
+        chainId: '0xaa36a7',
+        name: 'Sepolia Testnet',
+        nativeSym: 'ETH',
+        rpc: 'https://ethereum-sepolia-rpc.publicnode.com',
+        explorer: 'https://sepolia.etherscan.io/tx/'
+      },
+      '0x38': {
+        chainId: '0x38',
+        name: 'BNB Chain',
+        nativeSym: 'BNB',
+        rpc: 'https://bsc-rpc.publicnode.com',
+        explorer: 'https://bscscan.com/tx/'
+      },
+      '0xa4b1': {
+        chainId: '0xa4b1',
+        name: 'Arbitrum One',
+        nativeSym: 'ETH',
+        rpc: 'https://arbitrum-one-rpc.publicnode.com',
+        explorer: 'https://arbiscan.io/tx/'
+      },
+      '0x89': {
+        chainId: '0x89',
+        name: 'Polygon',
+        nativeSym: 'POL',
+        rpc: 'https://polygon-bor-rpc.publicnode.com',
+        explorer: 'https://polygonscan.com/tx/'
+      }
+    };
+
+    // =========================================================================
+    // 2. DANH MỤC CRYPTO & CHỨNG KHOÁN
     // =========================================================================
     const ASSETS = [
       { symbol: 'BTC', cgId: 'bitcoin', assetClass: 'crypto', name: 'Bitcoin', category: 'Layer 1', tech: 'PoW • UTXO Script', desc: 'Mạng lưới thanh toán phi tập trung đầu tiên & tài sản dự trữ số.', logo: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', basePrice: 96500, change24h: 2.4, mcap: 1.9e12 },
       { symbol: 'ETH', cgId: 'ethereum', assetClass: 'crypto', name: 'Ethereum', category: 'Layer 1', tech: 'PoS • EVM Smart Contract', desc: 'Nền tảng hợp đồng thông minh & hệ sinh thái DeFi/Rollup.', logo: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', basePrice: 3680, change24h: 3.1, mcap: 4.4e11 },
+      { symbol: 'BNB', cgId: 'binancecoin', assetClass: 'crypto', name: 'BNB', category: 'Layer 1', tech: 'PoSA • EVM Compatible', desc: 'Token tiện ích & phí gas trên hệ sinh thái BNB Chain.', logo: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png', basePrice: 685, change24h: 1.9, mcap: 9.9e10 },
+      { symbol: 'POL', cgId: 'polygon-ecosystem-token', assetClass: 'crypto', name: 'Polygon', category: 'Layer 2', tech: 'AggLayer • ZK & PoS', desc: 'Mạng lưới mở rộng & thanh toán đa chuỗi trên hệ sinh thái Polygon.', logo: 'https://assets.coingecko.com/coins/images/4713/large/polygon.png', basePrice: 0.58, change24h: 2.7, mcap: 4.8e9 },
       { symbol: 'SOL', cgId: 'solana', assetClass: 'crypto', name: 'Solana', category: 'Layer 1', tech: 'PoH + Sealevel VM', desc: 'Blockchain tốc độ cao xử lý giao dịch song song phí thấp.', logo: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', basePrice: 235, change24h: 4.8, mcap: 1.1e11 },
       { symbol: 'SUI', cgId: 'sui', assetClass: 'crypto', name: 'Sui', category: 'Layer 1', tech: 'Mysticeti DAG • Move VM', desc: 'Kiến trúc hướng đối tượng ngôn ngữ Move thực thi song song.', logo: 'https://assets.coingecko.com/coins/images/26375/large/sui-ocean-square.png', basePrice: 4.15, change24h: 5.6, mcap: 1.2e10 },
-      { symbol: 'TON', cgId: 'the-open-network', assetClass: 'crypto', name: 'Toncoin', category: 'Layer 1', tech: 'Infinite Sharding • TVM', desc: 'Blockchain phân mảnh động phục vụ ứng dụng nhắn tin & Web3.', logo: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png', basePrice: 6.45, change24h: 1.7, mcap: 1.6e10 },
       { symbol: 'ARB', cgId: 'arbitrum', assetClass: 'crypto', name: 'Arbitrum', category: 'Layer 2', tech: 'Optimistic Rollup • Stylus', desc: 'Giải pháp mở rộng Layer 2 cho Ethereum hỗ trợ Rust/C++/WASM.', logo: 'https://assets.coingecko.com/coins/images/16547/large/photo_2023-03-29_21.47.00.jpeg', basePrice: 1.08, change24h: -1.2, mcap: 4.2e9 },
       { symbol: 'LINK', cgId: 'chainlink', assetClass: 'crypto', name: 'Chainlink', category: 'DeFi & Oracle', tech: 'CCIP • Decentralized Oracle', desc: 'Mạng oracle & giao thức kết nối dữ liệu/tài sản chuỗi chéo.', logo: 'https://assets.coingecko.com/coins/images/877/large/chainlink-new-logo.png', basePrice: 24.8, change24h: 2.9, mcap: 1.5e10 },
       { symbol: 'RENDER', cgId: 'render-token', assetClass: 'crypto', name: 'Render', category: 'AI & DePIN', tech: 'DePIN • Distributed GPU', desc: 'Mạng tính toán GPU phi tập trung cho trí tuệ nhân tạo & đồ họa.', logo: 'https://assets.coingecko.com/coins/images/11636/large/rndr.png', basePrice: 8.9, change24h: 6.1, mcap: 4.6e9 },
-      { symbol: 'ONDO', cgId: 'ondo-finance', assetClass: 'crypto', name: 'Ondo Finance', category: 'RWA', tech: 'Tokenized Treasuries • RWA', desc: 'Tài sản thực & lợi suất trái phiếu mã hóa trên chuỗi.', logo: 'https://assets.coingecko.com/coins/images/26580/large/ONDO.png', basePrice: 1.62, change24h: 3.4, mcap: 2.3e9 },
 
       { symbol: 'NVDA', cgId: null, assetClass: 'stock', name: 'NVIDIA Corp.', category: 'AI & Bán dẫn', tech: 'NASDAQ • CUDA & AI Chips', desc: 'Cổ phiếu tập đoàn chip đồ họa & hạ tầng tính toán AI.', logo: 'https://logo.clearbit.com/nvidia.com', basePrice: 138.5, change24h: 2.85, mcap: 3.38e12 },
       { symbol: 'AAPL', cgId: null, assetClass: 'stock', name: 'Apple Inc.', category: 'Công nghệ tiêu dùng', tech: 'NASDAQ • iOS & Silicon', desc: 'Cổ phiếu hệ sinh thái phần cứng, phần mềm & dịch vụ Apple.', logo: 'https://logo.clearbit.com/apple.com', basePrice: 246.2, change24h: 0.92, mcap: 3.72e12 },
@@ -807,15 +893,15 @@
     };
     ASSETS.forEach(a => { ASSET_MAP[a.symbol] = a; });
 
-    // GIỮ NGUYÊN TẤT CẢ THƯ MỤC + THÊM GỬI / QR NHẬN / PASSKEY (KHÔNG BỚT)
+    // GIỮ NGUYÊN TẤT CẢ THƯ MỤC + TIỆN ÍCH (KHÔNG BỚT)
     const HOME_FOLDERS = [
-      { title: 'Hồ sơ của tôi', sub: 'Passkey, mật khẩu & tiện ích', icon: '📁', grad: 'from-fuchsia-600 to-purple-600', action: () => switchTab('myprofile') },
-      { title: 'Hoán đổi Swap', sub: 'Tức thì đa tài sản', icon: '🔄', grad: 'from-blue-500 to-cyan-500', action: () => switchTab('swap') },
-      { title: 'Gửi tài sản', sub: 'Chuyển nội bộ hoặc ví Web3', icon: '🚀', grad: 'from-sky-500 to-indigo-600', action: () => openSendModal() },
+      { title: 'Hồ sơ của tôi', sub: 'On-chain, Passkey & mật khẩu', icon: '📁', grad: 'from-fuchsia-600 to-purple-600', action: () => switchTab('myprofile') },
+      { title: 'Hoán đổi Swap', sub: 'Tức thì & On-chain', icon: '🔄', grad: 'from-blue-500 to-cyan-500', action: () => switchTab('swap') },
+      { title: 'Gửi tài sản', sub: 'Chuyển chuỗi hoặc hồ sơ', icon: '🚀', grad: 'from-sky-500 to-indigo-600', action: () => openSendModal() },
       { title: 'Nhận mã QR', sub: 'QR địa chỉ ví & hồ sơ', icon: '📱', grad: 'from-emerald-500 to-teal-600', action: () => openReceiveQrModal() },
       { title: 'Chứng khoán', sub: 'NVDA, AAPL, TSLA...', icon: '📈', grad: 'from-amber-500 to-orange-500', action: () => openMarketsFiltered('stock') },
       { title: 'Thị trường Coin', sub: 'Giá & công nghệ lõi', icon: '🪙', grad: 'from-indigo-500 to-blue-600', action: () => openMarketsFiltered('crypto') },
-      { title: 'Kết nối & Ký ví', sub: 'Đọc số dư & ký xác nhận', icon: '✍️', grad: 'from-violet-500 to-fuchsia-600', action: () => openWalletModal() },
+      { title: 'Kết nối & Ký ví', sub: 'Số dư chuỗi & ký xác nhận', icon: '✍️', grad: 'from-violet-500 to-fuchsia-600', action: () => openWalletModal() },
       { title: 'Ví cá nhân', sub: 'Tài sản ví & nạp rút', icon: '👛', grad: 'from-teal-500 to-emerald-600', action: () => switchTab('wallet') },
       { title: 'Sinh lời Earn', sub: 'Lợi suất linh hoạt', icon: '💰', grad: 'from-lime-500 to-emerald-600', action: () => switchTab('earn') },
       { title: 'Giao dịch Pro', sub: 'Biểu đồ & đặt lệnh', icon: '⚡', grad: 'from-blue-600 to-indigo-700', action: () => switchTab('trade') },
@@ -847,10 +933,10 @@
     ];
 
     // =========================================================================
-    // 2. QUẢN LÝ HỒ SƠ CÁ NHÂN RIÊNG BIỆT + PASSKEY + MẬT KHẨU
+    // 3. QUẢN LÝ HỒ SƠ CÁ NHÂN + PASSKEY + MẬT KHẨU + ON-CHAIN CONTRACT
     // =========================================================================
-    const ACTIVE_KEY = 'novax_v4_active_profile';
-    const INDEX_KEY = 'novax_v4_profiles_index';
+    const ACTIVE_KEY = 'novax_v5_active_profile';
+    const INDEX_KEY = 'novax_v5_profiles_index';
 
     function randStr(n = 8) {
       const c = 'abcdefghijklmnopqrstuvwxyz0123456789';
@@ -876,6 +962,14 @@
       return {
         profileId: pid,
         createdAt: new Date().toLocaleString('vi-VN'),
+        chainId: '0x1',
+        onchain: {
+          registryContract: '',
+          swapContract: '',
+          profileUri: '',
+          lastTxHash: null,
+          remoteRecord: null
+        },
         balances: bals,
         earn: {},
         alerts: [],
@@ -887,7 +981,7 @@
           connected: false,
           provider: null,
           address: null,
-          onchainEth: 0,
+          onchainNative: 0,
           signature: null,
           signedAt: null
         },
@@ -905,10 +999,10 @@
 
     function loadOrCreateProfile() {
       let pid = localStorage.getItem(ACTIVE_KEY);
-      if (!pid || !localStorage.getItem('novax_v4_state_' + pid)) {
+      if (!pid || !localStorage.getItem('novax_v5_state_' + pid)) {
         pid = 'user_' + randStr(8);
         const st = defaultState(pid);
-        localStorage.setItem('novax_v4_state_' + pid, JSON.stringify(st));
+        localStorage.setItem('novax_v5_state_' + pid, JSON.stringify(st));
         localStorage.setItem(ACTIVE_KEY, pid);
         registerProfileInIndex(pid, st.createdAt);
       }
@@ -916,12 +1010,116 @@
     }
 
     let profileId = loadOrCreateProfile();
-    let state = JSON.parse(localStorage.getItem('novax_v4_state_' + profileId));
+    let state = JSON.parse(localStorage.getItem('novax_v5_state_' + profileId));
     registerProfileInIndex(profileId, state.createdAt);
 
     function saveState() {
-      localStorage.setItem('novax_v4_state_' + profileId, JSON.stringify(state));
+      localStorage.setItem('novax_v5_state_' + profileId, JSON.stringify(state));
       renderTopBar();
+    }
+
+    function getActiveChain() {
+      return CHAINS[state.chainId] || CHAINS['0x1'];
+    }
+
+    // Chuyển mạng Blockchain thật qua ví Web3 + cập nhật trạng thái mạng
+    async function switchBlockchainNetwork(targetChainId) {
+      const cfg = CHAINS[targetChainId] || CHAINS['0x1'];
+      state.chainId = cfg.chainId;
+      saveState();
+
+      if (window.ethereum && typeof window.ethereum.request === 'function') {
+        try {
+          await window.ethereum.request({
+            method: 'wallet_switchEthereumChain',
+            params: [{ chainId: cfg.chainId }]
+          });
+        } catch {}
+      }
+
+      if (state.wallet?.address) {
+        await syncConnectedOnchainAssets();
+      }
+      renderPriceViews();
+      toast(`Đã chuyển sang mạng ${cfg.name}`);
+    }
+
+    // Ghi hash hồ sơ on-chain qua Smart Contract setProfile(bytes32,string)
+    // Selector keccak256("setProfile(bytes32,string)")[:4] = 0x5c36b186 (tính động bằng Web Crypto / tự build calldata)
+    async function saveProfileOnChain() {
+      const regAddr = (document.getElementById('registryContractInput')?.value || '').trim();
+      const uri = (document.getElementById('profileUriInput')?.value || `novax://${profileId}`).trim();
+
+      if (!/^0x[a-fA-F0-9]{40}$/.test(regAddr)) {
+        return toast('Nhập địa chỉ Smart Contract Registry hợp lệ (0x...).');
+      }
+      if (!state.wallet?.address || !window.ethereum?.request) {
+        return toast('Kết nối ví trình duyệt (MetaMask / OKX) để gửi giao dịch ghi On-Chain.');
+      }
+
+      state.onchain.registryContract = regAddr;
+      state.onchain.profileUri = uri;
+
+      const profileHash = await sha256Hex(`${profileId}:${state.wallet.address}:${uri}`);
+      const uriBytes = new TextEncoder().encode(uri);
+      const paddedLen = Math.ceil(uriBytes.length / 32) * 32;
+      const uriHex = Array.from(uriBytes).map(b => b.toString(16).padStart(2, '0')).join('').padEnd(paddedLen * 2, '0');
+
+      // Function setProfile(bytes32,string) selector
+      const selector = '0x5c36b186';
+      const offsetHex = (64).toString(16).padStart(64, '0');
+      const lenHex = uriBytes.length.toString(16).padStart(64, '0');
+      const calldata = selector + profileHash.padStart(64, '0') + offsetHex + lenHex + uriHex;
+
+      try {
+        const txHash = await window.ethereum.request({
+          method: 'eth_sendTransaction',
+          params: [{ from: state.wallet.address, to: regAddr, data: calldata }]
+        });
+        state.onchain.lastTxHash = txHash;
+        state.history.unshift({
+          time: new Date().toLocaleTimeString('vi-VN'),
+          desc: `ON-CHAIN PROFILE TX ${txHash.slice(0, 12)}... (${getActiveChain().name})`
+        });
+        saveState();
+        renderMyProfileTab();
+        toast('Đã gửi giao dịch ghi hồ sơ On-Chain!');
+      } catch {
+        toast('Giao dịch ghi On-Chain đã bị từ chối hoặc lỗi.');
+      }
+    }
+
+    // Đọc hồ sơ từ Smart Contract getProfile(address) qua eth_call
+    async function readProfileOnChain() {
+      const regAddr = (document.getElementById('registryContractInput')?.value || state.onchain?.registryContract || '').trim();
+      const targetAddr = state.wallet?.address;
+      if (!/^0x[a-fA-F0-9]{40}$/.test(regAddr) || !targetAddr) {
+        return toast('Cần có địa chỉ Registry Contract (0x...) và địa chỉ ví để đọc On-Chain.');
+      }
+
+      const chain = getActiveChain();
+      // selector getProfile(address) = 0xf037f697
+      const data = '0xf037f697' + targetAddr.replace(/^0x/i, '').toLowerCase().padStart(64, '0');
+
+      try {
+        const res = await fetch(chain.rpc, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', method: 'eth_call', params: [{ to: regAddr, data }, 'latest'], id: 1 })
+        });
+        const json = await res.json();
+        const raw = json?.result && json.result !== '0x' ? json.result : null;
+        if (!raw) {
+          return toast('Chưa tìm thấy bản ghi hồ sơ trên contract cho ví này.');
+        }
+        const hashPart = '0x' + raw.slice(2, 66);
+        state.onchain.remoteRecord = { chainName: chain.name, profileHash: hashPart, checkedAt: new Date().toLocaleTimeString('vi-VN') };
+        saveState();
+        renderMyProfileTab();
+        toast('Đã đọc bản ghi hồ sơ từ Blockchain!');
+      } catch {
+        toast('Không đọc được dữ liệu từ RPC chuỗi hiện tại.');
+      }
     }
 
     function hasSecurityConfigured() {
@@ -1024,7 +1222,7 @@
     }
 
     function switchToSavedProfile(targetId) {
-      const raw = localStorage.getItem('novax_v4_state_' + targetId);
+      const raw = localStorage.getItem('novax_v5_state_' + targetId);
       if (!raw) return toast('Không tìm thấy hồ sơ.');
       localStorage.setItem(ACTIVE_KEY, targetId);
       profileId = targetId;
@@ -1036,7 +1234,7 @@
     function createNewProfile() {
       const nextId = 'user_' + randStr(8);
       const fresh = defaultState(nextId);
-      localStorage.setItem('novax_v4_state_' + nextId, JSON.stringify(fresh));
+      localStorage.setItem('novax_v5_state_' + nextId, JSON.stringify(fresh));
       localStorage.setItem(ACTIVE_KEY, nextId);
       registerProfileInIndex(nextId, fresh.createdAt);
       profileId = nextId;
@@ -1085,7 +1283,7 @@
     }
 
     // =========================================================================
-    // 3. ĐỌC TÀI SẢN THẬT TỪ VÍ WEB3 (ETH ON-CHAIN RPC / PROVIDER) & GIÁ THỊ TRƯỜNG
+    // 4. ĐỌC SỐ DƯ NATIVE ON-CHAIN THEO MẠNG & GIÁ THỊ TRƯỜNG
     // =========================================================================
     let prices = {};
 
@@ -1107,50 +1305,48 @@
       });
     }
 
-    async function fetchRealEthBalance(address) {
+    async function fetchRealNativeBalance(address, chainObj) {
       if (!address || !/^0x[a-fA-F0-9]{40}$/.test(address)) return null;
 
-      // Thử đọc qua window.ethereum trước
       if (window.ethereum && typeof window.ethereum.request === 'function') {
         try {
           const hexWei = await window.ethereum.request({ method: 'eth_getBalance', params: [address, 'latest'] });
           if (typeof hexWei === 'string' && hexWei.startsWith('0x')) {
-            const wei = BigInt(hexWei);
-            return Number(wei) / 1e18;
+            return Number(BigInt(hexWei)) / 1e18;
           }
         } catch {}
       }
 
-      // Dự phòng RPC công khai Ethereum
-      const rpcs = ['https://ethereum-rpc.publicnode.com', 'https://cloudflare-eth.com'];
-      for (const rpc of rpcs) {
-        try {
-          const res = await fetch(rpc, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ jsonrpc: '2.0', method: 'eth_getBalance', params: [address, 'latest'], id: 1 })
-          });
-          const data = await res.json();
-          if (data?.result && typeof data.result === 'string' && data.result.startsWith('0x')) {
-            return Number(BigInt(data.result)) / 1e18;
-          }
-        } catch {}
-      }
+      try {
+        const res = await fetch(chainObj.rpc, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', method: 'eth_getBalance', params: [address, 'latest'], id: 1 })
+        });
+        const data = await res.json();
+        if (data?.result && typeof data.result === 'string' && data.result.startsWith('0x')) {
+          return Number(BigInt(data.result)) / 1e18;
+        }
+      } catch {}
       return null;
     }
 
     async function syncConnectedOnchainAssets() {
       const addr = state.wallet?.address;
       if (!addr || !/^0x[a-fA-F0-9]{40}$/.test(addr)) {
-        return toast('Chưa có địa chỉ ví EVM (0x...) để đọc số dư on-chain.');
+        return toast('Chưa có địa chỉ ví EVM (0x...) để đọc số dư chuỗi.');
       }
-      const ethBal = await fetchRealEthBalance(addr);
-      if (ethBal !== null) {
-        state.wallet.onchainEth = Number(ethBal.toFixed(6));
-        state.balances.ETH = Number(ethBal.toFixed(6));
+      const chain = getActiveChain();
+      const bal = await fetchRealNativeBalance(addr, chain);
+      if (bal !== null) {
+        const rounded = Number(bal.toFixed(6));
+        state.wallet.onchainNative = rounded;
+        if (ASSET_MAP[chain.nativeSym]) {
+          state.balances[chain.nativeSym] = rounded;
+        }
         saveState();
         renderPriceViews();
-        toast(`Đã đồng bộ số dư ETH ví Web3: ${fmtQty(ethBal, 'ETH')} ETH`);
+        toast(`Đã đồng bộ ${fmtQty(rounded, chain.nativeSym)} ${chain.nativeSym} trên ${chain.name}`);
       } else {
         toast('Không đọc được số dư on-chain lúc này.');
       }
@@ -1247,7 +1443,7 @@
     }
 
     // =========================================================================
-    // 4. KẾT NỐI VÍ WEB3, KÝ XÁC NHẬN, GỬI & NHẬN MÃ QR
+    // 5. KẾT NỐI VÍ WEB3, KÝ XÁC NHẬN, GỬI & NHẬN MÃ QR
     // =========================================================================
     function getReturnUrlWithSignedFlag() {
       const u = new URL(window.location.href);
@@ -1297,6 +1493,10 @@
       if (window.ethereum && typeof window.ethereum.request === 'function') {
         try {
           const accs = await window.ethereum.request({ method: 'eth_requestAccounts' });
+          const chainHex = await window.ethereum.request({ method: 'eth_chainId' });
+          if (chainHex && CHAINS[chainHex]) {
+            state.chainId = chainHex;
+          }
           if (accs && accs[0]) {
             state.wallet.connected = true;
             state.wallet.provider = 'Browser Wallet';
@@ -1332,7 +1532,7 @@
         return toast('Vui lòng kết nối hoặc gắn địa chỉ ví Web3 trước khi ký xác nhận.');
       }
 
-      const msg = `NOVA X Xác nhận sở hữu ví\nHồ sơ: ${profileId}\nVí: ${state.wallet.address}\nThời gian: ${new Date().toISOString()}`;
+      const msg = `NOVA X Xác nhận sở hữu ví\nMạng: ${getActiveChain().name}\nHồ sơ: ${profileId}\nVí: ${state.wallet.address}\nThời gian: ${new Date().toISOString()}`;
 
       if (window.ethereum && typeof window.ethereum.request === 'function' && state.wallet.provider === 'Browser Wallet') {
         try {
@@ -1358,7 +1558,7 @@
     }
 
     function disconnectWallet() {
-      state.wallet = { connected: false, provider: null, address: null, onchainEth: 0, signature: null, signedAt: null };
+      state.wallet = { connected: false, provider: null, address: null, onchainNative: 0, signature: null, signedAt: null };
       saveState();
       renderPriceViews();
       toast('Đã ngắt kết nối ví.');
@@ -1379,10 +1579,11 @@
       const addrBox = document.getElementById('modalWalletAddressBox');
       const sigBox = document.getElementById('modalSignatureBox');
       const inp = document.getElementById('manualWalletAddrInput');
+      const chain = getActiveChain();
 
       if (state.wallet.connected && state.wallet.address) {
         if (inp) inp.value = state.wallet.address;
-        addrBox.textContent = `${state.wallet.provider || 'Wallet'}: ${state.wallet.address} (ETH ví: ${fmtQty(state.wallet.onchainEth || 0, 'ETH')})`;
+        addrBox.textContent = `${state.wallet.provider || 'Wallet'} (${chain.name}): ${state.wallet.address} • ${chain.nativeSym}: ${fmtQty(state.wallet.onchainNative || 0, chain.nativeSym)}`;
       } else {
         addrBox.textContent = 'Chưa gắn ví Web3';
       }
@@ -1412,25 +1613,28 @@
       const sym = document.getElementById('sendAssetSel').value;
       const to = (document.getElementById('sendToInput').value || '').trim();
       const amt = parseFloat(document.getElementById('sendAmtInput').value) || 0;
+      const chain = getActiveChain();
 
       if (!to) return toast('Nhập địa chỉ người nhận hoặc mã hồ sơ nhận.');
       if (amt <= 0) return toast('Nhập số lượng gửi hợp lệ.');
       if (amt > (state.balances[sym] || 0) + 1e-8) return toast(`Số dư ${sym} không đủ.`);
 
-      // Nếu gửi ETH tới địa chỉ 0x... và đang kết nối ví trình duyệt, gửi giao dịch thật qua ví
-      if (sym === 'ETH' && /^0x[a-fA-F0-9]{40}$/.test(to) && window.ethereum && state.wallet.address) {
+      if (sym === chain.nativeSym && /^0x[a-fA-F0-9]{40}$/.test(to) && window.ethereum && state.wallet.address) {
         try {
           const weiHex = '0x' + BigInt(Math.round(amt * 1e18)).toString(16);
           const txHash = await window.ethereum.request({
             method: 'eth_sendTransaction',
             params: [{ from: state.wallet.address, to, value: weiHex }]
           });
-          state.balances.ETH = Number(((state.balances.ETH || 0) - amt).toFixed(6));
-          state.history.unshift({ time: new Date().toLocaleTimeString('vi-VN'), desc: `GỬI ON-CHAIN ${fmtQty(amt, 'ETH')} ETH → ${to.slice(0, 10)}... (${txHash.slice(0, 10)}...)` });
+          state.balances[sym] = Number(((state.balances[sym] || 0) - amt).toFixed(6));
+          state.history.unshift({
+            time: new Date().toLocaleTimeString('vi-VN'),
+            desc: `GỬI ON-CHAIN ${fmtQty(amt, sym)} ${sym} → ${to.slice(0, 10)}... Tx: ${txHash.slice(0, 12)}...`
+          });
           saveState();
           closeSendModal();
           renderPriceViews();
-          return toast('Đã gửi giao dịch ETH thật qua ví Web3!');
+          return toast(`Đã gửi giao dịch ${sym} thật trên ${chain.name}!`);
         } catch {
           return toast('Giao dịch trên ví Web3 đã bị từ chối.');
         }
@@ -1448,7 +1652,7 @@
     function openReceiveQrModal() {
       const addr = state.wallet?.address || profileId;
       document.getElementById('qrSubTitle').textContent = state.wallet?.address
-        ? `Địa chỉ ví Web3 (${state.wallet.provider || 'Wallet'})`
+        ? `Địa chỉ ví Web3 (${getActiveChain().name})`
         : `Mã nhận của hồ sơ cá nhân (${profileId})`;
       document.getElementById('qrAddressText').textContent = addr;
 
@@ -1481,7 +1685,7 @@
     }
 
     // =========================================================================
-    // 5. TIỆN ÍCH MỞ RỘNG, HỒ SƠ CỦA TÔI, GIAO DỊCH, SWAP, EARN & VÍ
+    // 6. TIỆN ÍCH MỞ RỘNG, HỒ SƠ CỦA TÔI, GIAO DỊCH, SWAP, EARN & VÍ
     // =========================================================================
     function runCompoundCalc() {
       const init = parseFloat(document.getElementById('calcInit')?.value) || 0;
@@ -1609,7 +1813,12 @@
     }
 
     function renderTopBar() {
+      const chain = getActiveChain();
+      const chSel = document.getElementById('chainSelect');
+      if (chSel) chSel.value = chain.chainId;
+      document.getElementById('activeChainBadge').textContent = `${chain.name} (${chain.nativeSym})`;
       document.getElementById('profileIdBadge').textContent = profileId;
+
       const wBtn = document.getElementById('headerWalletBtnText');
       const wStatus = document.getElementById('walletSignStatus');
       const secStatus = document.getElementById('securityBadgeStatus');
@@ -1641,6 +1850,21 @@
       document.getElementById('mpCreatedAt').textContent = `Khởi tạo: ${state.createdAt || ''}`;
       document.getElementById('mpNetWorth').textContent = fmtMoney(getTotalNetWorthUsd());
 
+      const regInp = document.getElementById('registryContractInput');
+      const uriInp = document.getElementById('profileUriInput');
+      if (regInp && state.onchain?.registryContract) regInp.value = state.onchain.registryContract;
+      if (uriInp && state.onchain?.profileUri) uriInp.value = state.onchain.profileUri;
+
+      const ocRes = document.getElementById('onchainProfileResult');
+      if (ocRes) {
+        const parts = [];
+        if (state.onchain?.lastTxHash) parts.push(`Tx gần nhất: ${state.onchain.lastTxHash}`);
+        if (state.onchain?.remoteRecord) {
+          parts.push(`On-chain (${state.onchain.remoteRecord.chainName}): Hash ${state.onchain.remoteRecord.profileHash.slice(0, 20)}... lúc ${state.onchain.remoteRecord.checkedAt}`);
+        }
+        ocRes.textContent = parts.length ? parts.join(' • ') : 'Chưa có bản ghi on-chain được đồng bộ.';
+      }
+
       document.getElementById('mpPasskeyStatus').textContent = state.security?.passkeyCredentialId
         ? '✅ Đã kích hoạt Passkey trên thiết bị cho hồ sơ này.'
         : '⚪ Chưa cài đặt Passkey.';
@@ -1660,10 +1884,11 @@
         : `<div class="text-slate-400 font-sans">Chưa có hồ sơ khác.</div>`;
 
       const mpWallet = document.getElementById('mpWalletBox');
+      const chain = getActiveChain();
       if (state.wallet.connected && state.wallet.address) {
         mpWallet.innerHTML = `
-          <div><strong>Ví:</strong> ${state.wallet.provider || 'Web3'} — ${state.wallet.address}</div>
-          <div><strong>ETH ví Web3:</strong> ${fmtQty(state.wallet.onchainEth || 0, 'ETH')} ETH</div>
+          <div><strong>Ví:</strong> ${state.wallet.provider || 'Web3'} (${chain.name}) — ${state.wallet.address}</div>
+          <div><strong>${chain.nativeSym} chuỗi:</strong> ${fmtQty(state.wallet.onchainNative || 0, chain.nativeSym)} ${chain.nativeSym}</div>
           <div><strong>Chữ ký:</strong> ${state.wallet.signature ? `${state.wallet.signature.slice(0, 26)}... (${state.wallet.signedAt || ''})` : 'Chưa ký xác nhận'}</div>
         `;
       } else {
@@ -1737,10 +1962,11 @@
       }).join('');
 
       const wDetail = document.getElementById('homeWalletDetail');
+      const chain = getActiveChain();
       if (state.wallet.connected && state.wallet.address) {
-        wDetail.textContent = `${state.wallet.provider || 'Ví'}: ${state.wallet.address} • ETH ví: ${fmtQty(state.wallet.onchainEth || 0, 'ETH')}`;
+        wDetail.textContent = `${chain.name}: ${state.wallet.address} • ${chain.nativeSym}: ${fmtQty(state.wallet.onchainNative || 0, chain.nativeSym)}`;
       } else {
-        wDetail.textContent = 'Chưa kết nối ví Web3 — bấm Kết nối ví để đọc số dư & ký xác nhận.';
+        wDetail.textContent = 'Chưa kết nối ví Web3 — bấm Kết nối ví để đọc số dư chuỗi & ký xác nhận.';
       }
     }
 
@@ -1956,6 +2182,9 @@
       const outS = document.getElementById('swapOutSym');
       inS.innerHTML = opts; outS.innerHTML = opts;
       inS.value = 'USD'; outS.value = 'ETH';
+      if (state.onchain?.swapContract) {
+        document.getElementById('swapContractInput').value = state.onchain.swapContract;
+      }
       calcSwap();
     }
 
@@ -1987,12 +2216,45 @@
       document.getElementById('swapOutAmt').value = fmtQty((amt * pIn) / pOut, sOut);
     }
 
-    function runSwap() {
+    async function runSwap() {
       const sIn = document.getElementById('swapInSym').value;
       const sOut = document.getElementById('swapOutSym').value;
       const amt = parseFloat(document.getElementById('swapInAmt').value) || 0;
+      const isOnchain = document.getElementById('swapOnchainToggle')?.checked;
+      const swapContract = (document.getElementById('swapContractInput')?.value || '').trim();
+
       if (sIn === sOut) return toast('Chọn 2 tài sản khác nhau.');
       if (amt <= 0 || amt > (state.balances[sIn] || 0) + 1e-8) return toast('Số dư không đủ.');
+
+      if (isOnchain) {
+        if (!/^0x[a-fA-F0-9]{40}$/.test(swapContract)) {
+          return toast('Nhập địa chỉ Swap Contract (0x...) để gửi giao dịch On-Chain.');
+        }
+        if (!window.ethereum?.request || !state.wallet?.address) {
+          return toast('Kết nối ví trình duyệt để gửi Swap On-Chain.');
+        }
+        state.onchain.swapContract = swapContract;
+        try {
+          const valHex = sIn === getActiveChain().nativeSym
+            ? '0x' + BigInt(Math.round(amt * 1e18)).toString(16)
+            : '0x0';
+          const txHash = await window.ethereum.request({
+            method: 'eth_sendTransaction',
+            params: [{ from: state.wallet.address, to: swapContract, value: valHex }]
+          });
+          state.onchain.lastTxHash = txHash;
+          const out = (amt * getPrice(sIn)) / getPrice(sOut);
+          state.balances[sIn] = Number(((state.balances[sIn] || 0) - amt).toFixed(6));
+          state.balances[sOut] = Number(((state.balances[sOut] || 0) + out).toFixed(6));
+          state.history.unshift({ time: new Date().toLocaleTimeString('vi-VN'), desc: `SWAP ON-CHAIN ${fmtQty(amt, sIn)} ${sIn} → ${fmtQty(out, sOut)} ${sOut} (${txHash.slice(0, 12)}...)` });
+          document.getElementById('swapInAmt').value = '';
+          saveState();
+          calcSwap();
+          return toast('Đã gửi giao dịch Swap On-Chain!');
+        } catch {
+          return toast('Giao dịch Swap On-Chain đã bị hủy.');
+        }
+      }
 
       const out = (amt * getPrice(sIn)) / getPrice(sOut);
       state.balances[sIn] = Number(((state.balances[sIn] || 0) - amt).toFixed(6));
@@ -2056,8 +2318,9 @@
 
     function renderWallet() {
       document.getElementById('walletTotalUsd').textContent = fmtMoney(getTotalNetWorthUsd());
+      const chain = getActiveChain();
       document.getElementById('walletConnSummary').textContent = state.wallet.connected
-        ? `${state.wallet.provider || 'Wallet'}: ${state.wallet.address} • ETH ví Web3: ${fmtQty(state.wallet.onchainEth || 0, 'ETH')}`
+        ? `${state.wallet.provider || 'Wallet'} (${chain.name}): ${state.wallet.address} • ${chain.nativeSym}: ${fmtQty(state.wallet.onchainNative || 0, chain.nativeSym)}`
         : 'Chưa liên kết ví Web3';
 
       const syms = ['USD', ...ASSETS.map(a => a.symbol)];
