@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GROK // QUANT TRADING TERMINAL</title>
+  <meta name="theme-color" content="#06090e" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #06090e;
+      --panel: #0b1018;
+      --border: #1a2436;
+      --text: #d2deeb;
+      --dim: #64748b;
+      --green: #00f59b;
+      --red: #ff3b5c;
+      --cyan: #00d2ff;
+      --amber: #ffb800;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: #080c13;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cyan);
+      font-weight: bold;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: blink 1s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 11px;
+      color: var(--text);
+      background: #0e1624;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 10px;
+    }
+
+    button { cursor: pointer; font-weight: bold; }
+    button:hover { border-color: var(--cyan); color: #fff; }
+
+    .btn-buy {
+      background: rgba(0, 245, 155, 0.14);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .btn-sell {
+      background: rgba(255, 59, 92, 0.14);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .btn-install {
+      background: rgba(0, 210, 255, 0.15);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 8px;
+      padding: 8px;
+      flex: 1;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #131c2c;
+      padding-bottom: 6px;
+      color: var(--cyan);
+      font-weight: bold;
+    }
+
+    canvas {
+      width: 100%;
+      height: 240px;
+      display: block;
+      background: #070b11;
+      border-radius: 4px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .stat-box {
+      background: #080d15;
+      border: 1px solid #141e30;
+      border-radius: 4px;
+      padding: 8px;
+    }
+
+    .stat-label { font-size: 10px; color: var(--dim); }
+    .stat-val { font-size: 14px; font-weight: bold; margin-top: 3px; }
+
+    .green { color: var(--green); }
+    .red { color: var(--red); }
+    .cyan { color: var(--cyan); }
+    .amber { color: var(--amber); }
+
+    .trade-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 10px; color: var(--dim); }
+
+    .trade-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    th, td {
+      padding: 6px;
+      text-align: left;
+      border-bottom: 1px solid #131d2e;
+    }
+
+    th { color: var(--dim); font-size: 10px; }
+
+    .table-wrap {
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
+    .log-box {
+      max-height: 120px;
+      overflow-y: auto;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--dim);
+    }
+
+    @media (max-width: 900px) {
+      .grid-main { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <span>GROK // DYNAMIC TRADING ENGINE</span>
+    </div>
+    <div class="header-right">
+      <span id="utcClock">00:00:00 UTC</span>
+      <button id="installAppBtn" class="btn-install" style="display:none;">Tải / Cài Shortcut</button>
+    </div>
+  </header>
+
+  <main class="grid-main">
+    <!-- CỘT TRÁI: ĐỒ HỌA ĐỘNG + VỊ THẾ + LỊCH SỬ -->
+    <div class="col-stack">
+      <section class="panel">
+        <div class="panel-head">
+          <span>LUỒNG ĐỒ HỌA & GIÁ ĐỘNG (60 FPS)</span>
+          <span id="activePairBadge" class="amber">BTC-PERP</span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-label">SỐ DƯ KHẢ DỤNG</div>
+            <div id="balanceVal" class="stat-val cyan">$100,000.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">PNL CHƯA CHỐT</div>
+            <div id="unrealizedVal" class="stat-val green">+$0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">PNL ĐÃ CHỐT</div>
+            <div id="realizedVal" class="stat-val green">+$0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">GIÁ HIỆN TẠI</div>
+            <div id="livePriceVal" class="stat-val amber">$94,250.00</div>
+          </div>
+        </div>
+
+        <canvas id="motionCanvas"></canvas>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span>VỊ THẾ ĐANG MỞ (OPEN POSITIONS)</span>
+          <span id="posCount" class="cyan">0 vị thế</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>CẶP</th>
+                <th>HƯỚNG</th>
+                <th>KL</th>
+                <th>ĐÒN BẨY</th>
+                <th>GIÁ VÀO</th>
+                <th>PNL</th>
+                <th>THAO TÁC</th>
+              </tr>
+            </thead>
+            <tbody id="positionsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span>LỊCH SỬ KHỚP LỆNH (TRADE HISTORY)</span>
+          <button id="clearHistoryBtn">Xóa lịch sử</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>THỜI GIAN</th>
+                <th>CẶP</th>
+                <th>LỆNH</th>
+                <th>GIÁ</th>
+                <th>PNL CHỐT</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- CỘT PHẢI: BẢNG ĐẶT LỆNH GIAO DỊCH + NHẬT KÝ -->
+    <div class="col-stack">
+      <section class="panel">
+        <div class="panel-head">
+          <span>BẢNG GIAO DỊCH (SIMULATOR)</span>
+          <span class="green">READY</span>
+        </div>
+
+        <div class="trade-form">
+          <div class="field">
+            <label>CẶP GIAO DỊCH</label>
+            <select id="pairSelect">
+              <option value="BTC-PERP">BTC-PERP</option>
+              <option value="ETH-PERP">ETH-PERP</option>
+              <option value="SOL-PERP">SOL-PERP</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>LOẠI LỆNH</label>
+            <select id="orderTypeSelect">
+              <option value="MARKET">Market (Khớp ngay)</option>
+              <option value="LIMIT">Limit (Giá đặt)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>KHỐI LƯỢNG (USD MARGIN)</label>
+            <input type="number" id="marginInput" value="5000" min="50" step="50" />
+          </div>
+          <div class="field">
+            <label>ĐÒN BẨY (LEVERAGE)</label>
+            <select id="leverageSelect">
+              <option value="1">1x</option>
+              <option value="5" selected>5x</option>
+              <option value="10">10x</option>
+              <option value="20">20x</option>
+            </select>
+          </div>
+          <div class="field" id="limitPriceField" style="grid-column: span 2; display:none;">
+            <label>GIÁ LIMIT ($)</label>
+            <input type="number" id="limitPriceInput" step="0.01" />
+          </div>
+        </div>
+
+        <div class="trade-btns">
+          <button id="buyBtn" class="btn-buy">MUA / LONG</button>
+          <button id="sellBtn" class="btn-sell">BÁN / SHORT</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <span>NHẬT KÝ HỆ THỐNG ĐỘNG</span>
+          <span class="cyan">STREAM</span>
+        </div>
+        <div id="logBox" class="log-box"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const prices = {
+      'BTC-PERP': 94250.00,
+      'ETH-PERP': 3420.00,
+      'SOL-PERP': 218.50
+    };
+
+    const priceSeries = {
+      'BTC-PERP': Array.from({ length: 80 }, () => 94250 + (Math.random() - 0.5) * 400),
+      'ETH-PERP': Array.from({ length: 80 }, () => 3420 + (Math.random() - 0.5) * 35),
+      'SOL-PERP': Array.from({ length: 80 }, () => 218.5 + (Math.random() - 0.5) * 4)
+    };
+
+    let balance = 100000;
+    let realizedPnl = 0;
+    let positions = [];
+    let history = [];
+
+    const pairSelect = document.getElementById('pairSelect');
+    const orderTypeSelect = document.getElementById('orderTypeSelect');
+    const limitPriceField = document.getElementById('limitPriceField');
+    const limitPriceInput = document.getElementById('limitPriceInput');
+
+    orderTypeSelect.onchange = () => {
+      const isLimit = orderTypeSelect.value === 'LIMIT';
+      limitPriceField.style.display = isLimit ? 'flex' : 'none';
+      if (isLimit) {
+        limitPriceInput.value = prices[pairSelect.value].toFixed(2);
+      }
+    };
+
+    pairSelect.onchange = () => {
+      document.getElementById('activePairBadge').textContent = pairSelect.value;
+      updateUI();
+    };
+
+    function addLog(text) {
+      const box = document.getElementById('logBox');
+      const time = new Date().toISOString().substr(11, 8);
+      const line = document.createElement('div');
+      line.textContent = `[${time}] ${text}`;
+      box.prepend(line);
+      if (box.children.length > 40) box.removeChild(box.lastChild);
+    }
+
+    function calcPositionPnl(pos) {
+      const cur = prices[pos.pair];
+      const diffPct = pos.side === 'LONG'
+        ? (cur - pos.entryPrice) / pos.entryPrice
+        : (pos.entryPrice - cur) / pos.entryPrice;
+      return pos.margin * pos.leverage * diffPct;
+    }
+
+    function placeOrder(side) {
+      const pair = pairSelect.value;
+      const orderType = orderTypeSelect.value;
+      const margin = parseFloat(document.getElementById('marginInput').value);
+      const leverage = parseInt(document.getElementById('leverageSelect').value, 10);
+
+      if (isNaN(margin) || margin <= 0) {
+        alert('Khối lượng margin không hợp lệ.');
+        return;
+      }
+      if (margin > balance) {
+        alert('Số dư khả dụng không đủ.');
+        return;
+      }
+
+      let execPrice = prices[pair];
+      if (orderType === 'LIMIT') {
+        const lp = parseFloat(limitPriceInput.value);
+        if (isNaN(lp) || lp <= 0) {
+          alert('Giá Limit không hợp lệ.');
+          return;
+        }
+        execPrice = lp;
+      }
+
+      balance -= margin;
+      positions.push({
+        id: Date.now() + Math.random(),
+        pair,
+        side: side === 'BUY' ? 'LONG' : 'SHORT',
+        margin,
+        leverage,
+        entryPrice: execPrice
+      });
+
+      addLog(`Khớp lệnh ${side} ${orderType} ${pair} | Margin $${margin.toFixed(2)} | ${leverage}x @ $${execPrice.toFixed(2)}`);
+      updateUI();
+    }
+
+    function closePosition(id) {
+      const idx = positions.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      const pos = positions[idx];
+      const pnl = calcPositionPnl(pos);
+      const cur = prices[pos.pair];
+
+      balance += pos.margin + pnl;
+      realizedPnl += pnl;
+
+      history.unshift({
+        time: new Date().toISOString().substr(11, 8),
+        pair: pos.pair,
+        side: `CLOSE ${pos.side}`,
+        price: cur,
+        pnl
+      });
+
+      addLog(`Đóng vị thế ${pos.pair} (${pos.side}) @ $${cur.toFixed(2)} | PnL: ${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}`);
+      positions.splice(idx, 1);
+      updateUI();
+    }
+
+    document.getElementById('buyBtn').onclick = () => placeOrder('BUY');
+    document.getElementById('sellBtn').onclick = () => placeOrder('SELL');
+    document.getElementById('clearHistoryBtn').onclick = () => {
+      history = [];
+      updateUI();
+    };
+
+    function updateUI() {
+      const curPair = pairSelect.value;
+      const curPrice = prices[curPair];
+
+      document.getElementById('balanceVal').textContent = '$' + balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('livePriceVal').textContent = '$' + curPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const rEl = document.getElementById('realizedVal');
+      rEl.textContent = (realizedPnl >= 0 ? '+$' : '-$') + Math.abs(realizedPnl).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      rEl.className = 'stat-val ' + (realizedPnl >= 0 ? 'green' : 'red');
+
+      let totalUnrealized = 0;
+      const posBody = document.getElementById('positionsBody');
+      posBody.innerHTML = '';
+
+      positions.forEach(pos => {
+        const pnl = calcPositionPnl(pos);
+        totalUnrealized += pnl;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${pos.pair}</td>
+          <td class="${pos.side === 'LONG' ? 'green' : 'red'}">${pos.side}</td>
+          <td>$${pos.margin.toFixed(0)}</td>
+          <td>${pos.leverage}x</td>
+          <td>$${pos.entryPrice.toFixed(2)}</td>
+          <td class="${pnl >= 0 ? 'green' : 'red'}">${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}</td>
+          <td><button onclick="closePosition(${pos.id})">Đóng</button></td>
+        `;
+        posBody.appendChild(tr);
+      });
+
+      document.getElementById('posCount').textContent = `${positions.length} vị thế`;
+      const uEl = document.getElementById('unrealizedVal');
+      uEl.textContent = (totalUnrealized >= 0 ? '+$' : '-$') + Math.abs(totalUnrealized).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      uEl.className = 'stat-val ' + (totalUnrealized >= 0 ? 'green' : 'red');
+
+      const hBody = document.getElementById('historyBody');
+      hBody.innerHTML = '';
+      history.slice(0, 20).forEach(h => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${h.time}</td>
+          <td>${h.pair}</td>
+          <td>${h.side}</td>
+          <td>$${h.price.toFixed(2)}</td>
+          <td class="${h.pnl >= 0 ? 'green' : 'red'}">${h.pnl >= 0 ? '+' : ''}$${h.pnl.toFixed(2)}</td>
+        `;
+        hBody.appendChild(tr);
+      });
+    }
+
+    // Cập nhật giá & chuyển động liên tục
+    setInterval(() => {
+      document.getElementById('utcClock').textContent = new Date().toISOString().substr(11, 8) + ' UTC';
+      Object.keys(prices).forEach(k => {
+        const vol = k === 'BTC-PERP' ? 140 : k === 'ETH-PERP' ? 12 : 1.2;
+        prices[k] = Math.max(1, prices[k] + (Math.random() - 0.495) * vol);
+        priceSeries[k].push(prices[k]);
+        if (priceSeries[k].length > 80) priceSeries[k].shift();
+      });
+      updateUI();
+    }, 650);
+
+    const canvas = document.getElementById('motionCanvas');
+    const ctx = canvas.getContext('2d');
+    let phase = 0;
+
+    function renderCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      phase += 0.03;
+      const curPair = pairSelect.value;
+      const series = priceSeries[curPair];
+      const minV = Math.min(...series);
+      const maxV = Math.max(...series);
+      const span = Math.max(0.01, maxV - minV);
+
+      // Lưới nền động
+      ctx.strokeStyle = 'rgba(0, 210, 255, 0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 40) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+      }
+
+      // Đường giá động
+      ctx.strokeStyle = '#00f59b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      series.forEach((val, idx) => {
+        const x = (idx / (series.length - 1)) * canvas.width;
+        const y = canvas.height - 24 - ((val - minV) / span) * (canvas.height - 48);
+        idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Sóng tín hiệu phụ
+      ctx.strokeStyle = 'rgba(0, 210, 255, 0.55)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let x = 0; x <= canvas.width; x += 6) {
+        const y = canvas.height * 0.5 + Math.sin(x * 0.025 + phase * 2.2) * 18;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      requestAnimationFrame(renderCanvas);
+    }
+
+    updateUI();
+    addLog('Hệ thống mô phỏng giao dịch đã khởi động.');
+    renderCanvas();
+
+    // Cài đặt ứng dụng từ Google Chrome
+    let installPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      installPrompt = e;
+      document.getElementById('installAppBtn').style.display = 'inline-block';
+    });
+
+    document.getElementById('installAppBtn').onclick = async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      document.getElementById('installAppBtn').style.display = 'none';
+    };
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
