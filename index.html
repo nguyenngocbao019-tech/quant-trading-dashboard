@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOVA X — Siêu Ứng Dụng Crypto, Chứng Khoán & Ví Web3</title>
+  <title>NOVA X — Siêu Ứng Dụng Crypto, Chứng Khoán, Ví Web3 & Hồ Sơ Của Tôi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
@@ -24,7 +24,7 @@
     }
 
     .glass-card {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.93);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(226, 232, 240, 0.9);
       box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
@@ -57,12 +57,14 @@
         </button>
 
         <nav class="hidden lg:flex items-center gap-1">
-          <button data-nav="home" onclick="switchTab('home')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">Trang chủ</button>
-          <button data-nav="markets" onclick="switchTab('markets')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">Thị trường</button>
-          <button data-nav="trade" onclick="switchTab('trade')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">Giao dịch</button>
-          <button data-nav="swap" onclick="switchTab('swap')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">Hoán đổi</button>
-          <button data-nav="earn" onclick="switchTab('earn')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">Sinh lời</button>
-          <button data-nav="wallet" onclick="switchTab('wallet')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">Ví cá nhân</button>
+          <button data-nav="home" onclick="switchTab('home')" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition">Trang chủ</button>
+          <button data-nav="markets" onclick="switchTab('markets')" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition">Thị trường</button>
+          <button data-nav="trade" onclick="switchTab('trade')" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition">Giao dịch</button>
+          <button data-nav="swap" onclick="switchTab('swap')" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition">Hoán đổi</button>
+          <button data-nav="earn" onclick="switchTab('earn')" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition">Sinh lời</button>
+          <button data-nav="tools" onclick="switchTab('tools')" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition">Tiện ích mở rộng</button>
+          <button data-nav="wallet" onclick="switchTab('wallet')" class="nav-btn px-3 py-2 rounded-xl text-xs font-bold transition">Ví cá nhân</button>
+          <button data-nav="myprofile" onclick="switchTab('myprofile')" class="nav-btn px-3 py-2 rounded-xl text-xs font-extrabold transition">Hồ sơ của tôi</button>
         </nav>
       </div>
 
@@ -92,7 +94,9 @@
       <button data-nav="trade" onclick="switchTab('trade')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Giao dịch</button>
       <button data-nav="swap" onclick="switchTab('swap')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Hoán đổi</button>
       <button data-nav="earn" onclick="switchTab('earn')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Sinh lời</button>
+      <button data-nav="tools" onclick="switchTab('tools')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Tiện ích</button>
       <button data-nav="wallet" onclick="switchTab('wallet')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Ví cá nhân</button>
+      <button data-nav="myprofile" onclick="switchTab('myprofile')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold">Hồ sơ của tôi</button>
     </div>
   </header>
 
@@ -100,11 +104,12 @@
   <div class="bg-gradient-to-r from-blue-50 via-indigo-50 to-fuchsia-50 border-b border-indigo-100">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="font-bold text-indigo-950">Hồ sơ cá nhân riêng biệt:</span>
-        <span id="profileIdBadge" class="font-mono-num font-bold px-2.5 py-0.5 rounded-lg bg-white text-indigo-700 border border-indigo-200"></span>
+        <span class="font-bold text-indigo-950">Hồ sơ riêng biệt:</span>
+        <button onclick="switchTab('myprofile')" id="profileIdBadge" class="font-mono-num font-bold px-2.5 py-0.5 rounded-lg bg-white text-indigo-700 border border-indigo-200 hover:border-indigo-400"></button>
         <span id="walletSignStatus" class="font-semibold text-emerald-700"></span>
       </div>
       <div class="flex items-center gap-3 font-bold">
+        <button onclick="switchTab('myprofile')" class="text-fuchsia-700 hover:underline">📁 Hồ sơ của tôi</button>
         <button onclick="createNewProfile()" class="text-blue-700 hover:underline">+ Hồ sơ mới</button>
         <button onclick="exportProfileJson()" class="text-slate-700 hover:underline">Xuất JSON</button>
         <label class="text-slate-700 hover:underline cursor-pointer">
@@ -131,24 +136,24 @@
             Giao dịch Crypto, Chứng khoán Mỹ & Ví Web3 trong một chạm
           </h1>
           <p class="text-xs sm:text-sm text-white/90">
-            Mở các thư mục tiện ích ngay bên ngoài màn hình chính, kết nối ví Web3 chuyển ứng dụng & ký xác nhận trực tiếp, dữ liệu lưu tách biệt cho từng cá nhân.
+            Mở các thư mục tiện ích ngay bên ngoài màn hình chính, quản lý toàn bộ tiện ích cá nhân trong thư mục "Hồ sơ của tôi", kết nối ví Web3 chuyển ứng dụng & ký xác nhận trực tiếp.
           </p>
         </div>
 
-        <div class="glass-card text-slate-900 rounded-2xl p-4 sm:p-5 min-w-[260px] space-y-2">
-          <div class="text-xs font-bold text-slate-500">Tổng tài sản cá nhân</div>
+        <div class="glass-card text-slate-900 rounded-2xl p-4 sm:p-5 min-w-[270px] space-y-2">
+          <div class="text-xs font-bold text-slate-500">Tổng tài sản hồ sơ cá nhân</div>
           <div id="homeNetWorth" class="text-2xl sm:text-3xl font-extrabold font-mono-num text-indigo-700">$0.00</div>
           <div class="flex items-center gap-2 pt-1">
-            <button onclick="switchTab('wallet')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white transition">Ví & Nạp rút</button>
-            <button onclick="openWalletModal()" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-fuchsia-600 hover:bg-fuchsia-700 text-white transition">Ký ví Web3</button>
+            <button onclick="switchTab('myprofile')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-fuchsia-600 hover:bg-fuchsia-700 text-white transition">Hồ sơ của tôi</button>
+            <button onclick="openWalletModal()" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white transition">Ký ví Web3</button>
           </div>
         </div>
       </div>
 
-      <!-- THƯ MỤC TIỆN ÍCH CHÍNH (12 THƯ MỤC MÀU SẮC RỰC RỠ) -->
+      <!-- THƯ MỤC TIỆN ÍCH CHÍNH NGOÀI MÀN HÌNH CHÍNH (GIỮ NGUYÊN 12 MỤC + THÊM MỚI KHÔNG BỚT) -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Thư mục & Tiện ích nhanh</h2>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Thư mục & Tiện ích ngoài màn hình chính</h2>
           <span class="text-xs font-semibold text-slate-500">Chạm để mở ngay</span>
         </div>
 
@@ -156,7 +161,7 @@
       </div>
 
       <!-- CÁC THƯ MỤC CHUYÊN SÂU BÊN DƯỚI MÀN HÌNH CHÍNH -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
         <!-- Thư mục Chứng khoán -->
         <div class="glass-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
@@ -167,7 +172,7 @@
                 <p class="text-[11px] text-slate-500">Cổ phiếu công nghệ & ETF</p>
               </div>
             </div>
-            <button onclick="openMarketsFiltered('stock')" class="text-xs font-bold text-blue-600 hover:underline">Xem tất cả →</button>
+            <button onclick="openMarketsFiltered('stock')" class="text-xs font-bold text-blue-600 hover:underline">Tất cả →</button>
           </div>
           <div id="homeStocksPreview" class="space-y-2"></div>
         </div>
@@ -182,7 +187,7 @@
                 <p class="text-[11px] text-slate-500">Công nghệ lõi & giá trực tiếp</p>
               </div>
             </div>
-            <button onclick="openMarketsFiltered('crypto')" class="text-xs font-bold text-blue-600 hover:underline">Xem tất cả →</button>
+            <button onclick="openMarketsFiltered('crypto')" class="text-xs font-bold text-blue-600 hover:underline">Tất cả →</button>
           </div>
           <div id="homeCryptoPreview" class="space-y-2"></div>
         </div>
@@ -191,13 +196,13 @@
         <div class="glass-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="w-8 h-8 rounded-xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center font-extrabold">✍️</span>
+              <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-extrabold">✍️</span>
               <div>
-                <h3 class="font-extrabold text-sm">Thư mục Ví & Ký xác nhận</h3>
-                <p class="text-[11px] text-slate-500">Chuyển app ví & xác nhận chữ ký</p>
+                <h3 class="font-extrabold text-sm">Thư mục Ví & Ký ví</h3>
+                <p class="text-[11px] text-slate-500">Chuyển app ví & xác nhận</p>
               </div>
             </div>
-            <button onclick="openWalletModal()" class="text-xs font-bold text-fuchsia-600 hover:underline">Mở ví →</button>
+            <button onclick="openWalletModal()" class="text-xs font-bold text-purple-600 hover:underline">Mở ví →</button>
           </div>
           <div class="p-3 rounded-xl bg-gradient-to-br from-indigo-50 to-fuchsia-50 border border-indigo-100 space-y-2 text-xs">
             <div class="font-bold text-indigo-950">Trạng thái kết nối & ký ví:</div>
@@ -207,6 +212,163 @@
               <button onclick="signPersonalMessage()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Ký xác nhận</button>
             </div>
           </div>
+        </div>
+
+        <!-- Thư mục Hồ sơ của tôi (gom toàn bộ tiện ích cá nhân) -->
+        <div class="glass-card rounded-2xl p-4 space-y-3 border-2 border-fuchsia-200/90">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center font-extrabold">📁</span>
+              <div>
+                <h3 class="font-extrabold text-sm text-fuchsia-950">Thư mục Hồ sơ của tôi</h3>
+                <p class="text-[11px] text-slate-500">Tất cả tiện ích cá nhân tại 1 nơi</p>
+              </div>
+            </div>
+            <button onclick="switchTab('myprofile')" class="text-xs font-extrabold text-fuchsia-600 hover:underline">Mở thư mục →</button>
+          </div>
+          <div class="p-3 rounded-xl bg-fuchsia-50/70 border border-fuchsia-100 space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-600 font-semibold">ID hiện tại:</span>
+              <span id="homeMyProfileId" class="font-mono-num font-bold text-fuchsia-800"></span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button onclick="switchTab('myprofile')" class="px-2.5 py-1.5 rounded-lg bg-fuchsia-600 text-white font-bold">Tất cả tiện ích</button>
+              <button onclick="createNewProfile()" class="px-2.5 py-1.5 rounded-lg bg-white text-slate-800 border border-slate-200 font-bold">+ Hồ sơ</button>
+              <button onclick="exportProfileJson()" class="px-2.5 py-1.5 rounded-lg bg-white text-slate-800 border border-slate-200 font-bold">Xuất JSON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== THƯ MỤC CHUYÊN BIỆT: HỒ SƠ CỦA TÔI ==================== -->
+    <section id="tab-myprofile" class="tab-panel hidden space-y-6">
+      <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-fuchsia-600 via-purple-600 to-indigo-600 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold mb-2">
+            <span>📁 THƯ MỤC HỒ SƠ CỦA TÔI</span>
+          </div>
+          <h1 class="text-2xl font-extrabold">Trung tâm tiện ích & dữ liệu cá nhân riêng biệt</h1>
+          <p class="text-xs sm:text-sm text-white/90 mt-1">
+            Mọi tiện ích quản lý tài khoản, ví Web3, chữ ký xác nhận, sao lưu dữ liệu và cảnh báo giá cá nhân đều tập trung trong thư mục này.
+          </p>
+        </div>
+        <div class="bg-white/15 backdrop-blur rounded-2xl p-4 min-w-[240px] text-xs space-y-1">
+          <div class="text-white/80 font-semibold">Mã hồ sơ đang hoạt động</div>
+          <div id="mpActiveId" class="text-lg font-extrabold font-mono-num"></div>
+          <div id="mpCreatedAt" class="text-white/80 font-mono-num text-[11px]"></div>
+        </div>
+      </div>
+
+      <!-- Lưới tiện ích bên trong thư mục Hồ sơ của tôi -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <!-- 1. Quản lý Hồ sơ & Chuyển đổi hồ sơ trên thiết bị -->
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <h2 class="font-extrabold text-base flex items-center gap-2"><span>👤</span> Quản lý hồ sơ riêng biệt</h2>
+          <p class="text-xs text-slate-500">Mỗi hồ sơ lưu độc lập số dư, lịch sử lệnh, chữ ký ví và cảnh báo giá trên thiết bị của bạn.</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="createNewProfile()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white">+ Tạo hồ sơ mới</button>
+            <button onclick="exportProfileJson()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white">Xuất JSON</button>
+            <label class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+              Nhập JSON
+              <input type="file" accept=".json" onchange="importProfileJson(event)" class="hidden" />
+            </label>
+            <button onclick="resetProfile()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-rose-50 hover:bg-rose-100 text-rose-600">Đặt lại</button>
+          </div>
+          <div class="pt-2 border-t border-slate-100">
+            <div class="text-xs font-bold text-slate-600 mb-2">Các hồ sơ đã lưu trên thiết bị này:</div>
+            <div id="mpSavedProfilesList" class="space-y-1.5 max-h-36 overflow-y-auto text-xs font-mono-num"></div>
+          </div>
+        </div>
+
+        <!-- 2. Kết nối Ví Web3, Chuyển App Ví & Chữ ký xác nhận -->
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <h2 class="font-extrabold text-base flex items-center gap-2"><span>🔐</span> Ví Web3 & Ký xác nhận</h2>
+          <p class="text-xs text-slate-500">Chuyển sang ứng dụng ví Web3 để xác nhận, quay lại và ký xác nhận gắn với hồ sơ cá nhân.</p>
+          <div id="mpWalletBox" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono-num space-y-1.5 break-all"></div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openWalletModal()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-purple-600 hover:bg-purple-700 text-white">Chọn ví / Mở app ví</button>
+            <button onclick="signPersonalMessage()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white">✍️ Ký xác nhận</button>
+            <button onclick="disconnectWallet()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">Ngắt ví</button>
+          </div>
+        </div>
+
+        <!-- 3. Tiện ích Tài sản, Nạp/Rút, Swap & Earn nhanh -->
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <h2 class="font-extrabold text-base flex items-center gap-2"><span>💼</span> Tiện ích tài sản & giao dịch</h2>
+          <p class="text-xs text-slate-500">Truy cập nhanh các khu vực quản lý tài sản và giao dịch của riêng hồ sơ hiện tại.</p>
+          <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-100 flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-950">Tổng giá trị ròng:</span>
+            <span id="mpNetWorth" class="text-lg font-extrabold font-mono-num text-indigo-700">$0.00</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="openDeposit()" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-600 text-white">+ Nạp tài sản</button>
+            <button onclick="openWithdraw()" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-slate-800 text-white">- Rút tài sản</button>
+            <button onclick="switchTab('swap')" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-blue-600 text-white">Hoán đổi Swap</button>
+            <button onclick="switchTab('earn')" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-amber-500 text-white">Gửi Sinh lời</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cảnh báo giá cá nhân & Nhật ký hoạt động cá nhân -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <h2 class="font-extrabold text-base flex items-center gap-2"><span>🔔</span> Cảnh báo giá cá nhân</h2>
+          <div class="flex flex-wrap gap-2">
+            <select id="mpAlertSym" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-50 border border-slate-200"></select>
+            <input id="mpAlertTarget" type="number" step="any" min="0" placeholder="Giá mục tiêu (USD)"
+              class="flex-1 min-w-[140px] px-3 py-2 rounded-xl text-xs font-mono-num bg-slate-50 border border-slate-200" />
+            <button onclick="addPriceAlert()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white">Thêm cảnh báo</button>
+          </div>
+          <div id="mpAlertsList" class="space-y-2 text-xs font-mono-num"></div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <h2 class="font-extrabold text-base flex items-center gap-2"><span>📜</span> Nhật ký giao dịch của hồ sơ này</h2>
+          <div id="mpHistoryList" class="space-y-2 text-xs font-mono-num max-h-52 overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TIỆN ÍCH MỞ RỘNG (MÁY TÍNH DCA/LÃI KÉP & CẢNH BÁO GIÁ) ==================== -->
+    <section id="tab-tools" class="tab-panel hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5">
+        <h1 class="text-xl font-extrabold">Tiện ích mở rộng NOVA X</h1>
+        <p class="text-xs sm:text-sm text-slate-500">Máy tính tăng trưởng đầu tư / lãi kép và bộ theo dõi cảnh báo giá cho từng cá nhân</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <h2 class="font-extrabold text-base">🧮 Máy tính Lãi kép & Tích lũy định kỳ</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Vốn ban đầu (USD)</label>
+              <input id="calcInit" oninput="runCompoundCalc()" type="number" value="5000" min="0" class="w-full px-3 py-2 rounded-xl font-mono-num bg-slate-50 border border-slate-200" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Lợi suất năm (%)</label>
+              <input id="calcApr" oninput="runCompoundCalc()" type="number" value="12" step="0.1" class="w-full px-3 py-2 rounded-xl font-mono-num bg-slate-50 border border-slate-200" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Thời gian (năm)</label>
+              <input id="calcYears" oninput="runCompoundCalc()" type="number" value="3" min="1" max="30" class="w-full px-3 py-2 rounded-xl font-mono-num bg-slate-50 border border-slate-200" />
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-indigo-100 flex items-center justify-between">
+            <span class="text-xs font-extrabold text-indigo-950">Giá trị ước tính sau kỳ hạn:</span>
+            <span id="calcResult" class="text-xl font-extrabold font-mono-num text-indigo-700">$0.00</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-4">
+          <h2 class="font-extrabold text-base">🔔 Tạo nhanh Cảnh báo giá (Crypto & Chứng khoán)</h2>
+          <div class="flex flex-wrap gap-2">
+            <select id="toolAlertSym" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-50 border border-slate-200"></select>
+            <input id="toolAlertTarget" type="number" step="any" min="0" placeholder="Mức giá USD"
+              class="flex-1 min-w-[140px] px-3 py-2 rounded-xl text-xs font-mono-num bg-slate-50 border border-slate-200" />
+            <button onclick="addPriceAlertFromTool()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white">Lưu cảnh báo</button>
+          </div>
+          <div id="toolAlertsList" class="space-y-2 text-xs font-mono-num"></div>
         </div>
       </div>
     </section>
@@ -430,7 +592,6 @@
         <button onclick="closeWalletModal()" class="text-2xl text-slate-400 hover:text-slate-800 leading-none">&times;</button>
       </div>
 
-      <!-- Nút kết nối ví trình duyệt thật (window.ethereum) -->
       <div class="p-3.5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 flex items-center justify-between gap-3">
         <div>
           <div class="font-extrabold text-sm text-indigo-950">Ví cài sẵn trên trình duyệt (EVM)</div>
@@ -441,13 +602,11 @@
         </button>
       </div>
 
-      <!-- Danh sách ví Web3 chuyển sang ứng dụng ví (Deep Link + quay trở lại) -->
       <div>
         <div class="text-xs font-extrabold text-slate-600 mb-2">Chuyển đến ứng dụng ví Web3 trên thiết bị:</div>
         <div id="web3AppsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- Khu vực ký xác nhận -->
       <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold text-slate-700">Ký xác nhận sở hữu ví cho hồ sơ:</span>
@@ -494,10 +653,9 @@
 
   <script>
     // =========================================================================
-    // 1. DANH MỤC CRYPTO & CHỨNG KHOÁN (LOGO + CÔNG NGHỆ / NHÓM NGÀNH)
+    // 1. DANH MỤC CRYPTO & CHỨNG KHOÁN
     // =========================================================================
     const ASSETS = [
-      // CRYPTO
       { symbol: 'BTC', cgId: 'bitcoin', assetClass: 'crypto', name: 'Bitcoin', category: 'Layer 1', tech: 'PoW • UTXO Script', desc: 'Mạng lưới thanh toán phi tập trung đầu tiên & tài sản dự trữ số.', logo: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', basePrice: 96500, change24h: 2.4, mcap: 1.9e12 },
       { symbol: 'ETH', cgId: 'ethereum', assetClass: 'crypto', name: 'Ethereum', category: 'Layer 1', tech: 'PoS • EVM Smart Contract', desc: 'Nền tảng hợp đồng thông minh & hệ sinh thái DeFi/Rollup.', logo: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', basePrice: 3680, change24h: 3.1, mcap: 4.4e11 },
       { symbol: 'SOL', cgId: 'solana', assetClass: 'crypto', name: 'Solana', category: 'Layer 1', tech: 'PoH + Sealevel VM', desc: 'Blockchain tốc độ cao xử lý giao dịch song song phí thấp.', logo: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', basePrice: 235, change24h: 4.8, mcap: 1.1e11 },
@@ -508,7 +666,6 @@
       { symbol: 'RENDER', cgId: 'render-token', assetClass: 'crypto', name: 'Render', category: 'AI & DePIN', tech: 'DePIN • Distributed GPU', desc: 'Mạng tính toán GPU phi tập trung cho trí tuệ nhân tạo & đồ họa.', logo: 'https://assets.coingecko.com/coins/images/11636/large/rndr.png', basePrice: 8.9, change24h: 6.1, mcap: 4.6e9 },
       { symbol: 'ONDO', cgId: 'ondo-finance', assetClass: 'crypto', name: 'Ondo Finance', category: 'RWA', tech: 'Tokenized Treasuries • RWA', desc: 'Tài sản thực & lợi suất trái phiếu mã hóa trên chuỗi.', logo: 'https://assets.coingecko.com/coins/images/26580/large/ONDO.png', basePrice: 1.62, change24h: 3.4, mcap: 2.3e9 },
 
-      // CHỨNG KHOÁN (US STOCKS & ETFs)
       { symbol: 'NVDA', cgId: null, assetClass: 'stock', name: 'NVIDIA Corp.', category: 'AI & Bán dẫn', tech: 'NASDAQ • CUDA & AI Chips', desc: 'Cổ phiếu tập đoàn chip đồ họa & hạ tầng tính toán AI.', logo: 'https://logo.clearbit.com/nvidia.com', basePrice: 138.5, change24h: 2.85, mcap: 3.38e12 },
       { symbol: 'AAPL', cgId: null, assetClass: 'stock', name: 'Apple Inc.', category: 'Công nghệ tiêu dùng', tech: 'NASDAQ • iOS & Silicon', desc: 'Cổ phiếu hệ sinh thái phần cứng, phần mềm & dịch vụ Apple.', logo: 'https://logo.clearbit.com/apple.com', basePrice: 246.2, change24h: 0.92, mcap: 3.72e12 },
       { symbol: 'TSLA', cgId: null, assetClass: 'stock', name: 'Tesla Inc.', category: 'Xe điện & Năng lượng', tech: 'NASDAQ • EV, FSD & Megapack', desc: 'Cổ phiếu xe điện tự lái, robot & lưu trữ năng lượng quy mô lớn.', logo: 'https://logo.clearbit.com/tesla.com', basePrice: 358.4, change24h: -1.45, mcap: 1.14e12 },
@@ -522,30 +679,32 @@
     };
     ASSETS.forEach(a => { ASSET_MAP[a.symbol] = a; });
 
-    // 12 THƯ MỤC TIỆN ÍCH NGOÀI MÀN HÌNH CHÍNH
+    // GIỮ NGUYÊN 12 THƯ MỤC CŨ + THÊM THƯ MỤC "HỒ SƠ CỦA TÔI" & CÁC TIỆN ÍCH MỚI (KHÔNG BỚT)
     const HOME_FOLDERS = [
+      { title: 'Hồ sơ của tôi', sub: 'Mọi tiện ích cá nhân', icon: '📁', grad: 'from-fuchsia-600 to-purple-600', action: () => switchTab('myprofile') },
       { title: 'Hoán đổi Swap', sub: 'Tức thì đa tài sản', icon: '🔄', grad: 'from-blue-500 to-cyan-500', action: () => switchTab('swap') },
       { title: 'Chứng khoán', sub: 'NVDA, AAPL, TSLA...', icon: '📈', grad: 'from-amber-500 to-orange-500', action: () => openMarketsFiltered('stock') },
       { title: 'Thị trường Coin', sub: 'Giá & công nghệ lõi', icon: '🪙', grad: 'from-indigo-500 to-blue-600', action: () => openMarketsFiltered('crypto') },
-      { title: 'Kết nối & Ký ví', sub: 'Chuyển app ví Web3', icon: '✍️', grad: 'from-fuchsia-500 to-purple-600', action: () => openWalletModal() },
+      { title: 'Kết nối & Ký ví', sub: 'Chuyển app ví Web3', icon: '✍️', grad: 'from-violet-500 to-fuchsia-600', action: () => openWalletModal() },
       { title: 'Ví cá nhân', sub: 'Nạp rút & danh mục', icon: '👛', grad: 'from-emerald-500 to-teal-600', action: () => switchTab('wallet') },
       { title: 'Sinh lời Earn', sub: 'Lợi suất linh hoạt', icon: '💰', grad: 'from-lime-500 to-emerald-600', action: () => switchTab('earn') },
-      { title: 'Giao dịch Pro', sub: 'Biểu đồ & đặt lệnh', icon: '⚡', grad: 'from-violet-500 to-indigo-600', action: () => switchTab('trade') },
-      { title: 'Nạp tài sản', sub: 'Bổ sung số dư nhanh', icon: '📥', grad: 'from-sky-500 to-blue-600', action: () => openDeposit() },
+      { title: 'Giao dịch Pro', sub: 'Biểu đồ & đặt lệnh', icon: '⚡', grad: 'from-sky-500 to-indigo-600', action: () => switchTab('trade') },
+      { title: 'Nạp tài sản', sub: 'Bổ sung số dư nhanh', icon: '📥', grad: 'from-cyan-500 to-blue-600', action: () => openDeposit() },
       { title: 'Rút tài sản', sub: 'Chuyển ra ngoài ví', icon: '📤', grad: 'from-rose-500 to-pink-600', action: () => openWithdraw() },
       { title: 'Hồ sơ riêng', sub: 'Tách biệt từng người', icon: '🛡️', grad: 'from-teal-500 to-cyan-600', action: () => createNewProfile() },
       { title: 'Sao lưu JSON', sub: 'Xuất dữ liệu cá nhân', icon: '💾', grad: 'from-amber-500 to-yellow-500', action: () => exportProfileJson() },
-      { title: 'Làm mới giá', sub: 'Đồng bộ thị trường', icon: '📡', grad: 'from-purple-500 to-pink-500', action: () => refreshAllPrices(true) }
+      { title: 'Làm mới giá', sub: 'Đồng bộ thị trường', icon: '📡', grad: 'from-purple-500 to-pink-500', action: () => refreshAllPrices(true) },
+      { title: 'Máy tính Lãi kép', sub: 'Dự phóng tăng trưởng', icon: '🧮', grad: 'from-indigo-500 to-violet-600', action: () => switchTab('tools') },
+      { title: 'Cảnh báo giá', sub: 'Theo dõi mốc USD', icon: '🔔', grad: 'from-orange-500 to-rose-500', action: () => switchTab('tools') }
     ];
 
-    // DANH SÁCH VÍ WEB3 CHUYỂN SANG ỨNG DỤNG VÍ & QUAY LẠI
     const WEB3_WALLETS = [
-      { id: 'okx', name: 'OKX Wallet', badge: 'Web3 & Multi-chain', scheme: (redirectUrl) => `okx://wallet/dapp/url?dappUrl=${encodeURIComponent(redirectUrl)}`, webFallback: 'https://www.okx.com/web3' },
-      { id: 'metamask', name: 'MetaMask', badge: 'EVM & DApps', scheme: (redirectUrl) => `https://metamask.app.link/dapp/${window.location.host}${window.location.pathname}`, webFallback: 'https://metamask.io/' },
-      { id: 'phantom', name: 'Phantom', badge: 'Solana, ETH & BTC', scheme: (redirectUrl) => `https://phantom.app/ul/browse/${encodeURIComponent(redirectUrl)}?ref=${encodeURIComponent(window.location.origin)}`, webFallback: 'https://phantom.app/' },
-      { id: 'trust', name: 'Trust Wallet', badge: 'Mobile Web3 Wallet', scheme: (redirectUrl) => `https://link.trustwallet.com/open_url?coin_id=60&url=${encodeURIComponent(redirectUrl)}`, webFallback: 'https://trustwallet.com/' },
-      { id: 'bitget', name: 'Bitget Wallet', badge: 'Swap & Web3', scheme: (redirectUrl) => `bitkeep://bkconnect?action=dapp&url=${encodeURIComponent(redirectUrl)}`, webFallback: 'https://web3.bitget.com/' },
-      { id: 'coinbase', name: 'Coinbase Wallet', badge: 'Self-custody Web3', scheme: (redirectUrl) => `https://go.cb-w.com/dapp?cb_url=${encodeURIComponent(redirectUrl)}`, webFallback: 'https://www.coinbase.com/wallet' }
+      { id: 'okx', name: 'OKX Wallet', badge: 'Web3 & Multi-chain', scheme: (r) => `okx://wallet/dapp/url?dappUrl=${encodeURIComponent(r)}`, webFallback: 'https://www.okx.com/web3' },
+      { id: 'metamask', name: 'MetaMask', badge: 'EVM & DApps', scheme: () => `https://metamask.app.link/dapp/${window.location.host}${window.location.pathname}`, webFallback: 'https://metamask.io/' },
+      { id: 'phantom', name: 'Phantom', badge: 'Solana, ETH & BTC', scheme: (r) => `https://phantom.app/ul/browse/${encodeURIComponent(r)}?ref=${encodeURIComponent(window.location.origin)}`, webFallback: 'https://phantom.app/' },
+      { id: 'trust', name: 'Trust Wallet', badge: 'Mobile Web3 Wallet', scheme: (r) => `https://link.trustwallet.com/open_url?coin_id=60&url=${encodeURIComponent(r)}`, webFallback: 'https://trustwallet.com/' },
+      { id: 'bitget', name: 'Bitget Wallet', badge: 'Swap & Web3', scheme: (r) => `bitkeep://bkconnect?action=dapp&url=${encodeURIComponent(r)}`, webFallback: 'https://web3.bitget.com/' },
+      { id: 'coinbase', name: 'Coinbase Wallet', badge: 'Self-custody Web3', scheme: (r) => `https://go.cb-w.com/dapp?cb_url=${encodeURIComponent(r)}`, webFallback: 'https://www.coinbase.com/wallet' }
     ];
 
     const EARN_ITEMS = [
@@ -560,7 +719,8 @@
     // =========================================================================
     // 2. QUẢN LÝ HỒ SƠ CÁ NHÂN RIÊNG BIỆT (PER-USER LOCALSTORAGE)
     // =========================================================================
-    const ACTIVE_KEY = 'novax_v2_active_profile';
+    const ACTIVE_KEY = 'novax_v3_active_profile';
+    const INDEX_KEY = 'novax_v3_profiles_index';
 
     function randStr(n = 8) {
       const c = 'abcdefghijklmnopqrstuvwxyz0123456789';
@@ -587,9 +747,10 @@
 
       return {
         profileId: pid,
-        createdAt: new Date().toISOString(),
+        createdAt: new Date().toLocaleString('vi-VN'),
         balances: bals,
         earn: {},
+        alerts: [],
         wallet: {
           connected: false,
           provider: null,
@@ -601,29 +762,51 @@
       };
     }
 
+    function registerProfileInIndex(pid, createdAt) {
+      const idx = JSON.parse(localStorage.getItem(INDEX_KEY) || '[]');
+      if (!idx.some(item => item.id === pid)) {
+        idx.unshift({ id: pid, createdAt: createdAt || new Date().toLocaleString('vi-VN') });
+        localStorage.setItem(INDEX_KEY, JSON.stringify(idx));
+      }
+    }
+
     function loadOrCreateProfile() {
       let pid = localStorage.getItem(ACTIVE_KEY);
-      if (!pid || !localStorage.getItem('novax_v2_state_' + pid)) {
+      if (!pid || !localStorage.getItem('novax_v3_state_' + pid)) {
         pid = 'user_' + randStr(8);
-        localStorage.setItem('novax_v2_state_' + pid, JSON.stringify(defaultState(pid)));
+        const st = defaultState(pid);
+        localStorage.setItem('novax_v3_state_' + pid, JSON.stringify(st));
         localStorage.setItem(ACTIVE_KEY, pid);
+        registerProfileInIndex(pid, st.createdAt);
       }
       return pid;
     }
 
     let profileId = loadOrCreateProfile();
-    let state = JSON.parse(localStorage.getItem('novax_v2_state_' + profileId));
+    let state = JSON.parse(localStorage.getItem('novax_v3_state_' + profileId));
+    registerProfileInIndex(profileId, state.createdAt);
 
     function saveState() {
-      localStorage.setItem('novax_v2_state_' + profileId, JSON.stringify(state));
+      localStorage.setItem('novax_v3_state_' + profileId, JSON.stringify(state));
       renderTopBar();
+    }
+
+    function switchToSavedProfile(targetId) {
+      const raw = localStorage.getItem('novax_v3_state_' + targetId);
+      if (!raw) return toast('Không tìm thấy hồ sơ.');
+      localStorage.setItem(ACTIVE_KEY, targetId);
+      profileId = targetId;
+      state = JSON.parse(raw);
+      renderAll();
+      toast(`Đã chuyển sang hồ sơ: ${targetId}`);
     }
 
     function createNewProfile() {
       const nextId = 'user_' + randStr(8);
       const fresh = defaultState(nextId);
-      localStorage.setItem('novax_v2_state_' + nextId, JSON.stringify(fresh));
+      localStorage.setItem('novax_v3_state_' + nextId, JSON.stringify(fresh));
       localStorage.setItem(ACTIVE_KEY, nextId);
+      registerProfileInIndex(nextId, fresh.createdAt);
       profileId = nextId;
       state = fresh;
       renderAll();
@@ -631,7 +814,7 @@
     }
 
     function resetProfile() {
-      if (!confirm('Đặt lại số dư, chữ ký ví và lịch sử của hồ sơ này về mặc định?')) return;
+      if (!confirm('Đặt lại số dư, chữ ký ví, cảnh báo giá và lịch sử của hồ sơ này về mặc định?')) return;
       state = defaultState(profileId);
       saveState();
       renderAll();
@@ -670,9 +853,9 @@
     }
 
     // =========================================================================
-    // 3. GIÁ THỊ TRƯỜNG THẬT (COINGECKO CHO CRYPTO + NHỊP BIẾN ĐỘNG CHO TẤT CẢ)
+    // 3. GIÁ THỊ TRƯỜNG
     // =========================================================================
-    let prices = {}; // symbol -> { price, change24h, mcap, series, candles }
+    let prices = {};
 
     function initPrices() {
       Object.values(ASSET_MAP).forEach(a => {
@@ -733,6 +916,7 @@
         if (notify) toast('Đang chạy nhịp cập nhật trực tiếp.');
       } finally {
         if (sp) setTimeout(() => sp.classList.remove('animate-spin'), 400);
+        checkTriggeredAlerts();
         renderPriceViews();
       }
     }
@@ -751,6 +935,7 @@
         }
         p.series[p.series.length - 1] = p.price;
       });
+      checkTriggeredAlerts();
     }
 
     function getPrice(sym) {
@@ -813,20 +998,14 @@
       const w = WEB3_WALLETS.find(item => item.id === walletId);
       const deepLink = decodeURIComponent(encodedDeepLink);
 
-      // Gắn địa chỉ ví cá nhân cho hồ sơ hiện tại và chuẩn bị ký xác nhận khi quay về
-      if (!state.wallet.address) {
-        state.wallet.address = makeMockAddr();
-      }
+      if (!state.wallet.address) state.wallet.address = makeMockAddr();
       state.wallet.connected = true;
       state.wallet.provider = w ? w.name : walletId;
       saveState();
 
       toast(`Đang chuyển đến ${w ? w.name : walletId}... Xác nhận trên ví rồi quay lại để ký.`);
-
-      // Chuyển hướng sang ứng dụng ví qua deep link
       window.location.href = deepLink;
 
-      // Dự phòng nếu mở trên máy tính chưa cài app deep link
       setTimeout(() => {
         if (!document.hidden && webFallback) {
           window.open(webFallback, '_blank', 'noopener,noreferrer');
@@ -852,7 +1031,6 @@
         }
       }
 
-      // Nếu không có ví trình duyệt thì gắn địa chỉ ví cá nhân và ký xác nhận ngay
       if (!state.wallet.address) state.wallet.address = makeMockAddr();
       state.wallet.connected = true;
       state.wallet.provider = 'NOVA X Personal Signer';
@@ -871,16 +1049,11 @@
 
       if (window.ethereum && typeof window.ethereum.request === 'function' && state.wallet.provider === 'Browser Wallet') {
         try {
-          const sig = await window.ethereum.request({
-            method: 'personal_sign',
-            params: [msg, state.wallet.address]
-          });
+          const sig = await window.ethereum.request({ method: 'personal_sign', params: [msg, state.wallet.address] });
           state.wallet.signature = sig;
           state.wallet.signedAt = new Date().toLocaleTimeString('vi-VN');
           saveState();
-          renderWalletModalState();
-          renderTopBar();
-          renderHome();
+          renderPriceViews();
           toast('Đã ký xác nhận thành công bằng ví trình duyệt!');
           return;
         } catch {
@@ -889,23 +1062,18 @@
         }
       }
 
-      // Tạo mã chữ ký xác nhận riêng cho hồ sơ cá nhân này
       const fakeHex = Array.from({ length: 64 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('');
       state.wallet.signature = '0x' + fakeHex;
       state.wallet.signedAt = new Date().toLocaleTimeString('vi-VN');
       saveState();
-      renderWalletModalState();
-      renderTopBar();
-      renderHome();
+      renderPriceViews();
       toast('Đã ký xác nhận ví thành công cho hồ sơ cá nhân!');
     }
 
     function disconnectWallet() {
       state.wallet = { connected: false, provider: null, address: null, signature: null, signedAt: null };
       saveState();
-      renderWalletModalState();
-      renderTopBar();
-      renderHome();
+      renderPriceViews();
       toast('Đã ngắt kết nối ví.');
     }
 
@@ -939,7 +1107,93 @@
     }
 
     // =========================================================================
-    // 5. GIAO DỊCH, SWAP, EARN, VÍ & ĐIỀU HƯỚNG
+    // 5. TIỆN ÍCH MỞ RỘNG (LÃI KÉP & CẢNH BÁO GIÁ CÁ NHÂN)
+    // =========================================================================
+    function runCompoundCalc() {
+      const init = parseFloat(document.getElementById('calcInit')?.value) || 0;
+      const apr = (parseFloat(document.getElementById('calcApr')?.value) || 0) / 100;
+      const years = Math.max(1, Math.min(30, parseInt(document.getElementById('calcYears')?.value, 10) || 1));
+      const total = init * Math.pow(1 + apr, years);
+      const el = document.getElementById('calcResult');
+      if (el) el.textContent = fmtMoney(total);
+    }
+
+    function populateAlertSelects() {
+      const opts = ASSETS.map(a => `<option value="${a.symbol}">${a.symbol} (${fmtMoney(getPrice(a.symbol))})</option>`).join('');
+      const s1 = document.getElementById('mpAlertSym');
+      const s2 = document.getElementById('toolAlertSym');
+      if (s1) s1.innerHTML = opts;
+      if (s2) s2.innerHTML = opts;
+    }
+
+    function createAlert(sym, target) {
+      if (!sym || !target || target <= 0) return toast('Nhập mức giá mục tiêu hợp lệ.');
+      if (!Array.isArray(state.alerts)) state.alerts = [];
+      state.alerts.unshift({
+        id: 'al_' + randStr(6),
+        sym,
+        target: Number(target),
+        triggered: false
+      });
+      saveState();
+      renderAlertsLists();
+      toast(`Đã thêm cảnh báo giá ${sym} tại ${fmtMoney(target)}.`);
+    }
+
+    function addPriceAlert() {
+      const sym = document.getElementById('mpAlertSym').value;
+      const target = parseFloat(document.getElementById('mpAlertTarget').value);
+      createAlert(sym, target);
+      document.getElementById('mpAlertTarget').value = '';
+    }
+
+    function addPriceAlertFromTool() {
+      const sym = document.getElementById('toolAlertSym').value;
+      const target = parseFloat(document.getElementById('toolAlertTarget').value);
+      createAlert(sym, target);
+      document.getElementById('toolAlertTarget').value = '';
+    }
+
+    function removeAlert(id) {
+      state.alerts = (state.alerts || []).filter(a => a.id !== id);
+      saveState();
+      renderAlertsLists();
+    }
+
+    function checkTriggeredAlerts() {
+      if (!Array.isArray(state.alerts) || !state.alerts.length) return;
+      let changed = false;
+      state.alerts.forEach(al => {
+        if (al.triggered) return;
+        const cur = getPrice(al.sym);
+        if (cur > 0 && cur >= al.target) {
+          al.triggered = true;
+          changed = true;
+          toast(`🔔 Giá ${al.sym} đã chạm mốc ${fmtMoney(al.target)}!`);
+        }
+      });
+      if (changed) saveState();
+    }
+
+    function renderAlertsLists() {
+      const list = state.alerts || [];
+      const html = list.length
+        ? list.map(a => `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <span><strong>${a.sym}</strong> mục tiêu <strong>${fmtMoney(a.target)}</strong> ${a.triggered ? '<span class="text-emerald-600 font-bold">(Đã chạm)</span>' : '<span class="text-slate-400">(Đang chờ)</span>'}</span>
+              <button onclick="removeAlert('${a.id}')" class="text-rose-600 font-bold hover:underline">Xóa</button>
+            </div>
+          `).join('')
+        : `<div class="text-slate-400 font-sans text-center py-2">Chưa có cảnh báo giá nào.</div>`;
+
+      const b1 = document.getElementById('mpAlertsList');
+      const b2 = document.getElementById('toolAlertsList');
+      if (b1) b1.innerHTML = html;
+      if (b2) b2.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 6. RENDER HỒ SƠ CỦA TÔI, TRANG CHỦ, THỊ TRƯỜNG, GIAO DỊCH, SWAP, EARN, VÍ
     // =========================================================================
     let currentTab = 'home';
     let assetClassFilter = 'all';
@@ -1018,17 +1272,47 @@
 
     function getTotalNetWorthUsd() {
       let total = state.balances.USD || 0;
-      ASSETS.forEach(a => {
-        total += (state.balances[a.symbol] || 0) * getPrice(a.symbol);
-      });
-      EARN_ITEMS.forEach(e => {
-        total += (state.earn[e.id] || 0) * getPrice(e.sym);
-      });
+      ASSETS.forEach(a => { total += (state.balances[a.symbol] || 0) * getPrice(a.symbol); });
+      EARN_ITEMS.forEach(e => { total += (state.earn[e.id] || 0) * getPrice(e.sym); });
       return total;
+    }
+
+    function renderMyProfileTab() {
+      document.getElementById('mpActiveId').textContent = profileId;
+      document.getElementById('mpCreatedAt').textContent = `Khởi tạo: ${state.createdAt || ''}`;
+      document.getElementById('mpNetWorth').textContent = fmtMoney(getTotalNetWorthUsd());
+
+      const idx = JSON.parse(localStorage.getItem(INDEX_KEY) || '[]');
+      document.getElementById('mpSavedProfilesList').innerHTML = idx.length
+        ? idx.map(item => `
+            <div class="flex items-center justify-between p-2 rounded-xl ${item.id === profileId ? 'bg-fuchsia-50 border border-fuchsia-200' : 'bg-slate-50'}">
+              <span class="font-bold">${item.id} ${item.id === profileId ? '(Đang dùng)' : ''}</span>
+              ${item.id !== profileId ? `<button onclick="switchToSavedProfile('${item.id}')" class="text-blue-600 font-sans font-bold hover:underline">Chuyển</button>` : ''}
+            </div>
+          `).join('')
+        : `<div class="text-slate-400 font-sans">Chưa có hồ sơ khác.</div>`;
+
+      const mpWallet = document.getElementById('mpWalletBox');
+      if (state.wallet.connected && state.wallet.address) {
+        mpWallet.innerHTML = `
+          <div><strong>Ví:</strong> ${state.wallet.provider || 'Web3'} — ${state.wallet.address}</div>
+          <div><strong>Chữ ký:</strong> ${state.wallet.signature ? `${state.wallet.signature.slice(0, 28)}... (${state.wallet.signedAt || ''})` : 'Chưa ký xác nhận'}</div>
+        `;
+      } else {
+        mpWallet.textContent = 'Chưa liên kết ví Web3 cho hồ sơ này.';
+      }
+
+      document.getElementById('mpHistoryList').innerHTML = state.history.length
+        ? state.history.map(h => `<div class="flex justify-between p-2 rounded-xl bg-slate-50"><span>${h.desc}</span><span class="text-slate-400">${h.time}</span></div>`).join('')
+        : `<div class="text-slate-400 font-sans text-center py-3">Chưa có giao dịch nào trên hồ sơ này.</div>`;
+
+      renderAlertsLists();
     }
 
     function renderHome() {
       document.getElementById('homeNetWorth').textContent = fmtMoney(getTotalNetWorthUsd());
+      const hmId = document.getElementById('homeMyProfileId');
+      if (hmId) hmId.textContent = profileId;
 
       document.getElementById('homeFoldersGrid').innerHTML = HOME_FOLDERS.map((f, idx) => `
         <button onclick="HOME_FOLDERS[${idx}].action()" class="util-tile glass-card rounded-2xl p-3.5 text-left transition flex flex-col justify-between gap-2.5">
@@ -1042,7 +1326,7 @@
         </button>
       `).join('');
 
-      const stocks = ASSETS.filter(a => a.assetClass === 'stock').slice(0, 4);
+      const stocks = ASSETS.filter(a => a.assetClass === 'stock').slice(0, 3);
       document.getElementById('homeStocksPreview').innerHTML = stocks.map(s => {
         const p = prices[s.symbol] || { price: s.basePrice, change24h: s.change24h };
         const up = p.change24h >= 0;
@@ -1063,7 +1347,7 @@
         `;
       }).join('');
 
-      const cryptos = ASSETS.filter(a => a.assetClass === 'crypto').slice(0, 4);
+      const cryptos = ASSETS.filter(a => a.assetClass === 'crypto').slice(0, 3);
       document.getElementById('homeCryptoPreview').innerHTML = cryptos.map(c => {
         const p = prices[c.symbol] || { price: c.basePrice, change24h: c.change24h };
         const up = p.change24h >= 0;
@@ -1104,9 +1388,7 @@
       document.getElementById('marketsTableBody').innerHTML = rows.map(a => {
         const p = prices[a.symbol] || { price: a.basePrice, change24h: a.change24h, mcap: a.mcap, series: [] };
         const up = p.change24h >= 0;
-        const badgeClass = a.assetClass === 'stock'
-          ? 'bg-amber-100 text-amber-800'
-          : 'bg-blue-100 text-blue-800';
+        const badgeClass = a.assetClass === 'stock' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800';
         return `
           <tr onclick="openTrade('${a.symbol}')" class="cursor-pointer hover:bg-blue-50/40 transition">
             <td class="py-3 px-3">
@@ -1301,7 +1583,6 @@
         : `<div class="text-slate-400 text-center py-3 font-sans">Chưa có giao dịch nào.</div>`;
     }
 
-    // SWAP
     function populateSwap() {
       const all = ['USD', ...ASSETS.map(a => a.symbol)];
       const opts = all.map(s => `<option value="${s}">${s} — ${ASSET_MAP[s]?.name || s}</option>`).join('');
@@ -1357,7 +1638,6 @@
       toast(`Hoán đổi thành công sang ${fmtQty(out, sOut)} ${sOut}!`);
     }
 
-    // EARN
     function renderEarn() {
       let sumUsd = 0;
       EARN_ITEMS.forEach(e => { sumUsd += (state.earn[e.id] || 0) * getPrice(e.sym); });
@@ -1408,7 +1688,6 @@
       toast('Đã cập nhật gói Sinh lời.');
     }
 
-    // WALLET & IO
     function renderWallet() {
       document.getElementById('walletTotalUsd').textContent = fmtMoney(getTotalNetWorthUsd());
       document.getElementById('walletConnSummary').textContent = state.wallet.connected
@@ -1458,10 +1737,12 @@
       if (amt <= 0) return toast('Nhập số lượng hợp lệ.');
       if (ioMode === 'deposit') {
         state.balances[s] = Number(((state.balances[s] || 0) + amt).toFixed(6));
+        state.history.unshift({ time: new Date().toLocaleTimeString('vi-VN'), desc: `NẠP ${fmtQty(amt, s)} ${s}` });
         toast(`Đã nạp ${fmtQty(amt, s)} ${s}.`);
       } else {
         if (amt > (state.balances[s] || 0) + 1e-8) return toast('Số dư không đủ.');
         state.balances[s] = Number(((state.balances[s] || 0) - amt).toFixed(6));
+        state.history.unshift({ time: new Date().toLocaleTimeString('vi-VN'), desc: `RÚT ${fmtQty(amt, s)} ${s}` });
         toast(`Đã rút ${fmtQty(amt, s)} ${s}.`);
       }
       saveState();
@@ -1481,28 +1762,29 @@
     function renderPriceViews() {
       renderTopBar();
       renderHome();
+      renderMyProfileTab();
       renderMarketsList();
       renderTrade();
       calcSwap();
       renderEarn();
       renderWallet();
+      runCompoundCalc();
     }
 
     function renderAll() {
       renderSubCategories();
       populateTradeSelect();
       populateSwap();
+      populateAlertSelects();
       renderWeb3WalletOptions();
       renderPriceViews();
     }
 
-    // Khởi tạo
     initPrices();
     renderAll();
     switchTab('home');
     refreshAllPrices(false);
 
-    // Nếu người dùng vừa xác nhận ví và quay trở lại trang qua URL redirect
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('wallet_return') === '1') {
       openWalletModal();
