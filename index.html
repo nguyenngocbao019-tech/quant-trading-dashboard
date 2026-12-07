@@ -3,1754 +3,915 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOVA X — Siêu Sàn Giao Dịch & Ví Web3 Cá Nhân</title>
+  <title>NOVA X — Siêu Ứng Dụng Crypto, Chứng Khoán & Ví Web3</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#4f46e5',
-              600: '#4338ca',
-              700: '#3730a3',
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 8% 4%, rgba(59, 130, 246, 0.14), transparent 36%),
+        radial-gradient(circle at 92% 8%, rgba(168, 85, 247, 0.13), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.11), transparent 42%),
+        #f8faff;
+      color: #0f172a;
     }
+
     .font-mono-num {
       font-family: 'JetBrains Mono', monospace;
       font-variant-numeric: tabular-nums;
     }
-    @keyframes flashGreen {
-      0% { background-color: rgba(16, 185, 129, 0.25); }
-      100% { background-color: transparent; }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
     }
-    @keyframes flashRed {
-      0% { background-color: rgba(244, 63, 94, 0.25); }
-      100% { background-color: transparent; }
+
+    .util-tile:hover {
+      transform: translateY(-2px);
     }
-    .flash-up { animation: flashGreen 0.8s ease-out; }
-    .flash-down { animation: flashRed 0.8s ease-out; }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    .dark ::-webkit-scrollbar-thumb { background: #334155; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+<body class="min-h-screen flex flex-col">
 
   <!-- TOP HEADER -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200/80">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand + Nav -->
-      <div class="flex items-center gap-6">
-        <button onclick="switchTab('markets')" class="flex items-center gap-2.5 text-left group">
-          <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center font-extrabold text-lg tracking-tight shadow-sm group-hover:scale-105 transition">
+      <div class="flex items-center gap-5">
+        <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-fuchsia-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-indigo-500/25">
             NX
           </div>
           <div>
-            <div class="font-extrabold text-base tracking-tight leading-none">NOVA X</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">Super Exchange & Web3</div>
+            <div class="font-extrabold text-base tracking-tight leading-none bg-gradient-to-r from-blue-700 via-indigo-700 to-fuchsia-600 bg-clip-text text-transparent">
+              NOVA X
+            </div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Crypto • Stocks • Web3</div>
           </div>
         </button>
 
-        <nav class="hidden md:flex items-center gap-1">
-          <button data-nav="markets" onclick="switchTab('markets')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition">Thị trường</button>
-          <button data-nav="trade" onclick="switchTab('trade')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition">Giao dịch Spot</button>
-          <button data-nav="swap" onclick="switchTab('swap')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition">Hoán đổi DEX</button>
-          <button data-nav="earn" onclick="switchTab('earn')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition">Kiếm tiền (Earn)</button>
-          <button data-nav="wallet" onclick="switchTab('wallet')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition">Ví cá nhân</button>
+        <nav class="hidden lg:flex items-center gap-1">
+          <button data-nav="home" onclick="switchTab('home')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">Trang chủ</button>
+          <button data-nav="markets" onclick="switchTab('markets')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">Thị trường</button>
+          <button data-nav="trade" onclick="switchTab('trade')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">Giao dịch</button>
+          <button data-nav="swap" onclick="switchTab('swap')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">Hoán đổi</button>
+          <button data-nav="earn" onclick="switchTab('earn')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">Sinh lời</button>
+          <button data-nav="wallet" onclick="switchTab('wallet')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold transition">Ví cá nhân</button>
         </nav>
       </div>
 
-      <!-- Right Controls -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <div id="feedStatusBadge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">
+      <div class="flex items-center gap-2">
+        <div id="feedPill" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="feedStatusText">Đang đồng bộ giá thật...</span>
+          <span id="feedText">Đang đồng bộ...</span>
         </div>
 
-        <button onclick="refreshPrices(true)" title="Cập nhật giá ngay" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button onclick="refreshAllPrices(true)" title="Cập nhật giá" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition">
+          <svg id="refreshSpin" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
           </svg>
         </button>
 
-        <button onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <span id="themeIcon" class="text-sm">🌙</span>
-        </button>
-
-        <button onclick="openWalletModal()" id="headerWalletBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white dark:bg-indigo-600 dark:hover:bg-indigo-500 transition flex items-center gap-2 shadow-sm">
-          <span>🔗</span>
-          <span id="headerWalletLabel">Liên kết ví</span>
+        <button onclick="openWalletModal()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:opacity-95 shadow-md shadow-indigo-500/25 flex items-center gap-2 transition">
+          <span>🔐</span>
+          <span id="headerWalletBtnText">Kết nối & Ký ví</span>
         </button>
       </div>
     </div>
 
     <!-- Mobile Nav -->
-    <div class="flex md:hidden items-center gap-1 px-3 py-2 border-t border-slate-100 dark:border-slate-800 overflow-x-auto bg-white dark:bg-slate-900">
-      <button data-nav="markets" onclick="switchTab('markets')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold">Thị trường</button>
-      <button data-nav="trade" onclick="switchTab('trade')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold">Spot</button>
-      <button data-nav="swap" onclick="switchTab('swap')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold">Swap DEX</button>
-      <button data-nav="earn" onclick="switchTab('earn')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold">Earn</button>
-      <button data-nav="wallet" onclick="switchTab('wallet')" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold">Ví cá nhân</button>
+    <div class="flex lg:hidden items-center gap-1.5 px-3 py-2 border-t border-slate-100 overflow-x-auto bg-white">
+      <button data-nav="home" onclick="switchTab('home')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Trang chủ</button>
+      <button data-nav="markets" onclick="switchTab('markets')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Thị trường</button>
+      <button data-nav="trade" onclick="switchTab('trade')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Giao dịch</button>
+      <button data-nav="swap" onclick="switchTab('swap')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Hoán đổi</button>
+      <button data-nav="earn" onclick="switchTab('earn')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Sinh lời</button>
+      <button data-nav="wallet" onclick="switchTab('wallet')" class="nav-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold">Ví cá nhân</button>
     </div>
   </header>
 
-  <!-- PERSONAL ISOLATION BANNER -->
-  <div class="bg-indigo-50/80 dark:bg-indigo-950/30 border-b border-indigo-100 dark:border-indigo-900/50">
+  <!-- PERSONAL PROFILE BAR -->
+  <div class="bg-gradient-to-r from-blue-50 via-indigo-50 to-fuchsia-50 border-b border-indigo-100">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex flex-wrap items-center gap-2 text-indigo-950 dark:text-indigo-200">
-        <span class="font-semibold">Hồ sơ riêng biệt trên thiết bị này:</span>
-        <span id="profileBadge" class="font-mono-num px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 font-semibold"></span>
-        <span class="text-slate-600 dark:text-slate-400 hidden sm:inline">• Dữ liệu lưu cục bộ riêng cho từng người dùng, không chia sẻ chung.</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-bold text-indigo-950">Hồ sơ cá nhân riêng biệt:</span>
+        <span id="profileIdBadge" class="font-mono-num font-bold px-2.5 py-0.5 rounded-lg bg-white text-indigo-700 border border-indigo-200"></span>
+        <span id="walletSignStatus" class="font-semibold text-emerald-700"></span>
       </div>
-      <div class="flex items-center gap-3 font-medium">
-        <button onclick="createNewPersonalProfile()" class="text-indigo-700 dark:text-indigo-300 hover:underline">+ Tạo hồ sơ mới</button>
-        <button onclick="exportPersonalData()" class="text-slate-700 dark:text-slate-300 hover:underline">Xuất JSON</button>
-        <label class="text-slate-700 dark:text-slate-300 hover:underline cursor-pointer">
+      <div class="flex items-center gap-3 font-bold">
+        <button onclick="createNewProfile()" class="text-blue-700 hover:underline">+ Hồ sơ mới</button>
+        <button onclick="exportProfileJson()" class="text-slate-700 hover:underline">Xuất JSON</button>
+        <label class="text-slate-700 hover:underline cursor-pointer">
           Nhập JSON
-          <input type="file" accept=".json" onchange="importPersonalData(event)" class="hidden" />
+          <input type="file" accept=".json" onchange="importProfileJson(event)" class="hidden" />
         </label>
-        <button onclick="resetPersonalData()" class="text-rose-600 dark:text-rose-400 hover:underline">Đặt lại</button>
+        <button onclick="resetProfile()" class="text-rose-600 hover:underline">Đặt lại</button>
       </div>
     </div>
   </div>
 
-  <!-- MAIN CONTAINER -->
-  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">
+  <!-- MAIN CONTENT -->
+  <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
 
-    <!-- ==================== TAB 1: MARKETS ==================== -->
-    <section id="tab-markets" class="tab-panel space-y-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="marketHighlights"></div>
-
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <h1 class="text-lg sm:text-xl font-bold tracking-tight">Thị trường Coin & Công nghệ lõi</h1>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-              Giá & biến động 24h cập nhật trực tiếp từ thị trường thật • Nhấn vào bất kỳ đồng coin nào để mở biểu đồ & đặt lệnh Spot
-            </p>
+    <!-- ==================== HOME HUB (THƯ MỤC & TIỆN ÍCH NGOÀI MÀN HÌNH CHÍNH) ==================== -->
+    <section id="tab-home" class="tab-panel space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-3xl p-5 sm:p-7 bg-gradient-to-r from-blue-600 via-indigo-600 to-fuchsia-600 text-white shadow-xl shadow-indigo-500/20 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-extrabold">
+            <span>⚡ SIÊU ỨNG DỤNG TÀI CHÍNH ĐA TÀI SẢN</span>
           </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Giao dịch Crypto, Chứng khoán Mỹ & Ví Web3 trong một chạm
+          </h1>
+          <p class="text-xs sm:text-sm text-white/90">
+            Mở các thư mục tiện ích ngay bên ngoài màn hình chính, kết nối ví Web3 chuyển ứng dụng & ký xác nhận trực tiếp, dữ liệu lưu tách biệt cho từng cá nhân.
+          </p>
+        </div>
 
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-            <div class="relative">
-              <input id="marketSearch" oninput="renderMarketsTable()" type="text" placeholder="Tìm coin, ký hiệu, công nghệ..."
-                class="w-full sm:w-64 pl-9 pr-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
-              </svg>
+        <div class="glass-card text-slate-900 rounded-2xl p-4 sm:p-5 min-w-[260px] space-y-2">
+          <div class="text-xs font-bold text-slate-500">Tổng tài sản cá nhân</div>
+          <div id="homeNetWorth" class="text-2xl sm:text-3xl font-extrabold font-mono-num text-indigo-700">$0.00</div>
+          <div class="flex items-center gap-2 pt-1">
+            <button onclick="switchTab('wallet')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white transition">Ví & Nạp rút</button>
+            <button onclick="openWalletModal()" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-fuchsia-600 hover:bg-fuchsia-700 text-white transition">Ký ví Web3</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- THƯ MỤC TIỆN ÍCH CHÍNH (12 THƯ MỤC MÀU SẮC RỰC RỠ) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Thư mục & Tiện ích nhanh</h2>
+          <span class="text-xs font-semibold text-slate-500">Chạm để mở ngay</span>
+        </div>
+
+        <div id="homeFoldersGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5"></div>
+      </div>
+
+      <!-- CÁC THƯ MỤC CHUYÊN SÂU BÊN DƯỚI MÀN HÌNH CHÍNH -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Thư mục Chứng khoán -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold">📈</span>
+              <div>
+                <h3 class="font-extrabold text-sm">Thư mục Chứng khoán</h3>
+                <p class="text-[11px] text-slate-500">Cổ phiếu công nghệ & ETF</p>
+              </div>
+            </div>
+            <button onclick="openMarketsFiltered('stock')" class="text-xs font-bold text-blue-600 hover:underline">Xem tất cả →</button>
+          </div>
+          <div id="homeStocksPreview" class="space-y-2"></div>
+        </div>
+
+        <!-- Thư mục Crypto -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-extrabold">🪙</span>
+              <div>
+                <h3 class="font-extrabold text-sm">Thư mục Crypto & L1/L2</h3>
+                <p class="text-[11px] text-slate-500">Công nghệ lõi & giá trực tiếp</p>
+              </div>
+            </div>
+            <button onclick="openMarketsFiltered('crypto')" class="text-xs font-bold text-blue-600 hover:underline">Xem tất cả →</button>
+          </div>
+          <div id="homeCryptoPreview" class="space-y-2"></div>
+        </div>
+
+        <!-- Thư mục Web3 & Ký xác nhận -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center font-extrabold">✍️</span>
+              <div>
+                <h3 class="font-extrabold text-sm">Thư mục Ví & Ký xác nhận</h3>
+                <p class="text-[11px] text-slate-500">Chuyển app ví & xác nhận chữ ký</p>
+              </div>
+            </div>
+            <button onclick="openWalletModal()" class="text-xs font-bold text-fuchsia-600 hover:underline">Mở ví →</button>
+          </div>
+          <div class="p-3 rounded-xl bg-gradient-to-br from-indigo-50 to-fuchsia-50 border border-indigo-100 space-y-2 text-xs">
+            <div class="font-bold text-indigo-950">Trạng thái kết nối & ký ví:</div>
+            <div id="homeWalletDetail" class="font-mono-num text-slate-700 break-all">Chưa kết nối ví Web3</div>
+            <div class="flex gap-2 pt-1">
+              <button onclick="openWalletModal()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold">Kết nối ví</button>
+              <button onclick="signPersonalMessage()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Ký xác nhận</button>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Category Filters -->
-        <div id="categoryFilters" class="px-4 sm:px-5 py-3 border-b border-slate-100 dark:border-slate-800/80 flex items-center gap-2 overflow-x-auto bg-slate-50/50 dark:bg-slate-900/50"></div>
+    <!-- ==================== MARKETS (CRYPTO + STOCKS) ==================== -->
+    <section id="tab-markets" class="tab-panel hidden space-y-5">
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl font-extrabold">Thị trường Crypto & Chứng khoán</h1>
+            <p class="text-xs sm:text-sm text-slate-500">Đầy đủ logo, công nghệ / nhóm ngành, biến động giá và nút giao dịch tức thì</p>
+          </div>
 
-        <!-- Table -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setAssetClassFilter('all')" id="clsAllBtn" class="cls-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white">Tất cả</button>
+            <button onclick="setAssetClassFilter('crypto')" id="clsCryptoBtn" class="cls-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700">Crypto</button>
+            <button onclick="setAssetClassFilter('stock')" id="clsStockBtn" class="cls-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700">Chứng khoán</button>
+            <input id="searchInput" oninput="renderMarketsList()" type="text" placeholder="Tìm mã, tên, công nghệ..."
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div id="subCategoryBar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/80">
-                <th class="py-3.5 px-4 sm:px-5">#</th>
-                <th class="py-3.5 px-4">Đồng coin</th>
-                <th class="py-3.5 px-4">Công nghệ & Kiến trúc</th>
-                <th class="py-3.5 px-4 text-right">Giá hiện tại (USD)</th>
-                <th class="py-3.5 px-4 text-right">24h %</th>
-                <th class="py-3.5 px-4 text-right hidden md:table-cell">Vốn hóa</th>
-                <th class="py-3.5 px-4 text-right hidden lg:table-cell">Khối lượng 24h</th>
-                <th class="py-3.5 px-4 text-center hidden sm:table-cell">Xu hướng 7D</th>
-                <th class="py-3.5 px-4 sm:px-5 text-right">Thao tác</th>
+              <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-3">Tài sản</th>
+                <th class="py-3 px-3">Loại</th>
+                <th class="py-3 px-3">Công nghệ / Nhóm ngành</th>
+                <th class="py-3 px-3 text-right">Giá (USD)</th>
+                <th class="py-3 px-3 text-right">24h %</th>
+                <th class="py-3 px-3 text-right hidden md:table-cell">Vốn hóa</th>
+                <th class="py-3 px-3 text-center hidden sm:table-cell">Biểu đồ</th>
+                <th class="py-3 px-3 text-right">Giao dịch</th>
               </tr>
             </thead>
-            <tbody id="marketsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/70 text-sm"></tbody>
+            <tbody id="marketsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: SPOT TRADE ==================== -->
+    <!-- ==================== TRADE ==================== -->
     <section id="tab-trade" class="tab-panel hidden space-y-5">
-      <!-- Coin Pair Selector Bar -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
-        <div class="flex flex-wrap items-center gap-4">
-          <div class="flex items-center gap-3">
-            <img id="tradeCoinLogo" src="" alt="" class="w-10 h-10 rounded-full object-cover bg-slate-100" />
-            <div>
-              <div class="flex items-center gap-2">
-                <select id="tradeCoinSelect" onchange="selectTradeCoin(this.value)" class="text-lg font-bold bg-transparent focus:outline-none cursor-pointer"></select>
-                <span id="tradeCoinTechBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"></span>
-              </div>
-              <p id="tradeCoinDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img id="tradeLogo" src="" alt="" class="w-11 h-11 rounded-full object-cover bg-slate-100 border border-slate-200" />
+          <div>
+            <div class="flex items-center gap-2">
+              <select id="tradeAssetSelect" onchange="onSelectTradeAsset(this.value)" class="text-lg font-extrabold bg-transparent cursor-pointer focus:outline-none"></select>
+              <span id="tradeTechTag" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700"></span>
             </div>
-          </div>
-
-          <div class="h-8 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
-
-          <div>
-            <div class="text-[11px] text-slate-400">Giá khớp hiện tại</div>
-            <div id="tradeCurrentPrice" class="text-base font-bold font-mono-num"></div>
-          </div>
-
-          <div>
-            <div class="text-[11px] text-slate-400">Biến động 24h</div>
-            <div id="tradeChange24h" class="text-sm font-bold font-mono-num"></div>
-          </div>
-
-          <div class="hidden xl:block">
-            <div class="text-[11px] text-slate-400">Vốn hóa thị trường</div>
-            <div id="tradeMarketCap" class="text-sm font-semibold font-mono-num"></div>
+            <p id="tradeDesc" class="text-xs text-slate-500"></p>
           </div>
         </div>
 
-        <div class="text-xs text-slate-500 dark:text-slate-400">
-          Số dư khả dụng: <strong id="tradeAvailableSummary" class="text-slate-900 dark:text-white font-mono-num"></strong>
+        <div class="flex items-center gap-6 font-mono-num">
+          <div>
+            <div class="text-[11px] text-slate-400 font-sans">Giá hiện tại</div>
+            <div id="tradePriceText" class="text-lg font-extrabold"></div>
+          </div>
+          <div>
+            <div class="text-[11px] text-slate-400 font-sans">24h</div>
+            <div id="tradeChangeText" class="text-sm font-bold"></div>
+          </div>
         </div>
       </div>
 
-      <!-- Main Spot Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Chart -->
-        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col">
+        <div class="lg:col-span-8 glass-card rounded-2xl p-4 sm:p-5">
           <div class="flex items-center justify-between mb-3">
-            <div>
-              <h2 class="font-bold text-base">Biểu đồ giá & Nến (Real-time Feed)</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Cập nhật liên tục theo biến động thị trường thực</p>
-            </div>
-            <div class="flex items-center gap-1.5 text-xs">
-              <button onclick="setChartMode('candle')" id="btnCandleMode" class="px-2.5 py-1 rounded-lg font-semibold bg-slate-900 text-white dark:bg-indigo-600">Nến</button>
-              <button onclick="setChartMode('line')" id="btnLineMode" class="px-2.5 py-1 rounded-lg font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Đường</button>
+            <h2 class="font-extrabold text-base">Biểu đồ giá trực tiếp</h2>
+            <div class="flex gap-1.5 text-xs">
+              <button onclick="setTradeChartType('candle')" id="cTypeCandle" class="px-3 py-1 rounded-lg font-bold bg-blue-600 text-white">Nến</button>
+              <button onclick="setTradeChartType('line')" id="cTypeLine" class="px-3 py-1 rounded-lg font-bold bg-slate-100 text-slate-700">Đường</button>
             </div>
           </div>
-          <div class="relative w-full h-[340px]">
-            <canvas id="spotChartCanvas" class="w-full h-full"></canvas>
+          <div class="h-[330px] w-full">
+            <canvas id="tradeCanvas" class="w-full h-full"></canvas>
           </div>
         </div>
 
-        <!-- Order Book -->
-        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-2.5">
-            <h2 class="font-bold text-sm">Sổ lệnh (Order Book)</h2>
-            <span class="text-[11px] text-slate-400">USD</span>
-          </div>
-          <div class="grid grid-cols-2 text-[11px] text-slate-400 pb-1.5 border-b border-slate-100 dark:border-slate-800">
-            <span>Giá (USD)</span>
-            <span class="text-right">Khối lượng</span>
-          </div>
-          <div id="orderBookAsks" class="space-y-0.5 py-1.5 font-mono-num text-xs"></div>
-          <div id="orderBookMid" class="py-1.5 px-2 my-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono-num font-bold text-sm text-center"></div>
-          <div id="orderBookBids" class="space-y-0.5 py-1.5 font-mono-num text-xs"></div>
-        </div>
-
-        <!-- Buy / Sell Panel -->
-        <div class="lg:col-span-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
-          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
-            <button id="sideBuyBtn" onclick="setOrderSide('buy')" class="py-2 rounded-lg text-sm font-bold transition bg-emerald-600 text-white">Mua</button>
-            <button id="sideSellBtn" onclick="setOrderSide('sell')" class="py-2 rounded-lg text-sm font-bold transition text-slate-600 dark:text-slate-300">Bán</button>
-          </div>
-
-          <div class="flex items-center gap-2 text-xs">
-            <button onclick="setOrderType('market')" id="typeMarketBtn" class="px-3 py-1.5 rounded-lg font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Thị trường (Market)</button>
-            <button onclick="setOrderType('limit')" id="typeLimitBtn" class="px-3 py-1.5 rounded-lg font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">Giới hạn (Limit)</button>
-          </div>
-
-          <div id="limitPriceBox" class="hidden">
-            <label class="block text-xs font-medium text-slate-500 mb-1">Giá đặt lệnh (USD)</label>
-            <input id="orderPriceInput" oninput="updateOrderEstimate()" type="number" step="any"
-              class="w-full px-3 py-2 rounded-xl text-sm font-mono-num bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <div class="lg:col-span-4 glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100">
+            <button onclick="setSide('buy')" id="btnBuy" class="py-2 rounded-lg text-sm font-extrabold bg-emerald-600 text-white">Mua</button>
+            <button onclick="setSide('sell')" id="btnSell" class="py-2 rounded-lg text-sm font-extrabold text-slate-600">Bán</button>
           </div>
 
           <div>
-            <div class="flex items-center justify-between text-xs mb-1">
-              <span id="orderAmountLabel" class="font-medium text-slate-500">Số tiền chi (USD)</span>
-              <span id="orderBalanceHint" class="text-slate-400 font-mono-num"></span>
+            <div class="flex justify-between text-xs mb-1">
+              <span id="tradeInputLabel" class="font-bold text-slate-600">Số tiền (USD)</span>
+              <span id="tradeBalLabel" class="font-mono-num text-slate-500"></span>
             </div>
-            <input id="orderAmountInput" oninput="updateOrderEstimate()" type="number" step="any" min="0" placeholder="0.00"
-              class="w-full px-3 py-2 rounded-xl text-sm font-mono-num bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-
+            <input id="tradeAmtInput" oninput="calcTradeEst()" type="number" step="any" min="0" placeholder="0.00"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono-num bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             <div class="grid grid-cols-4 gap-1.5 mt-2">
-              <button onclick="setOrderPercent(25)" class="py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">25%</button>
-              <button onclick="setOrderPercent(50)" class="py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">50%</button>
-              <button onclick="setOrderPercent(75)" class="py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">75%</button>
-              <button onclick="setOrderPercent(100)" class="py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700">100%</button>
+              <button onclick="pctTrade(25)" class="py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">25%</button>
+              <button onclick="pctTrade(50)" class="py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">50%</button>
+              <button onclick="pctTrade(75)" class="py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">75%</button>
+              <button onclick="pctTrade(100)" class="py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">100%</button>
             </div>
           </div>
 
-          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 space-y-1.5 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs space-y-1.5">
             <div class="flex justify-between">
               <span class="text-slate-500">Ước tính nhận</span>
-              <span id="orderReceiveEstimate" class="font-bold font-mono-num">0.00</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-500">Phí giao dịch (0.1%)</span>
-              <span id="orderFeeEstimate" class="font-mono-num text-slate-500">$0.00</span>
+              <span id="tradeEstOut" class="font-extrabold font-mono-num text-indigo-700">0</span>
             </div>
           </div>
 
-          <button id="submitSpotOrderBtn" onclick="executeSpotOrder()" class="w-full py-3 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition shadow-sm">
-            Mua ngay
+          <button onclick="submitTrade()" id="btnSubmitTrade" class="w-full py-3 rounded-xl text-sm font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 transition">
+            Đặt lệnh Mua
           </button>
         </div>
       </div>
 
-      <!-- Spot Order History -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
-        <h3 class="font-bold text-base mb-3">Lịch sử lệnh Spot cá nhân</h3>
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <h3 class="font-extrabold text-sm mb-3">Lịch sử giao dịch cá nhân</h3>
+        <div id="tradeHistoryBox" class="space-y-2 text-xs font-mono-num"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SWAP ==================== -->
+    <section id="tab-swap" class="tab-panel hidden">
+      <div class="max-w-lg mx-auto glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <h1 class="text-lg font-extrabold">Hoán đổi tức thì (Swap Crypto & Cổ phiếu token hóa)</h1>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex justify-between text-xs text-slate-500">
+            <span>Từ tài sản</span>
+            <button onclick="maxSwap()" class="font-bold text-blue-600">Max: <span id="swapFromBal" class="font-mono-num">0</span></button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <input id="swapInAmt" oninput="calcSwap()" type="number" step="any" min="0" placeholder="0.00"
+              class="w-full bg-transparent text-2xl font-extrabold font-mono-num focus:outline-none" />
+            <select id="swapInSym" onchange="calcSwap()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 font-bold text-sm"></select>
+          </div>
+        </div>
+
+        <div class="flex justify-center -my-2">
+          <button onclick="flipSwap()" class="w-10 h-10 rounded-full bg-white border border-slate-200 shadow flex items-center justify-center font-bold">⇅</button>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex justify-between text-xs text-slate-500">
+            <span>Sang tài sản</span>
+            <span>Số dư: <span id="swapToBal" class="font-mono-num font-bold">0</span></span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <input id="swapOutAmt" readonly type="text" placeholder="0.00"
+              class="w-full bg-transparent text-2xl font-extrabold font-mono-num text-emerald-600 focus:outline-none" />
+            <select id="swapOutSym" onchange="calcSwap()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 font-bold text-sm"></select>
+          </div>
+        </div>
+
+        <button onclick="runSwap()" class="w-full py-3.5 rounded-2xl text-sm font-extrabold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:opacity-95 transition">
+          Hoán đổi ngay
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== EARN ==================== -->
+    <section id="tab-earn" class="tab-panel hidden space-y-5">
+      <div class="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-xl font-extrabold">NOVA X Earn — Sinh lời đa tài sản</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Gửi sinh lời riêng trên hồ sơ của bạn</p>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-slate-500">Tổng đang gửi</div>
+          <div id="earnTotalUsd" class="text-2xl font-extrabold font-mono-num text-emerald-600">$0.00</div>
+        </div>
+      </div>
+      <div id="earnGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== WALLET ==================== -->
+    <section id="tab-wallet" class="tab-panel hidden space-y-5">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold text-slate-500">Tổng giá trị danh mục cá nhân</div>
+            <div id="walletTotalUsd" class="text-3xl font-extrabold font-mono-num text-slate-900 mt-1">$0.00</div>
+            <div id="walletConnSummary" class="text-xs font-mono-num text-indigo-700 mt-1"></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openDeposit()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white">Nạp tài sản</button>
+            <button onclick="openWithdraw()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-900 text-white">Rút tài sản</button>
+            <button onclick="openWalletModal()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-blue-600 to-fuchsia-600 text-white">Kết nối & Ký ví</button>
+          </div>
+        </div>
+
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs sm:text-sm">
+          <table class="w-full text-left text-sm">
             <thead>
-              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                <th class="py-2.5 px-3">Thời gian</th>
-                <th class="py-2.5 px-3">Cặp</th>
-                <th class="py-2.5 px-3">Loại</th>
-                <th class="py-2.5 px-3 text-right">Giá khớp</th>
-                <th class="py-2.5 px-3 text-right">Giá trị USD</th>
-                <th class="py-2.5 px-3 text-right">Số lượng</th>
+              <tr class="border-b border-slate-200 text-xs text-slate-500">
+                <th class="py-2.5">Tài sản</th>
+                <th class="py-2.5 text-right">Số dư</th>
+                <th class="py-2.5 text-right">Giá</th>
+                <th class="py-2.5 text-right">Giá trị USD</th>
               </tr>
             </thead>
-            <tbody id="spotHistoryBody" class="divide-y divide-slate-100 dark:divide-slate-800/70 font-mono-num"></tbody>
+            <tbody id="walletTableBody" class="divide-y divide-slate-100 font-mono-num"></tbody>
           </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: DEX SWAP ==================== -->
-    <section id="tab-swap" class="tab-panel hidden">
-      <div class="max-w-xl mx-auto space-y-5">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h1 class="text-lg font-bold">Hoán đổi tức thì (DEX Swap)</h1>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Định tuyến tối ưu theo giá thị trường thực • Phí 0.15%</p>
-            </div>
-            <div class="flex items-center gap-1.5 text-xs">
-              <span class="text-slate-500">Trượt giá:</span>
-              <button onclick="setSlippage(0.5)" class="slip-btn px-2 py-1 rounded-lg font-semibold bg-indigo-600 text-white">0.5%</button>
-              <button onclick="setSlippage(1.0)" class="slip-btn px-2 py-1 rounded-lg font-semibold bg-slate-100 dark:bg-slate-800">1.0%</button>
-              <button onclick="setSlippage(2.0)" class="slip-btn px-2 py-1 rounded-lg font-semibold bg-slate-100 dark:bg-slate-800">2.0%</button>
-            </div>
-          </div>
-
-          <!-- From Box -->
-          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
-            <div class="flex items-center justify-between text-xs text-slate-500">
-              <span>Chuyển từ</span>
-              <button onclick="fillMaxSwapAmount()" class="hover:text-indigo-600 font-medium">
-                Số dư: <span id="swapFromBalance" class="font-mono-num font-semibold">0</span> (Max)
-              </button>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <input id="swapFromAmount" oninput="updateSwapQuote()" type="number" step="any" min="0" placeholder="0.00"
-                class="w-full bg-transparent text-2xl font-bold font-mono-num focus:outline-none" />
-              <select id="swapFromToken" onchange="updateSwapQuote()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-sm cursor-pointer"></select>
-            </div>
-            <div id="swapFromUsd" class="text-xs text-slate-400 font-mono-num">≈ $0.00</div>
-          </div>
-
-          <!-- Flip Button -->
-          <div class="flex justify-center -my-2 relative z-10">
-            <button onclick="flipSwapTokens()" class="w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow flex items-center justify-center hover:rotate-180 transition duration-300">
-              ⇅
-            </button>
-          </div>
-
-          <!-- To Box -->
-          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
-            <div class="flex items-center justify-between text-xs text-slate-500">
-              <span>Nhận về (ước tính)</span>
-              <span>Số dư: <span id="swapToBalance" class="font-mono-num font-semibold">0</span></span>
-            </div>
-            <div class="flex items-center justify-between gap-3">
-              <input id="swapToAmount" readonly type="text" placeholder="0.00"
-                class="w-full bg-transparent text-2xl font-bold font-mono-num text-emerald-600 dark:text-emerald-400 focus:outline-none" />
-              <select id="swapToToken" onchange="updateSwapQuote()" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-bold text-sm cursor-pointer"></select>
-            </div>
-            <div id="swapToUsd" class="text-xs text-slate-400 font-mono-num">≈ $0.00</div>
-          </div>
-
-          <!-- Quote Details -->
-          <div class="p-3.5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 text-xs space-y-2 border border-slate-100 dark:border-slate-800">
-            <div class="flex justify-between">
-              <span class="text-slate-500">Tỷ giá quy đổi</span>
-              <span id="swapRateText" class="font-mono-num font-semibold">-</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-500">Nhận tối thiểu sau trượt giá</span>
-              <span id="swapMinReceiveText" class="font-mono-num font-semibold">-</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-500">Phí hoán đổi (0.15%)</span>
-              <span id="swapFeeText" class="font-mono-num">-</span>
-            </div>
-          </div>
-
-          <button onclick="executeSwap()" class="w-full py-3.5 rounded-2xl font-bold text-sm bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition">
-            Xác nhận hoán đổi
-          </button>
-        </div>
-
-        <!-- Swap History -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
-          <h3 class="font-bold text-sm mb-3">Lịch sử hoán đổi cá nhân</h3>
-          <div id="swapHistoryList" class="space-y-2 text-xs font-mono-num"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: EARN ==================== -->
-    <section id="tab-earn" class="tab-panel hidden space-y-6">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 class="text-xl font-bold">NOVA X Earn — Sinh lời tài sản</h1>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Gửi tài sản vào gói sinh lời cá nhân, lợi nhuận cộng dồn trực tiếp vào tài khoản của bạn</p>
-        </div>
-        <div class="px-4 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-right">
-          <div class="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium">Tổng đang gửi sinh lời</div>
-          <div id="earnTotalLockedUsd" class="text-lg font-bold font-mono-num text-emerald-700 dark:text-emerald-300">$0.00</div>
-        </div>
-      </div>
-
-      <div id="earnPoolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- ==================== TAB 5: PERSONAL WALLET ==================== -->
-    <section id="tab-wallet" class="tab-panel hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Balance Card -->
-        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div class="text-xs font-medium text-slate-500">Tổng giá trị tài sản ròng (theo giá thị trường thật)</div>
-              <div id="walletTotalUsd" class="text-3xl sm:text-4xl font-extrabold font-mono-num mt-1">$0.00</div>
-              <div id="walletConnectedAddress" class="text-xs font-mono-num text-slate-500 mt-1.5"></div>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="openDepositModal()" class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">Nạp tài sản</button>
-              <button onclick="openWithdrawModal()" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Rút tài sản</button>
-              <button onclick="openWalletModal()" class="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Liên kết ví</button>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto pt-2">
-            <table class="w-full text-left text-sm">
-              <thead>
-                <tr class="border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500">
-                  <th class="py-2.5">Tài sản</th>
-                  <th class="py-2.5 text-right">Số dư</th>
-                  <th class="py-2.5 text-right">Giá (USD)</th>
-                  <th class="py-2.5 text-right">Giá trị (USD)</th>
-                </tr>
-              </thead>
-              <tbody id="walletHoldingsBody" class="divide-y divide-slate-100 dark:divide-slate-800/70 font-mono-num"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Allocation Donut -->
-        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
-          <div>
-            <h2 class="font-bold text-base">Phân bổ danh mục cá nhân</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Tỷ trọng theo giá trị USD hiện tại</p>
-          </div>
-          <div class="flex flex-col sm:flex-row items-center gap-6 my-4">
-            <canvas id="allocationCanvas" width="190" height="190" class="shrink-0"></canvas>
-            <div id="allocationLegend" class="w-full space-y-2 text-xs"></div>
-          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== WALLET CONNECT MODAL ==================== -->
+  <!-- ==================== MODAL KẾT NỐI VÍ WEB3 & KÝ XÁC NHẬN ==================== -->
   <div id="walletModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold">Liên kết ví cho hồ sơ cá nhân</h3>
-        <button onclick="closeWalletModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none">&times;</button>
+        <div>
+          <h3 class="text-lg font-extrabold">Kết nối Ví Web3 & Ký xác nhận</h3>
+          <p class="text-xs text-slate-500">Chuyển sang ứng dụng ví để xác nhận & quay về trang ký xác nhận</p>
+        </div>
+        <button onclick="closeWalletModal()" class="text-2xl text-slate-400 hover:text-slate-800 leading-none">&times;</button>
       </div>
-      <p class="text-xs text-slate-500 dark:text-slate-400">
-        Nếu bạn đã cài ví trình duyệt (MetaMask, OKX Wallet...), bạn có thể kết nối địa chỉ ví thật. Hoặc tạo địa chỉ ví Web3 riêng cho hồ sơ cá nhân này.
-      </p>
 
-      <div class="space-y-2.5">
-        <button onclick="connectBrowserInjectedWallet()" class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 flex items-center justify-between text-left transition">
-          <div>
-            <div class="font-bold text-sm">Ví trình duyệt (MetaMask / OKX / Rabby)</div>
-            <div class="text-xs text-slate-500">Đọc địa chỉ ví thật từ `window.ethereum`</div>
-          </div>
-          <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Kết nối →</span>
-        </button>
-
-        <button onclick="connectSimulatedPersonalWallet('OKX Web3')" class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 flex items-center justify-between text-left transition">
-          <div>
-            <div class="font-bold text-sm">Tạo địa chỉ ví OKX Web3 cá nhân</div>
-            <div class="text-xs text-slate-500">Gắn một địa chỉ ngẫu nhiên riêng cho hồ sơ hiện tại</div>
-          </div>
-          <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Tạo ví →</span>
-        </button>
-
-        <button onclick="connectSimulatedPersonalWallet('Phantom / Solana')" class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 flex items-center justify-between text-left transition">
-          <div>
-            <div class="font-bold text-sm">Tạo địa chỉ ví Solana cá nhân</div>
-            <div class="text-xs text-slate-500">Địa chỉ chuẩn Base58 riêng biệt cho người dùng này</div>
-          </div>
-          <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Tạo ví →</span>
+      <!-- Nút kết nối ví trình duyệt thật (window.ethereum) -->
+      <div class="p-3.5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 flex items-center justify-between gap-3">
+        <div>
+          <div class="font-extrabold text-sm text-indigo-950">Ví cài sẵn trên trình duyệt (EVM)</div>
+          <div class="text-xs text-indigo-700">Kết nối trực tiếp & ký xác nhận thật qua ví trình duyệt</div>
+        </div>
+        <button onclick="connectInjectedWalletAndSign()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white shrink-0">
+          Kết nối & Ký
         </button>
       </div>
 
-      <div id="modalCurrentWalletInfo" class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs"></div>
+      <!-- Danh sách ví Web3 chuyển sang ứng dụng ví (Deep Link + quay trở lại) -->
+      <div>
+        <div class="text-xs font-extrabold text-slate-600 mb-2">Chuyển đến ứng dụng ví Web3 trên thiết bị:</div>
+        <div id="web3AppsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Khu vực ký xác nhận -->
+      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-slate-700">Ký xác nhận sở hữu ví cho hồ sơ:</span>
+          <span id="modalProfileCode" class="text-xs font-mono-num font-bold text-indigo-600"></span>
+        </div>
+        <div id="modalWalletAddressBox" class="text-xs font-mono-num text-slate-600 break-all">Chưa gắn ví</div>
+        <div id="modalSignatureBox" class="text-[11px] font-mono-num text-emerald-700 break-all bg-emerald-50 p-2 rounded-xl hidden"></div>
+        <div class="flex gap-2">
+          <button onclick="signPersonalMessage()" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white">
+            ✍️ Ký xác nhận ngay
+          </button>
+          <button onclick="disconnectWallet()" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100">
+            Ngắt ví
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ==================== DEPOSIT / WITHDRAW MODAL ==================== -->
-  <div id="txModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
+  <!-- MODAL NẠP / RÚT -->
+  <div id="ioModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 id="txModalTitle" class="text-lg font-bold">Nạp tài sản</h3>
-        <button onclick="closeTxModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none">&times;</button>
+        <h3 id="ioTitle" class="text-lg font-extrabold">Nạp tài sản</h3>
+        <button onclick="closeIoModal()" class="text-2xl text-slate-400 hover:text-slate-800 leading-none">&times;</button>
       </div>
-
       <div>
-        <label class="block text-xs font-medium text-slate-500 mb-1">Chọn đồng coin</label>
-        <select id="txCoinSelect" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+        <label class="block text-xs font-bold text-slate-500 mb-1">Chọn tài sản</label>
+        <select id="ioAssetSel" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 border border-slate-200"></select>
       </div>
-
       <div>
-        <label class="block text-xs font-medium text-slate-500 mb-1">Số lượng</label>
-        <input id="txAmountInput" type="number" step="any" min="0" placeholder="0.00"
-          class="w-full px-3 py-2 rounded-xl text-sm font-mono-num bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+        <label class="block text-xs font-bold text-slate-500 mb-1">Số lượng</label>
+        <input id="ioAmtInput" type="number" step="any" min="0" placeholder="0.00"
+          class="w-full px-3.5 py-2.5 rounded-xl text-sm font-mono-num bg-slate-50 border border-slate-200" />
       </div>
-
-      <button id="txConfirmBtn" onclick="confirmTxAction()" class="w-full py-3 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white">
+      <button onclick="confirmIo()" id="ioConfirmBtn" class="w-full py-3 rounded-xl text-sm font-extrabold bg-blue-600 hover:bg-blue-700 text-white">
         Xác nhận
       </button>
     </div>
   </div>
 
   <!-- TOAST -->
-  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-lg"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-xl"></div>
 
   <script>
     // =========================================================================
-    // 1. DANH MỤC COIN, LOGO THẬT & CÔNG NGHỆ LÕI
+    // 1. DANH MỤC CRYPTO & CHỨNG KHOÁN (LOGO + CÔNG NGHỆ / NHÓM NGÀNH)
     // =========================================================================
-    const COINS_META = [
-      { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', category: 'Layer 1', tech: 'PoW • UTXO Script', desc: 'Mạng lưới thanh toán phi tập trung đầu tiên & lưu trữ giá trị nền tảng.', logo: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', fallbackPrice: 96500 },
-      { id: 'ethereum', symbol: 'ETH', name: 'Ethereum', category: 'Layer 1', tech: 'PoS • EVM Smart Contract', desc: 'Nền tảng hợp đồng thông minh lớn nhất với hệ sinh thái DeFi & Rollup.', logo: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', fallbackPrice: 3680 },
-      { id: 'solana', symbol: 'SOL', name: 'Solana', category: 'Layer 1', tech: 'PoH + PoS • Sealevel VM', desc: 'Blockchain hiệu năng cao xử lý giao dịch song song với phí siêu thấp.', logo: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', fallbackPrice: 235 },
-      { id: 'sui', symbol: 'SUI', name: 'Sui', category: 'Layer 1', tech: 'Mysticeti DAG • Move VM', desc: 'Kiến trúc hướng đối tượng theo ngôn ngữ Move, thực thi song song tức thì.', logo: 'https://assets.coingecko.com/coins/images/26375/large/sui-ocean-square.png', fallbackPrice: 4.15 },
-      { id: 'the-open-network', symbol: 'TON', name: 'Toncoin', category: 'Layer 1', tech: 'Infinite Sharding • TVM', desc: 'Blockchain phân mảnh động tích hợp sâu với ứng dụng nhắn tin & mini-app.', logo: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png', fallbackPrice: 6.45 },
-      { id: 'binancecoin', symbol: 'BNB', name: 'BNB', category: 'Layer 1', tech: 'PoSA • EVM + opBNB', desc: 'Token tiện ích cốt lõi cho hệ sinh thái giao dịch và chuỗi thông minh.', logo: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png', fallbackPrice: 690 },
-      { id: 'arbitrum', symbol: 'ARB', name: 'Arbitrum', category: 'Layer 2', tech: 'Optimistic Rollup • Stylus', desc: 'Giải pháp mở rộng Layer 2 cho Ethereum hỗ trợ hợp đồng Rust/C++/WASM.', logo: 'https://assets.coingecko.com/coins/images/16547/large/photo_2023-03-29_21.47.00.jpeg', fallbackPrice: 1.08 },
-      { id: 'optimism', symbol: 'OP', name: 'Optimism', category: 'Layer 2', tech: 'OP Stack • Superchain', desc: 'Hệ sinh thái Layer 2 mô-đun chia sẻ chuẩn bảo mật & cầu nối Superchain.', logo: 'https://assets.coingecko.com/coins/images/25244/large/Optimism.png', fallbackPrice: 2.32 },
-      { id: 'chainlink', symbol: 'LINK', name: 'Chainlink', category: 'DeFi', tech: 'CCIP • Decentralized Oracle', desc: 'Mạng lưới oracle & giao thức tương tác chuỗi chéo chuẩn ngành tài chính.', logo: 'https://assets.coingecko.com/coins/images/877/large/chainlink-new-logo.png', fallbackPrice: 24.8 },
-      { id: 'uniswap', symbol: 'UNI', name: 'Uniswap', category: 'DeFi', tech: 'AMM v4 • Hooks', desc: 'Giao thức tạo lập thị trường tự động (AMM) tiên phong trên Web3.', logo: 'https://assets.coingecko.com/coins/images/12504/large/uniswap-logo.png', fallbackPrice: 14.2 },
-      { id: 'render-token', symbol: 'RENDER', name: 'Render', category: 'AI & DePIN', tech: 'DePIN • Distributed GPU', desc: 'Mạng lưới phân phối sức mạnh tính toán GPU phi tập trung cho AI & 3D.', logo: 'https://assets.coingecko.com/coins/images/11636/large/rndr.png', fallbackPrice: 8.9 },
-      { id: 'fetch-ai', symbol: 'FET', name: 'Artificial Superintelligence', category: 'AI & DePIN', tech: 'Autonomous AI Agents', desc: 'Hạ tầng tác tử AI tự chủ phối hợp dữ liệu và thanh toán trên chuỗi.', logo: 'https://assets.coingecko.com/coins/images/5681/large/Fetch.jpg', fallbackPrice: 1.85 },
-      { id: 'ondo-finance', symbol: 'ONDO', name: 'Ondo Finance', category: 'RWA', tech: 'Tokenized Treasuries • RWA', desc: 'Đưa tài sản thực (trái phiếu, lợi suất tổ chức) lên hạ tầng on-chain.', logo: 'https://assets.coingecko.com/coins/images/26580/large/ONDO.png', fallbackPrice: 1.62 },
-      { id: 'pepe', symbol: 'PEPE', name: 'Pepe', category: 'Meme', tech: 'ERC-20 • Community Meme', desc: 'Tài sản văn hóa cộng đồng thanh khoản cao trên mạng Ethereum.', logo: 'https://assets.coingecko.com/coins/images/29850/large/pepe-token.jpeg', fallbackPrice: 0.000021 }
+    const ASSETS = [
+      // CRYPTO
+      { symbol: 'BTC', cgId: 'bitcoin', assetClass: 'crypto', name: 'Bitcoin', category: 'Layer 1', tech: 'PoW • UTXO Script', desc: 'Mạng lưới thanh toán phi tập trung đầu tiên & tài sản dự trữ số.', logo: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', basePrice: 96500, change24h: 2.4, mcap: 1.9e12 },
+      { symbol: 'ETH', cgId: 'ethereum', assetClass: 'crypto', name: 'Ethereum', category: 'Layer 1', tech: 'PoS • EVM Smart Contract', desc: 'Nền tảng hợp đồng thông minh & hệ sinh thái DeFi/Rollup.', logo: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', basePrice: 3680, change24h: 3.1, mcap: 4.4e11 },
+      { symbol: 'SOL', cgId: 'solana', assetClass: 'crypto', name: 'Solana', category: 'Layer 1', tech: 'PoH + Sealevel VM', desc: 'Blockchain tốc độ cao xử lý giao dịch song song phí thấp.', logo: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', basePrice: 235, change24h: 4.8, mcap: 1.1e11 },
+      { symbol: 'SUI', cgId: 'sui', assetClass: 'crypto', name: 'Sui', category: 'Layer 1', tech: 'Mysticeti DAG • Move VM', desc: 'Kiến trúc hướng đối tượng ngôn ngữ Move thực thi song song.', logo: 'https://assets.coingecko.com/coins/images/26375/large/sui-ocean-square.png', basePrice: 4.15, change24h: 5.6, mcap: 1.2e10 },
+      { symbol: 'TON', cgId: 'the-open-network', assetClass: 'crypto', name: 'Toncoin', category: 'Layer 1', tech: 'Infinite Sharding • TVM', desc: 'Blockchain phân mảnh động phục vụ ứng dụng nhắn tin & Web3.', logo: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png', basePrice: 6.45, change24h: 1.7, mcap: 1.6e10 },
+      { symbol: 'ARB', cgId: 'arbitrum', assetClass: 'crypto', name: 'Arbitrum', category: 'Layer 2', tech: 'Optimistic Rollup • Stylus', desc: 'Giải pháp mở rộng Layer 2 cho Ethereum hỗ trợ Rust/C++/WASM.', logo: 'https://assets.coingecko.com/coins/images/16547/large/photo_2023-03-29_21.47.00.jpeg', basePrice: 1.08, change24h: -1.2, mcap: 4.2e9 },
+      { symbol: 'LINK', cgId: 'chainlink', assetClass: 'crypto', name: 'Chainlink', category: 'DeFi & Oracle', tech: 'CCIP • Decentralized Oracle', desc: 'Mạng oracle & giao thức kết nối dữ liệu/tài sản chuỗi chéo.', logo: 'https://assets.coingecko.com/coins/images/877/large/chainlink-new-logo.png', basePrice: 24.8, change24h: 2.9, mcap: 1.5e10 },
+      { symbol: 'RENDER', cgId: 'render-token', assetClass: 'crypto', name: 'Render', category: 'AI & DePIN', tech: 'DePIN • Distributed GPU', desc: 'Mạng tính toán GPU phi tập trung cho trí tuệ nhân tạo & đồ họa.', logo: 'https://assets.coingecko.com/coins/images/11636/large/rndr.png', basePrice: 8.9, change24h: 6.1, mcap: 4.6e9 },
+      { symbol: 'ONDO', cgId: 'ondo-finance', assetClass: 'crypto', name: 'Ondo Finance', category: 'RWA', tech: 'Tokenized Treasuries • RWA', desc: 'Tài sản thực & lợi suất trái phiếu mã hóa trên chuỗi.', logo: 'https://assets.coingecko.com/coins/images/26580/large/ONDO.png', basePrice: 1.62, change24h: 3.4, mcap: 2.3e9 },
+
+      // CHỨNG KHOÁN (US STOCKS & ETFs)
+      { symbol: 'NVDA', cgId: null, assetClass: 'stock', name: 'NVIDIA Corp.', category: 'AI & Bán dẫn', tech: 'NASDAQ • CUDA & AI Chips', desc: 'Cổ phiếu tập đoàn chip đồ họa & hạ tầng tính toán AI.', logo: 'https://logo.clearbit.com/nvidia.com', basePrice: 138.5, change24h: 2.85, mcap: 3.38e12 },
+      { symbol: 'AAPL', cgId: null, assetClass: 'stock', name: 'Apple Inc.', category: 'Công nghệ tiêu dùng', tech: 'NASDAQ • iOS & Silicon', desc: 'Cổ phiếu hệ sinh thái phần cứng, phần mềm & dịch vụ Apple.', logo: 'https://logo.clearbit.com/apple.com', basePrice: 246.2, change24h: 0.92, mcap: 3.72e12 },
+      { symbol: 'TSLA', cgId: null, assetClass: 'stock', name: 'Tesla Inc.', category: 'Xe điện & Năng lượng', tech: 'NASDAQ • EV, FSD & Megapack', desc: 'Cổ phiếu xe điện tự lái, robot & lưu trữ năng lượng quy mô lớn.', logo: 'https://logo.clearbit.com/tesla.com', basePrice: 358.4, change24h: -1.45, mcap: 1.14e12 },
+      { symbol: 'MSFT', cgId: null, assetClass: 'stock', name: 'Microsoft Corp.', category: 'Cloud & AI', tech: 'NASDAQ • Azure & Copilot', desc: 'Cổ phiếu điện toán đám mây doanh nghiệp, phần mềm & AI.', logo: 'https://logo.clearbit.com/microsoft.com', basePrice: 442.8, change24h: 1.18, mcap: 3.29e12 },
+      { symbol: 'COIN', cgId: null, assetClass: 'stock', name: 'Coinbase Global', category: 'Fintech & Crypto', tech: 'NASDAQ • Exchange & Base', desc: 'Cổ phiếu nền tảng hạ tầng & giao dịch tài sản số niêm yết.', logo: 'https://logo.clearbit.com/coinbase.com', basePrice: 278.6, change24h: 4.12, mcap: 6.9e10 },
+      { symbol: 'SPY', cgId: null, assetClass: 'stock', name: 'SPDR S&P 500 ETF', category: 'ETF Chỉ số', tech: 'NYSE Arca • 500 Large Caps', desc: 'Quỹ ETF mô phỏng 500 doanh nghiệp lớn nhất thị trường Mỹ.', logo: 'https://logo.clearbit.com/ssga.com', basePrice: 605.3, change24h: 0.64, mcap: 6.1e11 }
     ];
 
-    // Thêm USD làm tài sản thanh toán/nạp rút cơ sở
-    const ASSET_DEFS = {
-      USD: { symbol: 'USD', name: 'US Dollar Balance', tech: 'Account Settlement Unit', logo: 'https://assets.coingecko.com/coins/images/325/large/Tether.png', isStable: true }
+    const ASSET_MAP = {
+      USD: { symbol: 'USD', assetClass: 'fiat', name: 'USD Balance', category: 'Thanh toán', tech: 'Account Settlement', logo: 'https://assets.coingecko.com/coins/images/325/large/Tether.png', basePrice: 1, change24h: 0, mcap: 0 }
     };
-    COINS_META.forEach(c => {
-      ASSET_DEFS[c.symbol] = { symbol: c.symbol, name: c.name, tech: c.tech, logo: c.logo, isStable: false };
-    });
+    ASSETS.forEach(a => { ASSET_MAP[a.symbol] = a; });
 
-    const EARN_POOLS = [
-      { id: 'pool-usd', symbol: 'USD', apr: 9.5, term: 'Linh hoạt', min: 10 },
-      { id: 'pool-eth', symbol: 'ETH', apr: 4.8, term: 'Staking linh hoạt', min: 0.01 },
-      { id: 'pool-sol', symbol: 'SOL', apr: 7.2, term: 'Validator linh hoạt', min: 0.1 },
-      { id: 'pool-sui', symbol: 'SUI', apr: 8.6, term: 'Linh hoạt', min: 5 },
-      { id: 'pool-ton', symbol: 'TON', apr: 6.4, term: 'Linh hoạt', min: 2 },
-      { id: 'pool-link', symbol: 'LINK', apr: 5.2, term: 'Linh hoạt', min: 1 }
+    // 12 THƯ MỤC TIỆN ÍCH NGOÀI MÀN HÌNH CHÍNH
+    const HOME_FOLDERS = [
+      { title: 'Hoán đổi Swap', sub: 'Tức thì đa tài sản', icon: '🔄', grad: 'from-blue-500 to-cyan-500', action: () => switchTab('swap') },
+      { title: 'Chứng khoán', sub: 'NVDA, AAPL, TSLA...', icon: '📈', grad: 'from-amber-500 to-orange-500', action: () => openMarketsFiltered('stock') },
+      { title: 'Thị trường Coin', sub: 'Giá & công nghệ lõi', icon: '🪙', grad: 'from-indigo-500 to-blue-600', action: () => openMarketsFiltered('crypto') },
+      { title: 'Kết nối & Ký ví', sub: 'Chuyển app ví Web3', icon: '✍️', grad: 'from-fuchsia-500 to-purple-600', action: () => openWalletModal() },
+      { title: 'Ví cá nhân', sub: 'Nạp rút & danh mục', icon: '👛', grad: 'from-emerald-500 to-teal-600', action: () => switchTab('wallet') },
+      { title: 'Sinh lời Earn', sub: 'Lợi suất linh hoạt', icon: '💰', grad: 'from-lime-500 to-emerald-600', action: () => switchTab('earn') },
+      { title: 'Giao dịch Pro', sub: 'Biểu đồ & đặt lệnh', icon: '⚡', grad: 'from-violet-500 to-indigo-600', action: () => switchTab('trade') },
+      { title: 'Nạp tài sản', sub: 'Bổ sung số dư nhanh', icon: '📥', grad: 'from-sky-500 to-blue-600', action: () => openDeposit() },
+      { title: 'Rút tài sản', sub: 'Chuyển ra ngoài ví', icon: '📤', grad: 'from-rose-500 to-pink-600', action: () => openWithdraw() },
+      { title: 'Hồ sơ riêng', sub: 'Tách biệt từng người', icon: '🛡️', grad: 'from-teal-500 to-cyan-600', action: () => createNewProfile() },
+      { title: 'Sao lưu JSON', sub: 'Xuất dữ liệu cá nhân', icon: '💾', grad: 'from-amber-500 to-yellow-500', action: () => exportProfileJson() },
+      { title: 'Làm mới giá', sub: 'Đồng bộ thị trường', icon: '📡', grad: 'from-purple-500 to-pink-500', action: () => refreshAllPrices(true) }
+    ];
+
+    // DANH SÁCH VÍ WEB3 CHUYỂN SANG ỨNG DỤNG VÍ & QUAY LẠI
+    const WEB3_WALLETS = [
+      { id: 'okx', name: 'OKX Wallet', badge: 'Web3 & Multi-chain', scheme: (redirectUrl) => `okx://wallet/dapp/url?dappUrl=${encodeURIComponent(redirectUrl)}`, webFallback: 'https://www.okx.com/web3' },
+      { id: 'metamask', name: 'MetaMask', badge: 'EVM & DApps', scheme: (redirectUrl) => `https://metamask.app.link/dapp/${window.location.host}${window.location.pathname}`, webFallback: 'https://metamask.io/' },
+      { id: 'phantom', name: 'Phantom', badge: 'Solana, ETH & BTC', scheme: (redirectUrl) => `https://phantom.app/ul/browse/${encodeURIComponent(redirectUrl)}?ref=${encodeURIComponent(window.location.origin)}`, webFallback: 'https://phantom.app/' },
+      { id: 'trust', name: 'Trust Wallet', badge: 'Mobile Web3 Wallet', scheme: (redirectUrl) => `https://link.trustwallet.com/open_url?coin_id=60&url=${encodeURIComponent(redirectUrl)}`, webFallback: 'https://trustwallet.com/' },
+      { id: 'bitget', name: 'Bitget Wallet', badge: 'Swap & Web3', scheme: (redirectUrl) => `bitkeep://bkconnect?action=dapp&url=${encodeURIComponent(redirectUrl)}`, webFallback: 'https://web3.bitget.com/' },
+      { id: 'coinbase', name: 'Coinbase Wallet', badge: 'Self-custody Web3', scheme: (redirectUrl) => `https://go.cb-w.com/dapp?cb_url=${encodeURIComponent(redirectUrl)}`, webFallback: 'https://www.coinbase.com/wallet' }
+    ];
+
+    const EARN_ITEMS = [
+      { id: 'earn-usd', sym: 'USD', apr: 9.2, min: 10 },
+      { id: 'earn-eth', sym: 'ETH', apr: 4.9, min: 0.01 },
+      { id: 'earn-sol', sym: 'SOL', apr: 7.4, min: 0.1 },
+      { id: 'earn-nvda', sym: 'NVDA', apr: 3.6, min: 0.05 },
+      { id: 'earn-spy', sym: 'SPY', apr: 4.1, min: 0.05 },
+      { id: 'earn-sui', sym: 'SUI', apr: 8.5, min: 5 }
     ];
 
     // =========================================================================
-    // 2. QUẢN LÝ DỮ LIỆU CÁ NHÂN RIÊNG BIỆT (PER-USER ISOLATION)
+    // 2. QUẢN LÝ HỒ SƠ CÁ NHÂN RIÊNG BIỆT (PER-USER LOCALSTORAGE)
     // =========================================================================
-    const ACTIVE_PROFILE_KEY = 'novax_active_profile_id_v1';
-    const PROFILES_INDEX_KEY = 'novax_profiles_index_v1';
+    const ACTIVE_KEY = 'novax_v2_active_profile';
 
-    function generateId(len = 8) {
-      const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
-      let out = '';
-      for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
-      return out;
+    function randStr(n = 8) {
+      const c = 'abcdefghijklmnopqrstuvwxyz0123456789';
+      let s = '';
+      for (let i = 0; i < n; i++) s += c[Math.floor(Math.random() * c.length)];
+      return s;
     }
 
-    function generateEvmAddress() {
-      const hex = '0123456789abcdef';
-      let addr = '0x';
-      for (let i = 0; i < 40; i++) addr += hex[Math.floor(Math.random() * hex.length)];
-      return addr;
+    function makeMockAddr() {
+      const h = '0123456789abcdef';
+      let a = '0x';
+      for (let i = 0; i < 40; i++) a += h[Math.floor(Math.random() * h.length)];
+      return a;
     }
 
-    function generateSolAddress() {
-      const b58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
-      let addr = '';
-      for (let i = 0; i < 44; i++) addr += b58[Math.floor(Math.random() * b58.length)];
-      return addr;
-    }
+    function defaultState(pid) {
+      const bals = { USD: 15000 };
+      ASSETS.forEach(a => { bals[a.symbol] = 0; });
+      bals.BTC = 0.05;
+      bals.ETH = 1.0;
+      bals.SOL = 10;
+      bals.NVDA = 5;
+      bals.AAPL = 4;
 
-    function createDefaultUserState(profileId) {
       return {
-        profileId,
+        profileId: pid,
         createdAt: new Date().toISOString(),
-        theme: 'light',
+        balances: bals,
+        earn: {},
         wallet: {
           connected: false,
           provider: null,
-          address: null
+          address: null,
+          signature: null,
+          signedAt: null
         },
-        balances: {
-          USD: 10000,
-          BTC: 0.05,
-          ETH: 1.2,
-          SOL: 15,
-          SUI: 200,
-          TON: 0,
-          ARB: 0,
-          OP: 0,
-          LINK: 0,
-          UNI: 0,
-          RENDER: 0,
-          FET: 0,
-          ONDO: 0,
-          PEPE: 0,
-          BNB: 0
-        },
-        earnStaked: {}, // { [poolId]: amount }
-        spotOrders: [],
-        swapHistory: []
+        history: []
       };
     }
 
-    function getUserStorageKey(profileId) {
-      return `novax_user_state_${profileId}`;
-    }
-
-    function getOrInitActiveProfileId() {
-      let activeId = localStorage.getItem(ACTIVE_PROFILE_KEY);
-      let index = JSON.parse(localStorage.getItem(PROFILES_INDEX_KEY) || '[]');
-      if (!activeId || !localStorage.getItem(getUserStorageKey(activeId))) {
-        activeId = 'user_' + generateId(8);
-        const initialState = createDefaultUserState(activeId);
-        localStorage.setItem(getUserStorageKey(activeId), JSON.stringify(initialState));
-        localStorage.setItem(ACTIVE_PROFILE_KEY, activeId);
-        index.unshift({ id: activeId, createdAt: initialState.createdAt });
-        localStorage.setItem(PROFILES_INDEX_KEY, JSON.stringify(index));
+    function loadOrCreateProfile() {
+      let pid = localStorage.getItem(ACTIVE_KEY);
+      if (!pid || !localStorage.getItem('novax_v2_state_' + pid)) {
+        pid = 'user_' + randStr(8);
+        localStorage.setItem('novax_v2_state_' + pid, JSON.stringify(defaultState(pid)));
+        localStorage.setItem(ACTIVE_KEY, pid);
       }
-      return activeId;
+      return pid;
     }
 
-    let currentProfileId = getOrInitActiveProfileId();
-    let userState = JSON.parse(localStorage.getItem(getUserStorageKey(currentProfileId)));
+    let profileId = loadOrCreateProfile();
+    let state = JSON.parse(localStorage.getItem('novax_v2_state_' + profileId));
 
-    function saveUserState() {
-      localStorage.setItem(getUserStorageKey(currentProfileId), JSON.stringify(userState));
-      renderProfileBanner();
+    function saveState() {
+      localStorage.setItem('novax_v2_state_' + profileId, JSON.stringify(state));
+      renderTopBar();
     }
 
-    function createNewPersonalProfile() {
-      const newId = 'user_' + generateId(8);
-      const freshState = createDefaultUserState(newId);
-      localStorage.setItem(getUserStorageKey(newId), JSON.stringify(freshState));
-      localStorage.setItem(ACTIVE_PROFILE_KEY, newId);
-
-      const index = JSON.parse(localStorage.getItem(PROFILES_INDEX_KEY) || '[]');
-      index.unshift({ id: newId, createdAt: freshState.createdAt });
-      localStorage.setItem(PROFILES_INDEX_KEY, JSON.stringify(index));
-
-      currentProfileId = newId;
-      userState = freshState;
-      applyTheme();
+    function createNewProfile() {
+      const nextId = 'user_' + randStr(8);
+      const fresh = defaultState(nextId);
+      localStorage.setItem('novax_v2_state_' + nextId, JSON.stringify(fresh));
+      localStorage.setItem(ACTIVE_KEY, nextId);
+      profileId = nextId;
+      state = fresh;
       renderAll();
-      showToast(`Đã tạo hồ sơ cá nhân mới: ${newId}`);
+      toast(`Đã tạo hồ sơ cá nhân mới: ${nextId}`);
     }
 
-    function resetPersonalData() {
-      if (!confirm('Đặt lại toàn bộ số dư và lịch sử của hồ sơ cá nhân hiện tại về mặc định?')) return;
-      userState = createDefaultUserState(currentProfileId);
-      saveUserState();
+    function resetProfile() {
+      if (!confirm('Đặt lại số dư, chữ ký ví và lịch sử của hồ sơ này về mặc định?')) return;
+      state = defaultState(profileId);
+      saveState();
       renderAll();
-      showToast('Đã đặt lại dữ liệu hồ sơ cá nhân.');
+      toast('Đã đặt lại hồ sơ cá nhân.');
     }
 
-    function exportPersonalData() {
-      const blob = new Blob([JSON.stringify(userState, null, 2)], { type: 'application/json' });
+    function exportProfileJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `novax_${currentProfileId}_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `novax_${profileId}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Đã xuất file dữ liệu cá nhân (.json).');
+      toast('Đã xuất file dữ liệu cá nhân.');
     }
 
-    function importPersonalData(event) {
-      const file = event.target.files[0];
+    function importProfileJson(e) {
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = (ev) => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (!parsed.balances || typeof parsed.balances !== 'object') {
-            throw new Error('File không hợp lệ');
-          }
-          userState = {
-            ...createDefaultUserState(currentProfileId),
-            ...parsed,
-            profileId: currentProfileId,
-            balances: { ...createDefaultUserState(currentProfileId).balances, ...parsed.balances }
-          };
-          saveUserState();
-          applyTheme();
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.balances) throw new Error('Invalid');
+          state = { ...defaultState(profileId), ...parsed, profileId, balances: { ...defaultState(profileId).balances, ...parsed.balances } };
+          saveState();
           renderAll();
-          showToast('Đã nhập dữ liệu cá nhân thành công!');
-        } catch (err) {
-          showToast('File JSON không đúng định dạng NOVA X.');
+          toast('Đã nhập dữ liệu cá nhân thành công.');
+        } catch {
+          toast('File JSON không hợp lệ.');
         }
       };
       reader.readAsText(file);
-      event.target.value = '';
+      e.target.value = '';
     }
 
     // =========================================================================
-    // 3. DỮ LIỆU THỊ TRƯỜNG THẬT (COINGECKO API + CẬP NHẬT LIÊN TỤC)
+    // 3. GIÁ THỊ TRƯỜNG THẬT (COINGECKO CHO CRYPTO + NHỊP BIẾN ĐỘNG CHO TẤT CẢ)
     // =========================================================================
-    let marketData = {}; // symbol -> { price, change24h, marketCap, volume24h, sparkline, candles, prevPrice }
-    let activeCategory = 'Tất cả';
-    let activeTab = 'markets';
-    let selectedTradeSymbol = 'BTC';
-    let orderSide = 'buy';
-    let orderType = 'market';
-    let chartMode = 'candle';
-    let swapSlippage = 0.5;
-    let txModalMode = 'deposit';
+    let prices = {}; // symbol -> { price, change24h, mcap, series, candles }
 
-    function initFallbackMarketData() {
-      COINS_META.forEach(coin => {
-        const base = coin.fallbackPrice;
-        const spark = Array.from({ length: 24 }, (_, i) => {
-          const wave = Math.sin(i * 0.45) * 0.025 + (Math.random() - 0.5) * 0.015;
-          return base * (1 + wave);
-        });
-        spark[spark.length - 1] = base;
-        marketData[coin.symbol] = {
-          price: base,
-          prevPrice: base,
-          change24h: Number(((Math.random() - 0.35) * 8).toFixed(2)),
-          marketCap: base * 18000000,
-          volume24h: base * 2200000,
-          sparkline: spark,
-          candles: buildCandlesFromSeries(spark)
+    function initPrices() {
+      Object.values(ASSET_MAP).forEach(a => {
+        const series = Array.from({ length: 24 }, (_, i) => a.basePrice * (1 + Math.sin(i * 0.4) * 0.018 + (Math.random() - 0.5) * 0.01));
+        series[series.length - 1] = a.basePrice;
+        prices[a.symbol] = {
+          price: a.basePrice,
+          change24h: a.change24h,
+          mcap: a.mcap,
+          series,
+          candles: series.map((close, idx) => {
+            const open = idx === 0 ? close * 0.996 : series[idx - 1];
+            const spread = Math.max(open, close) * 0.006;
+            return { open, close, high: Math.max(open, close) + Math.random() * spread, low: Math.min(open, close) - Math.random() * spread };
+          })
         };
       });
     }
 
-    function buildCandlesFromSeries(series) {
-      return series.map((close, idx) => {
-        const open = idx === 0 ? close * 0.996 : series[idx - 1];
-        const spread = Math.max(open, close) * 0.008;
-        const high = Math.max(open, close) + Math.random() * spread;
-        const low = Math.min(open, close) - Math.random() * spread;
-        return { open, high, low, close };
-      });
-    }
+    async function refreshAllPrices(notify = false) {
+      const sp = document.getElementById('refreshSpin');
+      if (sp) sp.classList.add('animate-spin');
 
-    async function refreshPrices(showFeedback = false) {
-      const icon = document.getElementById('refreshIcon');
-      if (icon) icon.classList.add('animate-spin');
-
-      const ids = COINS_META.map(c => c.id).join(',');
-      const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(ids)}&order=market_cap_desc&per_page=50&page=1&sparkline=true&price_change_percentage=24h`;
-
+      const cryptoList = ASSETS.filter(a => a.assetClass === 'crypto' && a.cgId);
+      const ids = cryptoList.map(a => a.cgId).join(',');
       try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('API status ' + res.status);
-        const list = await res.json();
-        if (!Array.isArray(list) || list.length === 0) throw new Error('Empty payload');
+        const res = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(ids)}&sparkline=true&price_change_percentage=24h`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const mapById = {};
+        data.forEach(item => { mapById[item.id] = item; });
 
-        const byId = {};
-        list.forEach(item => { byId[item.id] = item; });
-
-        COINS_META.forEach(coin => {
-          const apiItem = byId[coin.id];
-          if (!apiItem || typeof apiItem.current_price !== 'number') return;
-
-          const prevPrice = marketData[coin.symbol]?.price ?? apiItem.current_price;
-          const nextPrice = apiItem.current_price;
-          const spark = (apiItem.sparkline_in_7d?.price && apiItem.sparkline_in_7d.price.length > 5)
-            ? apiItem.sparkline_in_7d.price.slice(-28)
-            : (marketData[coin.symbol]?.sparkline || [nextPrice]);
-
-          spark[spark.length - 1] = nextPrice;
-
-          marketData[coin.symbol] = {
-            price: nextPrice,
-            prevPrice,
-            change24h: typeof apiItem.price_change_percentage_24h === 'number' ? apiItem.price_change_percentage_24h : 0,
-            marketCap: apiItem.market_cap || 0,
-            volume24h: apiItem.total_volume || 0,
-            sparkline: spark,
-            candles: buildCandlesFromSeries(spark)
+        cryptoList.forEach(a => {
+          const item = mapById[a.cgId];
+          if (!item || typeof item.current_price !== 'number') return;
+          const series = (item.sparkline_in_7d?.price && item.sparkline_in_7d.price.length > 4)
+            ? item.sparkline_in_7d.price.slice(-24)
+            : prices[a.symbol].series;
+          series[series.length - 1] = item.current_price;
+          prices[a.symbol] = {
+            price: item.current_price,
+            change24h: item.price_change_percentage_24h ?? prices[a.symbol].change24h,
+            mcap: item.market_cap || prices[a.symbol].mcap,
+            series,
+            candles: series.map((close, idx) => {
+              const open = idx === 0 ? close * 0.996 : series[idx - 1];
+              const spread = Math.max(open, close) * 0.006;
+              return { open, close, high: Math.max(open, close) + Math.random() * spread, low: Math.min(open, close) - Math.random() * spread };
+            })
           };
         });
 
-        setFeedStatus(true, `Giá thật CoinGecko • ${new Date().toLocaleTimeString('vi-VN')}`);
-        if (showFeedback) showToast('Đã cập nhật giá thị trường thực.');
-      } catch (err) {
-        // Nếu bị rate limit hoặc offline, vẫn giữ giá nền tảng và cập nhật nến thời gian thực
-        nudgeLiveTick();
-        setFeedStatus(false, `Chế độ nhịp trực tiếp • ${new Date().toLocaleTimeString('vi-VN')}`);
-        if (showFeedback) showToast('Đang dùng nhịp cập nhật trực tiếp do giới hạn API.');
+        document.getElementById('feedText').textContent = `CoinGecko Live • ${new Date().toLocaleTimeString('vi-VN')}`;
+        if (notify) toast('Đã cập nhật giá thị trường.');
+      } catch {
+        tickPrices();
+        document.getElementById('feedText').textContent = `Nhịp trực tiếp • ${new Date().toLocaleTimeString('vi-VN')}`;
+        if (notify) toast('Đang chạy nhịp cập nhật trực tiếp.');
       } finally {
-        if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 400);
-        renderDynamicPriceViews();
+        if (sp) setTimeout(() => sp.classList.remove('animate-spin'), 400);
+        renderPriceViews();
       }
     }
 
-    function nudgeLiveTick() {
-      COINS_META.forEach(coin => {
-        const d = marketData[coin.symbol];
-        if (!d) return;
-        d.prevPrice = d.price;
-        // Dao động nhỏ tự nhiên (+/- 0.08%) quanh giá thật hiện tại
-        const delta = (Math.random() - 0.495) * 0.0016;
-        d.price = Math.max(0.0000001, d.price * (1 + delta));
-
-        const lastCandle = d.candles[d.candles.length - 1];
-        if (lastCandle) {
-          lastCandle.close = d.price;
-          lastCandle.high = Math.max(lastCandle.high, d.price);
-          lastCandle.low = Math.min(lastCandle.low, d.price);
+    function tickPrices() {
+      ASSETS.forEach(a => {
+        const p = prices[a.symbol];
+        if (!p) return;
+        const delta = (Math.random() - 0.495) * 0.0014;
+        p.price = Math.max(0.0001, p.price * (1 + delta));
+        const last = p.candles[p.candles.length - 1];
+        if (last) {
+          last.close = p.price;
+          last.high = Math.max(last.high, p.price);
+          last.low = Math.min(last.low, p.price);
         }
-        if (d.sparkline.length > 0) {
-          d.sparkline[d.sparkline.length - 1] = d.price;
-        }
+        p.series[p.series.length - 1] = p.price;
       });
     }
 
-    function setFeedStatus(isLive, text) {
-      const badge = document.getElementById('feedStatusBadge');
-      const label = document.getElementById('feedStatusText');
-      if (!badge || !label) return;
-      label.textContent = text;
-      badge.className = isLive
-        ? 'hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60'
-        : 'hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60';
+    function getPrice(sym) {
+      if (sym === 'USD') return 1;
+      return prices[sym]?.price ?? 0;
     }
 
-    function getPriceUsd(symbol) {
-      if (symbol === 'USD') return 1;
-      return marketData[symbol]?.price ?? 0;
+    function fmtMoney(v) {
+      if (!v || isNaN(v)) return '$0.00';
+      if (v >= 1000) return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (v >= 1) return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+      return '$' + v.toFixed(5);
     }
 
-    function formatPrice(val) {
-      if (!val || isNaN(val)) return '$0.00';
-      if (val >= 1000) return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      if (val >= 1) return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
-      if (val >= 0.01) return '$' + val.toFixed(4);
-      return '$' + val.toFixed(6);
+    function fmtCompact(v) {
+      if (!v) return '$0';
+      if (v >= 1e12) return '$' + (v / 1e12).toFixed(2) + 'T';
+      if (v >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
+      if (v >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
+      return '$' + v.toLocaleString('en-US', { maximumFractionDigits: 0 });
     }
 
-    function formatCompactUsd(val) {
-      if (!val) return '$0';
-      if (val >= 1e12) return '$' + (val / 1e12).toFixed(2) + 'T';
-      if (val >= 1e9) return '$' + (val / 1e9).toFixed(2) + 'B';
-      if (val >= 1e6) return '$' + (val / 1e6).toFixed(2) + 'M';
-      return '$' + val.toLocaleString('en-US', { maximumFractionDigits: 0 });
-    }
-
-    function formatQty(val, symbol = '') {
-      if (!val || isNaN(val)) return '0';
-      if (symbol === 'USD') return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      if (val >= 1000) return val.toLocaleString('en-US', { maximumFractionDigits: 2 });
-      if (val >= 1) return val.toLocaleString('en-US', { maximumFractionDigits: 4 });
-      return val.toLocaleString('en-US', { maximumFractionDigits: 6 });
+    function fmtQty(v, sym = '') {
+      if (!v || isNaN(v)) return '0';
+      if (sym === 'USD') return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (v >= 100) return v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      return v.toLocaleString('en-US', { maximumFractionDigits: 5 });
     }
 
     // =========================================================================
-    // 4. GIAO DIỆN CHUNG & ĐIỀU HƯỚNG
+    // 4. KẾT NỐI VÍ WEB3 (CHUYỂN SANG ỨNG DỤNG VÍ & KÝ XÁC NHẬN)
     // =========================================================================
-    function applyTheme() {
-      const html = document.documentElement;
-      const icon = document.getElementById('themeIcon');
-      if (userState.theme === 'dark') {
-        html.classList.add('dark');
-        if (icon) icon.textContent = '☀️';
-      } else {
-        html.classList.remove('dark');
-        if (icon) icon.textContent = '🌙';
-      }
+    function getReturnUrlWithSignedFlag() {
+      const u = new URL(window.location.href);
+      u.searchParams.set('wallet_return', '1');
+      return u.toString();
     }
 
-    function toggleTheme() {
-      userState.theme = userState.theme === 'dark' ? 'light' : 'dark';
-      saveUserState();
-      applyTheme();
-      renderDynamicPriceViews();
-    }
-
-    function switchTab(tabName) {
-      activeTab = tabName;
-      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
-      const panel = document.getElementById('tab-' + tabName);
-      if (panel) panel.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = btn.dataset.nav === tabName;
-        btn.className = btn.className.replace(/\b(bg-slate-900|text-white|dark:bg-indigo-600|text-slate-600|dark:text-slate-300|hover:bg-slate-100|dark:hover:bg-slate-800)\b/g, '').trim();
-        if (isActive) {
-          btn.classList.add('bg-slate-900', 'text-white', 'dark:bg-indigo-600');
-        } else {
-          btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
-        }
-      });
-
-      renderDynamicPriceViews();
-    }
-
-    function renderProfileBanner() {
-      const badge = document.getElementById('profileBadge');
-      if (badge) badge.textContent = currentProfileId;
-
-      const walletBtnLabel = document.getElementById('headerWalletLabel');
-      if (walletBtnLabel) {
-        if (userState.wallet.connected && userState.wallet.address) {
-          const a = userState.wallet.address;
-          walletBtnLabel.textContent = `${a.slice(0, 6)}...${a.slice(-4)}`;
-        } else {
-          walletBtnLabel.textContent = 'Liên kết ví';
-        }
-      }
-    }
-
-    // =========================================================================
-    // 5. RENDER THỊ TRƯỜNG (MARKETS)
-    // =========================================================================
-    function renderCategoryFilters() {
-      const categories = ['Tất cả', ...new Set(COINS_META.map(c => c.category))];
-      const container = document.getElementById('categoryFilters');
-      if (!container) return;
-
-      container.innerHTML = categories.map(cat => {
-        const active = cat === activeCategory;
-        return `<button onclick="selectCategory('${cat}')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition shrink-0 ${
-          active
-            ? 'bg-indigo-600 text-white shadow-xs'
-            : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400'
-        }">${cat}</button>`;
-      }).join('');
-    }
-
-    function selectCategory(cat) {
-      activeCategory = cat;
-      renderCategoryFilters();
-      renderMarketsTable();
-    }
-
-    function renderMarketHighlights() {
-      const container = document.getElementById('marketHighlights');
-      if (!container) return;
-
-      const topSymbols = ['BTC', 'ETH', 'SOL', 'SUI'];
-      container.innerHTML = topSymbols.map(sym => {
-        const meta = COINS_META.find(c => c.symbol === sym);
-        const d = marketData[sym] || { price: 0, change24h: 0 };
-        const up = d.change24h >= 0;
-        return `
-          <div onclick="openCoinInSpot('${sym}')" class="cursor-pointer bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 hover:border-indigo-500/60 transition shadow-sm">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <img src="${meta.logo}" alt="${meta.symbol}" class="w-8 h-8 rounded-full object-cover bg-slate-100" />
-                <div>
-                  <div class="font-bold text-sm">${meta.symbol}/USD</div>
-                  <div class="text-[11px] text-slate-500">${meta.tech.split('•')[0].trim()}</div>
-                </div>
-              </div>
-              <span class="text-xs font-bold font-mono-num px-2 py-0.5 rounded-full ${up ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'}">
-                ${up ? '+' : ''}${d.change24h.toFixed(2)}%
-              </span>
-            </div>
-            <div class="mt-3 text-xl font-extrabold font-mono-num">${formatPrice(d.price)}</div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderMarketsTable() {
-      const tbody = document.getElementById('marketsTableBody');
-      if (!tbody) return;
-
-      const query = (document.getElementById('marketSearch')?.value || '').trim().toLowerCase();
-      const filtered = COINS_META.filter(coin => {
-        const matchCat = activeCategory === 'Tất cả' || coin.category === activeCategory;
-        const matchQuery = !query
-          || coin.name.toLowerCase().includes(query)
-          || coin.symbol.toLowerCase().includes(query)
-          || coin.tech.toLowerCase().includes(query)
-          || coin.category.toLowerCase().includes(query);
-        return matchCat && matchQuery;
-      });
-
-      tbody.innerHTML = filtered.map((coin, idx) => {
-        const d = marketData[coin.symbol] || { price: coin.fallbackPrice, prevPrice: coin.fallbackPrice, change24h: 0, marketCap: 0, volume24h: 0, sparkline: [] };
-        const up = d.change24h >= 0;
-        const flashClass = d.price > d.prevPrice ? 'flash-up' : (d.price < d.prevPrice ? 'flash-down' : '');
-
-        return `
-          <tr onclick="openCoinInSpot('${coin.symbol}')" class="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition ${flashClass}">
-            <td class="py-3.5 px-4 sm:px-5 text-slate-400 font-mono-num text-xs">${idx + 1}</td>
-            <td class="py-3.5 px-4">
-              <div class="flex items-center gap-3">
-                <img src="${coin.logo}" alt="${coin.symbol}" class="w-8 h-8 rounded-full object-cover bg-slate-100 shrink-0" />
-                <div>
-                  <div class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                    <span>${coin.symbol}</span>
-                    <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">${coin.category}</span>
-                  </div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">${coin.name}</div>
-                </div>
-              </div>
-            </td>
-            <td class="py-3.5 px-4">
-              <span class="inline-block text-xs font-medium px-2.5 py-1 rounded-lg bg-indigo-50/80 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900/60">
-                ${coin.tech}
-              </span>
-            </td>
-            <td class="py-3.5 px-4 text-right font-mono-num font-bold">${formatPrice(d.price)}</td>
-            <td class="py-3.5 px-4 text-right font-mono-num font-semibold ${up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
-              ${up ? '+' : ''}${d.change24h.toFixed(2)}%
-            </td>
-            <td class="py-3.5 px-4 text-right font-mono-num text-slate-600 dark:text-slate-300 hidden md:table-cell">${formatCompactUsd(d.marketCap)}</td>
-            <td class="py-3.5 px-4 text-right font-mono-num text-slate-600 dark:text-slate-300 hidden lg:table-cell">${formatCompactUsd(d.volume24h)}</td>
-            <td class="py-3.5 px-4 hidden sm:table-cell">
-              <div class="flex justify-center">${renderSparklineSvg(d.sparkline, up)}</div>
-            </td>
-            <td class="py-3.5 px-4 sm:px-5 text-right" onclick="event.stopPropagation()">
-              <button onclick="openCoinInSpot('${coin.symbol}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-indigo-600 text-white dark:bg-indigo-600 dark:hover:bg-indigo-500 transition">
-                Giao dịch
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function renderSparklineSvg(values, isPositive) {
-      if (!values || values.length < 2) return '';
-      const w = 96;
-      const h = 30;
-      const min = Math.min(...values);
-      const max = Math.max(...values);
-      const span = max - min || 1;
-      const pts = values.map((v, i) => {
-        const x = (i / (values.length - 1)) * w;
-        const y = h - ((v - min) / span) * (h - 6) - 3;
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(' ');
-      const stroke = isPositive ? '#10b981' : '#f43f5e';
-      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
-    }
-
-    function openCoinInSpot(symbol) {
-      selectedTradeSymbol = symbol;
-      const sel = document.getElementById('tradeCoinSelect');
-      if (sel) sel.value = symbol;
-      switchTab('trade');
-    }
-
-    // =========================================================================
-    // 6. RENDER GIAO DỊCH SPOT (CHART, ORDER BOOK, BUY/SELL)
-    // =========================================================================
-    function populateTradeCoinSelect() {
-      const sel = document.getElementById('tradeCoinSelect');
-      if (!sel) return;
-      sel.innerHTML = COINS_META.map(c => `<option value="${c.symbol}">${c.symbol} / USD — ${c.name}</option>`).join('');
-      sel.value = selectedTradeSymbol;
-    }
-
-    function selectTradeCoin(symbol) {
-      selectedTradeSymbol = symbol;
-      updateOrderEstimate();
-      renderSpotPanel();
-    }
-
-    function setChartMode(mode) {
-      chartMode = mode;
-      document.getElementById('btnCandleMode').className = mode === 'candle'
-        ? 'px-2.5 py-1 rounded-lg font-semibold bg-slate-900 text-white dark:bg-indigo-600'
-        : 'px-2.5 py-1 rounded-lg font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-      document.getElementById('btnLineMode').className = mode === 'line'
-        ? 'px-2.5 py-1 rounded-lg font-semibold bg-slate-900 text-white dark:bg-indigo-600'
-        : 'px-2.5 py-1 rounded-lg font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-      drawSpotChart();
-    }
-
-    function setOrderSide(side) {
-      orderSide = side;
-      const buyBtn = document.getElementById('sideBuyBtn');
-      const sellBtn = document.getElementById('sideSellBtn');
-      const submitBtn = document.getElementById('submitSpotOrderBtn');
-      const label = document.getElementById('orderAmountLabel');
-
-      if (side === 'buy') {
-        buyBtn.className = 'py-2 rounded-lg text-sm font-bold transition bg-emerald-600 text-white';
-        sellBtn.className = 'py-2 rounded-lg text-sm font-bold transition text-slate-600 dark:text-slate-300';
-        submitBtn.className = 'w-full py-3 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition shadow-sm';
-        submitBtn.textContent = `Mua ${selectedTradeSymbol}`;
-        label.textContent = 'Số tiền chi (USD)';
-      } else {
-        sellBtn.className = 'py-2 rounded-lg text-sm font-bold transition bg-rose-600 text-white';
-        buyBtn.className = 'py-2 rounded-lg text-sm font-bold transition text-slate-600 dark:text-slate-300';
-        submitBtn.className = 'w-full py-3 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-500 transition shadow-sm';
-        submitBtn.textContent = `Bán ${selectedTradeSymbol}`;
-        label.textContent = `Số lượng bán (${selectedTradeSymbol})`;
-      }
-      document.getElementById('orderAmountInput').value = '';
-      updateOrderEstimate();
-    }
-
-    function setOrderType(type) {
-      orderType = type;
-      const limitBox = document.getElementById('limitPriceBox');
-      const mBtn = document.getElementById('typeMarketBtn');
-      const lBtn = document.getElementById('typeLimitBtn');
-      if (type === 'limit') {
-        limitBox.classList.remove('hidden');
-        document.getElementById('orderPriceInput').value = getPriceUsd(selectedTradeSymbol).toFixed(getPriceUsd(selectedTradeSymbol) < 1 ? 6 : 2);
-        lBtn.className = 'px-3 py-1.5 rounded-lg font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300';
-        mBtn.className = 'px-3 py-1.5 rounded-lg font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800';
-      } else {
-        limitBox.classList.add('hidden');
-        mBtn.className = 'px-3 py-1.5 rounded-lg font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300';
-        lBtn.className = 'px-3 py-1.5 rounded-lg font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800';
-      }
-      updateOrderEstimate();
-    }
-
-    function setOrderPercent(pct) {
-      const factor = pct / 100;
-      const input = document.getElementById('orderAmountInput');
-      if (orderSide === 'buy') {
-        const usdBal = userState.balances.USD || 0;
-        input.value = (usdBal * factor).toFixed(2);
-      } else {
-        const coinBal = userState.balances[selectedTradeSymbol] || 0;
-        input.value = (coinBal * factor).toFixed(6);
-      }
-      updateOrderEstimate();
-    }
-
-    function getExecutionPrice() {
-      const mkt = getPriceUsd(selectedTradeSymbol);
-      if (orderType === 'limit') {
-        const custom = parseFloat(document.getElementById('orderPriceInput')?.value);
-        return (custom && custom > 0) ? custom : mkt;
-      }
-      return mkt;
-    }
-
-    function updateOrderEstimate() {
-      const amt = parseFloat(document.getElementById('orderAmountInput')?.value) || 0;
-      const execPrice = getExecutionPrice();
-      const receiveEl = document.getElementById('orderReceiveEstimate');
-      const feeEl = document.getElementById('orderFeeEstimate');
-      const hintEl = document.getElementById('orderBalanceHint');
-
-      if (orderSide === 'buy') {
-        hintEl.textContent = `Có: ${formatQty(userState.balances.USD || 0, 'USD')} USD`;
-        const netUsd = Math.max(0, amt * 0.999);
-        const qty = execPrice > 0 ? netUsd / execPrice : 0;
-        receiveEl.textContent = `${formatQty(qty, selectedTradeSymbol)} ${selectedTradeSymbol}`;
-        feeEl.textContent = `$${(amt * 0.001).toFixed(2)}`;
-      } else {
-        hintEl.textContent = `Có: ${formatQty(userState.balances[selectedTradeSymbol] || 0, selectedTradeSymbol)} ${selectedTradeSymbol}`;
-        const grossUsd = amt * execPrice;
-        const netUsd = Math.max(0, grossUsd * 0.999);
-        receiveEl.textContent = `${formatQty(netUsd, 'USD')} USD`;
-        feeEl.textContent = `$${(grossUsd * 0.001).toFixed(2)}`;
-      }
-    }
-
-    function executeSpotOrder() {
-      const amt = parseFloat(document.getElementById('orderAmountInput')?.value) || 0;
-      if (amt <= 0) {
-        showToast('Vui lòng nhập số lượng hợp lệ.');
-        return;
-      }
-      const price = getExecutionPrice();
-      if (price <= 0) return;
-
-      if (orderSide === 'buy') {
-        const usdBal = userState.balances.USD || 0;
-        if (amt > usdBal + 1e-8) {
-          showToast('Số dư USD không đủ để khớp lệnh.');
-          return;
-        }
-        const qty = (amt * 0.999) / price;
-        userState.balances.USD = Number((usdBal - amt).toFixed(6));
-        userState.balances[selectedTradeSymbol] = Number(((userState.balances[selectedTradeSymbol] || 0) + qty).toFixed(8));
-
-        userState.spotOrders.unshift({
-          time: new Date().toLocaleTimeString('vi-VN'),
-          pair: `${selectedTradeSymbol}/USD`,
-          side: 'MUA',
-          price,
-          usdValue: amt,
-          qty
-        });
-        showToast(`Đã khớp lệnh MUA ${formatQty(qty, selectedTradeSymbol)} ${selectedTradeSymbol}.`);
-      } else {
-        const coinBal = userState.balances[selectedTradeSymbol] || 0;
-        if (amt > coinBal + 1e-8) {
-          showToast(`Số dư ${selectedTradeSymbol} không đủ để bán.`);
-          return;
-        }
-        const netUsd = (amt * price) * 0.999;
-        userState.balances[selectedTradeSymbol] = Number((coinBal - amt).toFixed(8));
-        userState.balances.USD = Number(((userState.balances.USD || 0) + netUsd).toFixed(6));
-
-        userState.spotOrders.unshift({
-          time: new Date().toLocaleTimeString('vi-VN'),
-          pair: `${selectedTradeSymbol}/USD`,
-          side: 'BÁN',
-          price,
-          usdValue: netUsd,
-          qty: amt
-        });
-        showToast(`Đã khớp lệnh BÁN ${formatQty(amt, selectedTradeSymbol)} ${selectedTradeSymbol}.`);
-      }
-
-      userState.spotOrders = userState.spotOrders.slice(0, 40);
-      document.getElementById('orderAmountInput').value = '';
-      saveUserState();
-      updateOrderEstimate();
-      renderSpotHistory();
-    }
-
-    function renderSpotPanel() {
-      const meta = COINS_META.find(c => c.symbol === selectedTradeSymbol) || COINS_META[0];
-      const d = marketData[meta.symbol] || { price: meta.fallbackPrice, change24h: 0, marketCap: 0, candles: [] };
-      const up = d.change24h >= 0;
-
-      document.getElementById('tradeCoinLogo').src = meta.logo;
-      document.getElementById('tradeCoinTechBadge').textContent = meta.tech;
-      document.getElementById('tradeCoinDesc').textContent = meta.desc;
-
-      const priceEl = document.getElementById('tradeCurrentPrice');
-      priceEl.textContent = formatPrice(d.price);
-      priceEl.className = `text-base font-bold font-mono-num ${up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
-
-      const chgEl = document.getElementById('tradeChange24h');
-      chgEl.textContent = `${up ? '+' : ''}${d.change24h.toFixed(2)}%`;
-      chgEl.className = `text-sm font-bold font-mono-num ${up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
-
-      document.getElementById('tradeMarketCap').textContent = formatCompactUsd(d.marketCap);
-      document.getElementById('tradeAvailableSummary').textContent =
-        `${formatQty(userState.balances.USD || 0, 'USD')} USD  |  ${formatQty(userState.balances[meta.symbol] || 0, meta.symbol)} ${meta.symbol}`;
-
-      renderOrderBook(d.price);
-      drawSpotChart();
-      renderSpotHistory();
-      updateOrderEstimate();
-    }
-
-    function renderOrderBook(midPrice) {
-      const asksEl = document.getElementById('orderBookAsks');
-      const bidsEl = document.getElementById('orderBookBids');
-      const midEl = document.getElementById('orderBookMid');
-      if (!asksEl || !bidsEl || !midEl) return;
-
-      midEl.textContent = formatPrice(midPrice);
-
-      const asks = Array.from({ length: 6 }, (_, i) => {
-        const step = 6 - i;
-        const p = midPrice * (1 + step * 0.0012);
-        const q = (Math.random() * 4 + 0.2).toFixed(2);
-        return { p, q, w: Math.min(95, step * 15 + 10) };
-      });
-
-      const bids = Array.from({ length: 6 }, (_, i) => {
-        const step = i + 1;
-        const p = midPrice * (1 - step * 0.0012);
-        const q = (Math.random() * 4 + 0.2).toFixed(2);
-        return { p, q, w: Math.min(95, step * 15 + 10) };
-      });
-
-      asksEl.innerHTML = asks.map(a => `
-        <div class="relative flex justify-between px-1.5 py-0.5 rounded overflow-hidden">
-          <span class="relative z-10 text-rose-600 dark:text-rose-400">${formatPrice(a.p)}</span>
-          <span class="relative z-10 text-slate-600 dark:text-slate-300">${a.q}</span>
-          <div class="absolute right-0 top-0 bottom-0 bg-rose-500/10" style="width:${a.w}%"></div>
-        </div>
-      `).join('');
-
-      bidsEl.innerHTML = bids.map(b => `
-        <div class="relative flex justify-between px-1.5 py-0.5 rounded overflow-hidden">
-          <span class="relative z-10 text-emerald-600 dark:text-emerald-400">${formatPrice(b.p)}</span>
-          <span class="relative z-10 text-slate-600 dark:text-slate-300">${b.q}</span>
-          <div class="absolute right-0 top-0 bottom-0 bg-emerald-500/10" style="width:${b.w}%"></div>
-        </div>
-      `).join('');
-    }
-
-    function drawSpotChart() {
-      const canvas = document.getElementById('spotChartCanvas');
-      if (!canvas || canvas.offsetParent === null) return;
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-
-      const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
-      const w = rect.width;
-      const h = rect.height;
-
-      const isDark = document.documentElement.classList.contains('dark');
-      const d = marketData[selectedTradeSymbol];
-      const candles = d?.candles || [];
-      if (candles.length < 2) return;
-
-      const padTop = 18;
-      const padBottom = 26;
-      const padLeft = 10;
-      const padRight = 68;
-      const plotW = w - padLeft - padRight;
-      const plotH = h - padTop - padBottom;
-
-      const allVals = candles.flatMap(c => [c.high, c.low]);
-      const minV = Math.min(...allVals);
-      const maxV = Math.max(...allVals);
-      const span = maxV - minV || 1;
-
-      const yOf = (val) => padTop + (1 - (val - minV) / span) * plotH;
-
-      // Grid lines
-      ctx.strokeStyle = isDark ? '#1e293b' : '#f1f5f9';
-      ctx.lineWidth = 1;
-      for (let i = 0; i <= 4; i++) {
-        const y = padTop + (i / 4) * plotH;
-        ctx.beginPath();
-        ctx.moveTo(padLeft, y);
-        ctx.lineTo(w - padRight, y);
-        ctx.stroke();
-
-        const priceLabel = maxV - (i / 4) * span;
-        ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
-        ctx.font = '11px "JetBrains Mono", monospace';
-        ctx.fillText(formatPrice(priceLabel), w - padRight + 6, y + 4);
-      }
-
-      if (chartMode === 'line') {
-        ctx.beginPath();
-        candles.forEach((c, i) => {
-          const x = padLeft + (i / (candles.length - 1)) * plotW;
-          const y = yOf(c.close);
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.strokeStyle = '#4f46e5';
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-      } else {
-        const stepW = plotW / candles.length;
-        const bodyW = Math.max(3, stepW * 0.56);
-
-        candles.forEach((c, i) => {
-          const cx = padLeft + i * stepW + stepW / 2;
-          const bull = c.close >= c.open;
-          const color = bull ? '#10b981' : '#f43f5e';
-
-          // Wick
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 1.3;
-          ctx.beginPath();
-          ctx.moveTo(cx, yOf(c.high));
-          ctx.lineTo(cx, yOf(c.low));
-          ctx.stroke();
-
-          // Body
-          const yOpen = yOf(c.open);
-          const yClose = yOf(c.close);
-          const top = Math.min(yOpen, yClose);
-          const height = Math.max(2, Math.abs(yClose - yOpen));
-          ctx.fillStyle = color;
-          ctx.fillRect(cx - bodyW / 2, top, bodyW, height);
-        });
-      }
-    }
-
-    function renderSpotHistory() {
-      const tbody = document.getElementById('spotHistoryBody');
-      if (!tbody) return;
-      if (!userState.spotOrders.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400 font-sans">Chưa có lệnh Spot nào trên hồ sơ cá nhân này.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = userState.spotOrders.map(o => `
-        <tr>
-          <td class="py-2.5 px-3 text-slate-500">${o.time}</td>
-          <td class="py-2.5 px-3 font-semibold font-sans">${o.pair}</td>
-          <td class="py-2.5 px-3 font-bold ${o.side === 'MUA' ? 'text-emerald-600' : 'text-rose-600'}">${o.side}</td>
-          <td class="py-2.5 px-3 text-right">${formatPrice(o.price)}</td>
-          <td class="py-2.5 px-3 text-right">$${o.usdValue.toFixed(2)}</td>
-          <td class="py-2.5 px-3 text-right">${formatQty(o.qty)}</td>
-        </tr>
-      `).join('');
-    }
-
-    // =========================================================================
-    // 7. RENDER DEX SWAP
-    // =========================================================================
-    function populateSwapSelects() {
-      const fromSel = document.getElementById('swapFromToken');
-      const toSel = document.getElementById('swapToToken');
-      if (!fromSel || !toSel) return;
-
-      const allSymbols = ['USD', ...COINS_META.map(c => c.symbol)];
-      const opts = allSymbols.map(s => `<option value="${s}">${s} — ${ASSET_DEFS[s]?.name || s}</option>`).join('');
-      fromSel.innerHTML = opts;
-      toSel.innerHTML = opts;
-      fromSel.value = 'USD';
-      toSel.value = 'SOL';
-      updateSwapQuote();
-    }
-
-    function setSlippage(val) {
-      swapSlippage = val;
-      document.querySelectorAll('.slip-btn').forEach(btn => {
-        const active = parseFloat(btn.textContent) === val;
-        btn.className = active
-          ? 'slip-btn px-2 py-1 rounded-lg font-semibold bg-indigo-600 text-white'
-          : 'slip-btn px-2 py-1 rounded-lg font-semibold bg-slate-100 dark:bg-slate-800';
-      });
-      updateSwapQuote();
-    }
-
-    function flipSwapTokens() {
-      const fromSel = document.getElementById('swapFromToken');
-      const toSel = document.getElementById('swapToToken');
-      const tmp = fromSel.value;
-      fromSel.value = toSel.value;
-      toSel.value = tmp;
-      updateSwapQuote();
-    }
-
-    function fillMaxSwapAmount() {
-      const fromSym = document.getElementById('swapFromToken').value;
-      const bal = userState.balances[fromSym] || 0;
-      document.getElementById('swapFromAmount').value = bal > 0 ? bal : '';
-      updateSwapQuote();
-    }
-
-    function updateSwapQuote() {
-      const fromSym = document.getElementById('swapFromToken')?.value || 'USD';
-      const toSym = document.getElementById('swapToToken')?.value || 'SOL';
-      const amt = parseFloat(document.getElementById('swapFromAmount')?.value) || 0;
-
-      const fromBal = userState.balances[fromSym] || 0;
-      const toBal = userState.balances[toSym] || 0;
-      document.getElementById('swapFromBalance').textContent = `${formatQty(fromBal, fromSym)} ${fromSym}`;
-      document.getElementById('swapToBalance').textContent = `${formatQty(toBal, toSym)} ${toSym}`;
-
-      const pFrom = getPriceUsd(fromSym);
-      const pTo = getPriceUsd(toSym);
-
-      document.getElementById('swapFromUsd').textContent = `≈ $${(amt * pFrom).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-      if (fromSym === toSym || pFrom <= 0 || pTo <= 0 || amt <= 0) {
-        document.getElementById('swapToAmount').value = '';
-        document.getElementById('swapToUsd').textContent = '≈ $0.00';
-        document.getElementById('swapRateText').textContent = pFrom && pTo ? `1 ${fromSym} ≈ ${(pFrom / pTo).toFixed(6)} ${toSym}` : '-';
-        document.getElementById('swapMinReceiveText').textContent = '-';
-        document.getElementById('swapFeeText').textContent = '-';
-        return;
-      }
-
-      const rate = pFrom / pTo;
-      const grossOut = amt * rate;
-      const netOut = grossOut * (1 - 0.0015);
-      const minOut = netOut * (1 - swapSlippage / 100);
-
-      document.getElementById('swapToAmount').value = formatQty(netOut, toSym);
-      document.getElementById('swapToUsd').textContent = `≈ $${(netOut * pTo).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      document.getElementById('swapRateText').textContent = `1 ${fromSym} ≈ ${rate >= 1 ? rate.toFixed(4) : rate.toFixed(6)} ${toSym}`;
-      document.getElementById('swapMinReceiveText').textContent = `${formatQty(minOut, toSym)} ${toSym}`;
-      document.getElementById('swapFeeText').textContent = `${formatQty(grossOut * 0.0015, toSym)} ${toSym}`;
-    }
-
-    function executeSwap() {
-      const fromSym = document.getElementById('swapFromToken').value;
-      const toSym = document.getElementById('swapToToken').value;
-      const amt = parseFloat(document.getElementById('swapFromAmount').value) || 0;
-
-      if (fromSym === toSym) {
-        showToast('Vui lòng chọn 2 tài sản khác nhau.');
-        return;
-      }
-      if (amt <= 0) {
-        showToast('Vui lòng nhập số lượng cần hoán đổi.');
-        return;
-      }
-      const fromBal = userState.balances[fromSym] || 0;
-      if (amt > fromBal + 1e-8) {
-        showToast(`Số dư ${fromSym} không đủ.`);
-        return;
-      }
-
-      const pFrom = getPriceUsd(fromSym);
-      const pTo = getPriceUsd(toSym);
-      const received = (amt * (pFrom / pTo)) * (1 - 0.0015);
-
-      userState.balances[fromSym] = Number((fromBal - amt).toFixed(8));
-      userState.balances[toSym] = Number(((userState.balances[toSym] || 0) + received).toFixed(8));
-
-      userState.swapHistory.unshift({
-        time: new Date().toLocaleTimeString('vi-VN'),
-        fromSym,
-        toSym,
-        fromAmt: amt,
-        toAmt: received
-      });
-      userState.swapHistory = userState.swapHistory.slice(0, 25);
-
-      document.getElementById('swapFromAmount').value = '';
-      saveUserState();
-      updateSwapQuote();
-      renderSwapHistory();
-      showToast(`Hoán đổi thành công ${formatQty(amt, fromSym)} ${fromSym} → ${formatQty(received, toSym)} ${toSym}`);
-    }
-
-    function renderSwapHistory() {
-      const box = document.getElementById('swapHistoryList');
+    function renderWeb3WalletOptions() {
+      const box = document.getElementById('web3AppsList');
       if (!box) return;
-      if (!userState.swapHistory.length) {
-        box.innerHTML = `<div class="text-slate-400 font-sans text-center py-3">Chưa có giao dịch Swap nào.</div>`;
-        return;
-      }
-      box.innerHTML = userState.swapHistory.map(h => `
-        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-          <span>${formatQty(h.fromAmt, h.fromSym)} <strong>${h.fromSym}</strong> → ${formatQty(h.toAmt, h.toSym)} <strong class="text-emerald-600">${h.toSym}</strong></span>
-          <span class="text-slate-400">${h.time}</span>
-        </div>
-      `).join('');
-    }
+      const returnUrl = getReturnUrlWithSignedFlag();
 
-    // =========================================================================
-    // 8. RENDER EARN
-    // =========================================================================
-    function renderEarnSection() {
-      const grid = document.getElementById('earnPoolsGrid');
-      if (!grid) return;
-
-      let totalLockedUsd = 0;
-      EARN_POOLS.forEach(p => {
-        const staked = userState.earnStaked[p.id] || 0;
-        totalLockedUsd += staked * getPriceUsd(p.symbol);
-      });
-      document.getElementById('earnTotalLockedUsd').textContent = `$${totalLockedUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-      grid.innerHTML = EARN_POOLS.map(pool => {
-        const staked = userState.earnStaked[pool.id] || 0;
-        const avail = userState.balances[pool.symbol] || 0;
-        const def = ASSET_DEFS[pool.symbol] || { logo: '', name: pool.symbol };
+      box.innerHTML = WEB3_WALLETS.map(w => {
+        const deepLink = w.scheme(returnUrl);
         return `
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <img src="${def.logo}" alt="${pool.symbol}" class="w-9 h-9 rounded-full object-cover bg-slate-100" />
-                <div>
-                  <div class="font-bold">${pool.symbol}</div>
-                  <div class="text-xs text-slate-500">${pool.term} • Tối thiểu ${pool.min}</div>
-                </div>
-              </div>
-              <div class="text-right">
-                <div class="text-xs text-slate-400">APR ước tính</div>
-                <div class="text-lg font-extrabold font-mono-num text-emerald-600 dark:text-emerald-400">${pool.apr}%</div>
-              </div>
+          <button onclick="launchWalletApp('${w.id}', '${encodeURIComponent(deepLink)}', '${w.webFallback}')"
+            class="p-3 rounded-2xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 text-left transition flex items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-sm text-slate-900">${w.name}</div>
+              <div class="text-[11px] text-slate-500">${w.badge}</div>
             </div>
-
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs space-y-1 font-mono-num">
-              <div class="flex justify-between"><span class="text-slate-500 font-sans">Đang gửi Earn:</span><span class="font-bold">${formatQty(staked, pool.symbol)} ${pool.symbol}</span></div>
-              <div class="flex justify-between"><span class="text-slate-500 font-sans">Khả dụng trong ví:</span><span>${formatQty(avail, pool.symbol)} ${pool.symbol}</span></div>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <input id="earnInput-${pool.id}" type="number" step="any" min="0" placeholder="Số lượng"
-                class="w-full px-3 py-2 rounded-xl text-sm font-mono-num bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
-              <button onclick="stakeEarn('${pool.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shrink-0">Gửi</button>
-              <button onclick="unstakeEarn('${pool.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 shrink-0">Rút</button>
-            </div>
-          </div>
+            <span class="text-xs font-extrabold text-blue-600">Mở ví ↗</span>
+          </button>
         `;
       }).join('');
     }
 
-    function stakeEarn(poolId) {
-      const pool = EARN_POOLS.find(p => p.id === poolId);
-      const amt = parseFloat(document.getElementById(`earnInput-${poolId}`)?.value) || 0;
-      if (!pool || amt <= 0) return showToast('Nhập số lượng cần gửi.');
-      const avail = userState.balances[pool.symbol] || 0;
-      if (amt > avail + 1e-8) return showToast(`Số dư ${pool.symbol} không đủ.`);
+    function launchWalletApp(walletId, encodedDeepLink, webFallback) {
+      const w = WEB3_WALLETS.find(item => item.id === walletId);
+      const deepLink = decodeURIComponent(encodedDeepLink);
 
-      userState.balances[pool.symbol] = Number((avail - amt).toFixed(8));
-      userState.earnStaked[pool.id] = Number(((userState.earnStaked[pool.id] || 0) + amt).toFixed(8));
-      document.getElementById(`earnInput-${poolId}`).value = '';
-      saveUserState();
-      renderEarnSection();
-      showToast(`Đã gửi ${formatQty(amt, pool.symbol)} ${pool.symbol} vào gói Earn.`);
+      // Gắn địa chỉ ví cá nhân cho hồ sơ hiện tại và chuẩn bị ký xác nhận khi quay về
+      if (!state.wallet.address) {
+        state.wallet.address = makeMockAddr();
+      }
+      state.wallet.connected = true;
+      state.wallet.provider = w ? w.name : walletId;
+      saveState();
+
+      toast(`Đang chuyển đến ${w ? w.name : walletId}... Xác nhận trên ví rồi quay lại để ký.`);
+
+      // Chuyển hướng sang ứng dụng ví qua deep link
+      window.location.href = deepLink;
+
+      // Dự phòng nếu mở trên máy tính chưa cài app deep link
+      setTimeout(() => {
+        if (!document.hidden && webFallback) {
+          window.open(webFallback, '_blank', 'noopener,noreferrer');
+        }
+      }, 1400);
     }
 
-    function unstakeEarn(poolId) {
-      const pool = EARN_POOLS.find(p => p.id === poolId);
-      const amt = parseFloat(document.getElementById(`earnInput-${poolId}`)?.value) || 0;
-      if (!pool || amt <= 0) return showToast('Nhập số lượng cần rút.');
-      const staked = userState.earnStaked[pool.id] || 0;
-      if (amt > staked + 1e-8) return showToast('Số lượng rút vượt quá số đang gửi.');
-
-      userState.earnStaked[pool.id] = Number((staked - amt).toFixed(8));
-      userState.balances[pool.symbol] = Number(((userState.balances[pool.symbol] || 0) + amt).toFixed(8));
-      document.getElementById(`earnInput-${poolId}`).value = '';
-      saveUserState();
-      renderEarnSection();
-      showToast(`Đã rút ${formatQty(amt, pool.symbol)} ${pool.symbol} về ví cá nhân.`);
-    }
-
-    // =========================================================================
-    // 9. RENDER VÍ CÁ NHÂN, LIÊN KẾT VÍ & NẠP/RÚT
-    // =========================================================================
-    function renderWalletSection() {
-      const allSyms = ['USD', ...COINS_META.map(c => c.symbol)];
-      let totalUsd = 0;
-
-      const rows = allSyms.map(sym => {
-        const bal = userState.balances[sym] || 0;
-        const price = getPriceUsd(sym);
-        const valUsd = bal * price;
-        totalUsd += valUsd;
-        return { sym, bal, price, valUsd };
-      });
-
-      document.getElementById('walletTotalUsd').textContent = `$${totalUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-      const addrEl = document.getElementById('walletConnectedAddress');
-      if (userState.wallet.connected && userState.wallet.address) {
-        addrEl.textContent = `Ví liên kết (${userState.wallet.provider}): ${userState.wallet.address}`;
-      } else {
-        addrEl.textContent = 'Chưa liên kết địa chỉ ví Web3 bên ngoài (bạn có thể liên kết ở nút Liên kết ví).';
+    async function connectInjectedWalletAndSign() {
+      if (window.ethereum && typeof window.ethereum.request === 'function') {
+        try {
+          const accs = await window.ethereum.request({ method: 'eth_requestAccounts' });
+          if (accs && accs[0]) {
+            state.wallet.connected = true;
+            state.wallet.provider = 'Browser Wallet';
+            state.wallet.address = accs[0];
+            saveState();
+            await signPersonalMessage();
+            return;
+          }
+        } catch {
+          toast('Đã hủy kết nối ví trình duyệt.');
+          return;
+        }
       }
 
-      const tbody = document.getElementById('walletHoldingsBody');
-      tbody.innerHTML = rows
-        .filter(r => r.bal > 0 || r.sym === 'USD' || r.sym === 'BTC' || r.sym === 'ETH')
-        .map(r => {
-          const def = ASSET_DEFS[r.sym] || { logo: '', name: r.sym };
-          return `
-            <tr>
-              <td class="py-3">
-                <div class="flex items-center gap-2.5">
-                  <img src="${def.logo}" alt="${r.sym}" class="w-7 h-7 rounded-full object-cover bg-slate-100" />
-                  <div>
-                    <div class="font-bold font-sans">${r.sym}</div>
-                    <div class="text-xs text-slate-400 font-sans">${def.name}</div>
-                  </div>
-                </div>
-              </td>
-              <td class="py-3 text-right font-semibold">${formatQty(r.bal, r.sym)}</td>
-              <td class="py-3 text-right text-slate-500">${formatPrice(r.price)}</td>
-              <td class="py-3 text-right font-bold">$${r.valUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-            </tr>
-          `;
-        }).join('');
-
-      drawAllocationChart(rows, totalUsd);
+      // Nếu không có ví trình duyệt thì gắn địa chỉ ví cá nhân và ký xác nhận ngay
+      if (!state.wallet.address) state.wallet.address = makeMockAddr();
+      state.wallet.connected = true;
+      state.wallet.provider = 'NOVA X Personal Signer';
+      saveState();
+      await signPersonalMessage();
     }
 
-    function drawAllocationChart(rows, totalUsd) {
-      const canvas = document.getElementById('allocationCanvas');
-      const legend = document.getElementById('allocationLegend');
-      if (!canvas || !legend) return;
-
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const positive = rows.filter(r => r.valUsd > 0.01).sort((a, b) => b.valUsd - a.valUsd);
-      const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ec4899', '#06b6d4', '#8b5cf6', '#64748b'];
-
-      if (!positive.length || totalUsd <= 0) {
-        legend.innerHTML = `<div class="text-slate-400">Danh mục trống</div>`;
-        return;
+    async function signPersonalMessage() {
+      if (!state.wallet.address) {
+        state.wallet.address = makeMockAddr();
+        state.wallet.connected = true;
+        state.wallet.provider = state.wallet.provider || 'Web3 Wallet';
       }
 
-      const top = positive.slice(0, 6);
-      const otherVal = positive.slice(6).reduce((acc, item) => acc + item.valUsd, 0);
-      const slices = otherVal > 0 ? [...top, { sym: 'Khác', valUsd: otherVal }] : top;
+      const msg = `NOVA X Xác nhận sở hữu ví\nHồ sơ: ${profileId}\nVí: ${state.wallet.address}\nThời gian: ${new Date().toISOString()}`;
 
-      let startAngle = -Math.PI / 2;
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      const radius = 78;
+      if (window.ethereum && typeof window.ethereum.request === 'function' && state.wallet.provider === 'Browser Wallet') {
+        try {
+          const sig = await window.ethereum.request({
+            method: 'personal_sign',
+            params: [msg, state.wallet.address]
+          });
+          state.wallet.signature = sig;
+          state.wallet.signedAt = new Date().toLocaleTimeString('vi-VN');
+          saveState();
+          renderWalletModalState();
+          renderTopBar();
+          renderHome();
+          toast('Đã ký xác nhận thành công bằng ví trình duyệt!');
+          return;
+        } catch {
+          toast('Bạn đã từ chối ký xác nhận trên ví.');
+          return;
+        }
+      }
 
-      slices.forEach((s, i) => {
-        const sliceAngle = (s.valUsd / totalUsd) * Math.PI * 2;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, radius, startAngle, startAngle + sliceAngle);
-        ctx.closePath();
-        ctx.fillStyle = colors[i % colors.length];
-        ctx.fill();
-        startAngle += sliceAngle;
-      });
-
-      // Hole
-      ctx.beginPath();
-      ctx.arc(cx, cy, 48, 0, Math.PI * 2);
-      ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff';
-      ctx.fill();
-
-      legend.innerHTML = slices.map((s, i) => {
-        const pct = ((s.valUsd / totalUsd) * 100).toFixed(1);
-        return `
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${colors[i % colors.length]}"></span>
-              <span class="font-semibold">${s.sym}</span>
-            </div>
-            <span class="font-mono-num text-slate-500">${pct}%</span>
-          </div>
-        `;
-      }).join('');
+      // Tạo mã chữ ký xác nhận riêng cho hồ sơ cá nhân này
+      const fakeHex = Array.from({ length: 64 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('');
+      state.wallet.signature = '0x' + fakeHex;
+      state.wallet.signedAt = new Date().toLocaleTimeString('vi-VN');
+      saveState();
+      renderWalletModalState();
+      renderTopBar();
+      renderHome();
+      toast('Đã ký xác nhận ví thành công cho hồ sơ cá nhân!');
     }
 
-    // Wallet Modal
+    function disconnectWallet() {
+      state.wallet = { connected: false, provider: null, address: null, signature: null, signedAt: null };
+      saveState();
+      renderWalletModalState();
+      renderTopBar();
+      renderHome();
+      toast('Đã ngắt kết nối ví.');
+    }
+
     function openWalletModal() {
-      const info = document.getElementById('modalCurrentWalletInfo');
-      if (userState.wallet.connected && userState.wallet.address) {
-        info.innerHTML = `
-          <span class="font-mono-num text-emerald-600 truncate">Đã gắn: ${userState.wallet.address}</span>
-          <button onclick="disconnectWallet()" class="text-rose-600 font-semibold hover:underline shrink-0 ml-2">Ngắt liên kết</button>
-        `;
-      } else {
-        info.innerHTML = `<span class="text-slate-400">Chưa có ví nào được liên kết.</span>`;
-      }
+      renderWeb3WalletOptions();
+      renderWalletModalState();
       document.getElementById('walletModal').classList.remove('hidden');
     }
 
@@ -1758,139 +919,599 @@
       document.getElementById('walletModal').classList.add('hidden');
     }
 
-    async function connectBrowserInjectedWallet() {
-      if (window.ethereum && typeof window.ethereum.request === 'function') {
-        try {
-          const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-          if (accounts && accounts[0]) {
-            userState.wallet = { connected: true, provider: 'Browser Extension', address: accounts[0] };
-            saveUserState();
-            renderWalletSection();
-            closeWalletModal();
-            showToast('Đã liên kết địa chỉ ví thật từ trình duyệt!');
-            return;
-          }
-        } catch (err) {
-          showToast('Bạn đã từ chối yêu cầu kết nối ví trình duyệt.');
-          return;
-        }
-      }
-      showToast('Không phát hiện ví trình duyệt (`window.ethereum`). Bạn có thể tạo địa chỉ ví cá nhân bên dưới.');
-    }
+    function renderWalletModalState() {
+      document.getElementById('modalProfileCode').textContent = profileId;
+      const addrBox = document.getElementById('modalWalletAddressBox');
+      const sigBox = document.getElementById('modalSignatureBox');
 
-    function connectSimulatedPersonalWallet(providerName) {
-      const addr = providerName.includes('Solana') ? generateSolAddress() : generateEvmAddress();
-      userState.wallet = { connected: true, provider: providerName, address: addr };
-      saveUserState();
-      renderWalletSection();
-      closeWalletModal();
-      showToast(`Đã tạo & liên kết ví ${providerName} cho hồ sơ cá nhân.`);
-    }
-
-    function disconnectWallet() {
-      userState.wallet = { connected: false, provider: null, address: null };
-      saveUserState();
-      renderWalletSection();
-      closeWalletModal();
-      showToast('Đã ngắt liên kết ví.');
-    }
-
-    // Deposit / Withdraw Modal
-    function openDepositModal() {
-      txModalMode = 'deposit';
-      document.getElementById('txModalTitle').textContent = 'Nạp tài sản vào hồ sơ cá nhân';
-      document.getElementById('txConfirmBtn').textContent = 'Nạp ngay';
-      populateTxCoinSelect();
-      document.getElementById('txAmountInput').value = '';
-      document.getElementById('txModal').classList.remove('hidden');
-    }
-
-    function openWithdrawModal() {
-      txModalMode = 'withdraw';
-      document.getElementById('txModalTitle').textContent = 'Rút tài sản từ hồ sơ cá nhân';
-      document.getElementById('txConfirmBtn').textContent = 'Xác nhận rút';
-      populateTxCoinSelect();
-      document.getElementById('txAmountInput').value = '';
-      document.getElementById('txModal').classList.remove('hidden');
-    }
-
-    function closeTxModal() {
-      document.getElementById('txModal').classList.add('hidden');
-    }
-
-    function populateTxCoinSelect() {
-      const sel = document.getElementById('txCoinSelect');
-      const allSyms = ['USD', ...COINS_META.map(c => c.symbol)];
-      sel.innerHTML = allSyms.map(s => `<option value="${s}">${s} (${formatQty(userState.balances[s] || 0, s)})</option>`).join('');
-    }
-
-    function confirmTxAction() {
-      const sym = document.getElementById('txCoinSelect').value;
-      const amt = parseFloat(document.getElementById('txAmountInput').value) || 0;
-      if (amt <= 0) return showToast('Vui lòng nhập số lượng hợp lệ.');
-
-      const cur = userState.balances[sym] || 0;
-      if (txModalMode === 'deposit') {
-        userState.balances[sym] = Number((cur + amt).toFixed(8));
-        showToast(`Đã nạp ${formatQty(amt, sym)} ${sym} vào ví cá nhân.`);
+      if (state.wallet.connected && state.wallet.address) {
+        addrBox.textContent = `${state.wallet.provider || 'Wallet'}: ${state.wallet.address}`;
       } else {
-        if (amt > cur + 1e-8) return showToast(`Số dư ${sym} không đủ để rút.`);
-        userState.balances[sym] = Number((cur - amt).toFixed(8));
-        showToast(`Đã rút ${formatQty(amt, sym)} ${sym} khỏi ví cá nhân.`);
+        addrBox.textContent = 'Chưa gắn ví Web3';
       }
-      saveUserState();
-      closeTxModal();
-      renderWalletSection();
+
+      if (state.wallet.signature) {
+        sigBox.classList.remove('hidden');
+        sigBox.textContent = `Đã ký xác nhận (${state.wallet.signedAt || ''}): ${state.wallet.signature.slice(0, 26)}...`;
+      } else {
+        sigBox.classList.add('hidden');
+      }
     }
 
     // =========================================================================
-    // 10. TOAST & KHỞI CHẠY
+    // 5. GIAO DỊCH, SWAP, EARN, VÍ & ĐIỀU HƯỚNG
     // =========================================================================
-    let toastTimer = null;
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      if (!box) return;
-      box.textContent = msg;
-      box.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    let currentTab = 'home';
+    let assetClassFilter = 'all';
+    let selectedSubCat = 'Tất cả';
+    let tradeSym = 'BTC';
+    let tradeSide = 'buy';
+    let tradeChartType = 'candle';
+    let ioMode = 'deposit';
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab)?.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tab;
+        btn.className = btn.className.replace(/\b(bg-blue-600|text-white|bg-slate-100|text-slate-700|hover:bg-slate-200)\b/g, '').trim();
+        if (active) {
+          btn.classList.add('bg-blue-600', 'text-white');
+        } else {
+          btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+        }
+      });
+
+      renderPriceViews();
     }
 
-    function renderDynamicPriceViews() {
-      renderMarketHighlights();
-      renderMarketsTable();
-      renderSpotPanel();
-      updateSwapQuote();
-      renderEarnSection();
-      renderWalletSection();
+    function openMarketsFiltered(cls) {
+      setAssetClassFilter(cls);
+      switchTab('markets');
+    }
+
+    function setAssetClassFilter(cls) {
+      assetClassFilter = cls;
+      selectedSubCat = 'Tất cả';
+      document.querySelectorAll('.cls-btn').forEach(b => {
+        b.className = 'cls-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700';
+      });
+      const activeBtn = document.getElementById(cls === 'all' ? 'clsAllBtn' : cls === 'crypto' ? 'clsCryptoBtn' : 'clsStockBtn');
+      if (activeBtn) activeBtn.className = 'cls-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white';
+
+      renderSubCategories();
+      renderMarketsList();
+    }
+
+    function renderSubCategories() {
+      const pool = ASSETS.filter(a => assetClassFilter === 'all' || a.assetClass === assetClassFilter);
+      const cats = ['Tất cả', ...new Set(pool.map(a => a.category))];
+      document.getElementById('subCategoryBar').innerHTML = cats.map(c => `
+        <button onclick="selectSubCat('${c}')" class="px-3 py-1 rounded-full text-xs font-bold shrink-0 ${
+          c === selectedSubCat ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 border border-slate-200'
+        }">${c}</button>
+      `).join('');
+    }
+
+    function selectSubCat(c) {
+      selectedSubCat = c;
+      renderSubCategories();
+      renderMarketsList();
+    }
+
+    function renderTopBar() {
+      document.getElementById('profileIdBadge').textContent = profileId;
+      const wBtn = document.getElementById('headerWalletBtnText');
+      const wStatus = document.getElementById('walletSignStatus');
+
+      if (state.wallet.connected && state.wallet.address) {
+        const a = state.wallet.address;
+        wBtn.textContent = `${a.slice(0, 6)}...${a.slice(-4)}`;
+        wStatus.textContent = state.wallet.signature ? '• Đã ký xác nhận ví' : '• Đã gắn ví (chưa ký)';
+      } else {
+        wBtn.textContent = 'Kết nối & Ký ví';
+        wStatus.textContent = '';
+      }
+    }
+
+    function getTotalNetWorthUsd() {
+      let total = state.balances.USD || 0;
+      ASSETS.forEach(a => {
+        total += (state.balances[a.symbol] || 0) * getPrice(a.symbol);
+      });
+      EARN_ITEMS.forEach(e => {
+        total += (state.earn[e.id] || 0) * getPrice(e.sym);
+      });
+      return total;
+    }
+
+    function renderHome() {
+      document.getElementById('homeNetWorth').textContent = fmtMoney(getTotalNetWorthUsd());
+
+      document.getElementById('homeFoldersGrid').innerHTML = HOME_FOLDERS.map((f, idx) => `
+        <button onclick="HOME_FOLDERS[${idx}].action()" class="util-tile glass-card rounded-2xl p-3.5 text-left transition flex flex-col justify-between gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${f.grad} text-white flex items-center justify-center text-lg shadow-sm">
+            ${f.icon}
+          </div>
+          <div>
+            <div class="font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">${f.title}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${f.sub}</div>
+          </div>
+        </button>
+      `).join('');
+
+      const stocks = ASSETS.filter(a => a.assetClass === 'stock').slice(0, 4);
+      document.getElementById('homeStocksPreview').innerHTML = stocks.map(s => {
+        const p = prices[s.symbol] || { price: s.basePrice, change24h: s.change24h };
+        const up = p.change24h >= 0;
+        return `
+          <div onclick="openTrade('${s.symbol}')" class="cursor-pointer p-2 rounded-xl hover:bg-slate-50 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <img src="${s.logo}" alt="${s.symbol}" class="w-6 h-6 rounded-full object-cover bg-slate-100" />
+              <div>
+                <div class="font-extrabold">${s.symbol}</div>
+                <div class="text-[10px] text-slate-400">${s.category}</div>
+              </div>
+            </div>
+            <div class="text-right font-mono-num">
+              <div class="font-bold">${fmtMoney(p.price)}</div>
+              <div class="text-[10px] font-bold ${up ? 'text-emerald-600' : 'text-rose-600'}">${up ? '+' : ''}${p.change24h.toFixed(2)}%</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const cryptos = ASSETS.filter(a => a.assetClass === 'crypto').slice(0, 4);
+      document.getElementById('homeCryptoPreview').innerHTML = cryptos.map(c => {
+        const p = prices[c.symbol] || { price: c.basePrice, change24h: c.change24h };
+        const up = p.change24h >= 0;
+        return `
+          <div onclick="openTrade('${c.symbol}')" class="cursor-pointer p-2 rounded-xl hover:bg-slate-50 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <img src="${c.logo}" alt="${c.symbol}" class="w-6 h-6 rounded-full object-cover bg-slate-100" />
+              <div>
+                <div class="font-extrabold">${c.symbol}</div>
+                <div class="text-[10px] text-slate-400">${c.tech.split('•')[0]}</div>
+              </div>
+            </div>
+            <div class="text-right font-mono-num">
+              <div class="font-bold">${fmtMoney(p.price)}</div>
+              <div class="text-[10px] font-bold ${up ? 'text-emerald-600' : 'text-rose-600'}">${up ? '+' : ''}${p.change24h.toFixed(2)}%</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const wDetail = document.getElementById('homeWalletDetail');
+      if (state.wallet.connected && state.wallet.address) {
+        wDetail.textContent = `${state.wallet.provider || 'Ví'}: ${state.wallet.address}${state.wallet.signature ? ' • Đã ký xác nhận' : ''}`;
+      } else {
+        wDetail.textContent = 'Chưa kết nối ví Web3 — bấm Kết nối ví để chuyển ứng dụng.';
+      }
+    }
+
+    function renderMarketsList() {
+      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const rows = ASSETS.filter(a => {
+        const okClass = assetClassFilter === 'all' || a.assetClass === assetClassFilter;
+        const okCat = selectedSubCat === 'Tất cả' || a.category === selectedSubCat;
+        const okQ = !q || a.symbol.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || a.tech.toLowerCase().includes(q);
+        return okClass && okCat && okQ;
+      });
+
+      document.getElementById('marketsTableBody').innerHTML = rows.map(a => {
+        const p = prices[a.symbol] || { price: a.basePrice, change24h: a.change24h, mcap: a.mcap, series: [] };
+        const up = p.change24h >= 0;
+        const badgeClass = a.assetClass === 'stock'
+          ? 'bg-amber-100 text-amber-800'
+          : 'bg-blue-100 text-blue-800';
+        return `
+          <tr onclick="openTrade('${a.symbol}')" class="cursor-pointer hover:bg-blue-50/40 transition">
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2.5">
+                <img src="${a.logo}" alt="${a.symbol}" class="w-8 h-8 rounded-full object-cover bg-slate-100 border border-slate-200 shrink-0" />
+                <div>
+                  <div class="font-extrabold text-slate-900">${a.symbol}</div>
+                  <div class="text-xs text-slate-500">${a.name}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-3">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${a.assetClass === 'stock' ? 'Chứng khoán' : 'Crypto'}</span>
+            </td>
+            <td class="py-3 px-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">${a.tech}</span>
+            </td>
+            <td class="py-3 px-3 text-right font-mono-num font-bold">${fmtMoney(p.price)}</td>
+            <td class="py-3 px-3 text-right font-mono-num font-bold ${up ? 'text-emerald-600' : 'text-rose-600'}">${up ? '+' : ''}${p.change24h.toFixed(2)}%</td>
+            <td class="py-3 px-3 text-right font-mono-num text-slate-600 hidden md:table-cell">${fmtCompact(p.mcap)}</td>
+            <td class="py-3 px-3 hidden sm:table-cell"><div class="flex justify-center">${miniSpark(p.series, up)}</div></td>
+            <td class="py-3 px-3 text-right" onclick="event.stopPropagation()">
+              <button onclick="openTrade('${a.symbol}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white">Giao dịch</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function miniSpark(arr, up) {
+      if (!arr || arr.length < 2) return '';
+      const min = Math.min(...arr), max = Math.max(...arr), span = max - min || 1;
+      const pts = arr.map((v, i) => `${((i / (arr.length - 1)) * 84).toFixed(1)},${(26 - ((v - min) / span) * 20 - 3).toFixed(1)}`).join(' ');
+      return `<svg width="84" height="26"><polyline fill="none" stroke="${up ? '#059669' : '#e11d48'}" stroke-width="2" points="${pts}"/></svg>`;
+    }
+
+    function openTrade(sym) {
+      tradeSym = sym;
+      const sel = document.getElementById('tradeAssetSelect');
+      if (sel) sel.value = sym;
+      switchTab('trade');
+    }
+
+    function populateTradeSelect() {
+      const sel = document.getElementById('tradeAssetSelect');
+      sel.innerHTML = ASSETS.map(a => `<option value="${a.symbol}">${a.symbol} — ${a.name} (${a.assetClass === 'stock' ? 'Cổ phiếu' : 'Crypto'})</option>`).join('');
+      sel.value = tradeSym;
+    }
+
+    function onSelectTradeAsset(sym) {
+      tradeSym = sym;
+      renderTrade();
+    }
+
+    function setSide(s) {
+      tradeSide = s;
+      document.getElementById('btnBuy').className = s === 'buy' ? 'py-2 rounded-lg text-sm font-extrabold bg-emerald-600 text-white' : 'py-2 rounded-lg text-sm font-extrabold text-slate-600';
+      document.getElementById('btnSell').className = s === 'sell' ? 'py-2 rounded-lg text-sm font-extrabold bg-rose-600 text-white' : 'py-2 rounded-lg text-sm font-extrabold text-slate-600';
+      document.getElementById('btnSubmitTrade').className = s === 'buy' ? 'w-full py-3 rounded-xl text-sm font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 transition' : 'w-full py-3 rounded-xl text-sm font-extrabold text-white bg-rose-600 hover:bg-rose-700 transition';
+      document.getElementById('btnSubmitTrade').textContent = s === 'buy' ? `Mua ${tradeSym}` : `Bán ${tradeSym}`;
+      document.getElementById('tradeInputLabel').textContent = s === 'buy' ? 'Số tiền chi (USD)' : `Số lượng bán (${tradeSym})`;
+      document.getElementById('tradeAmtInput').value = '';
+      calcTradeEst();
+    }
+
+    function pctTrade(pct) {
+      const f = pct / 100;
+      document.getElementById('tradeAmtInput').value = tradeSide === 'buy'
+        ? ((state.balances.USD || 0) * f).toFixed(2)
+        : ((state.balances[tradeSym] || 0) * f).toFixed(5);
+      calcTradeEst();
+    }
+
+    function calcTradeEst() {
+      const amt = parseFloat(document.getElementById('tradeAmtInput')?.value) || 0;
+      const pr = getPrice(tradeSym);
+      document.getElementById('tradeBalLabel').textContent = tradeSide === 'buy'
+        ? `USD: ${fmtQty(state.balances.USD || 0, 'USD')}`
+        : `${tradeSym}: ${fmtQty(state.balances[tradeSym] || 0, tradeSym)}`;
+
+      if (tradeSide === 'buy') {
+        document.getElementById('tradeEstOut').textContent = `${fmtQty(pr > 0 ? amt / pr : 0, tradeSym)} ${tradeSym}`;
+      } else {
+        document.getElementById('tradeEstOut').textContent = `${fmtQty(amt * pr, 'USD')} USD`;
+      }
+    }
+
+    function submitTrade() {
+      const amt = parseFloat(document.getElementById('tradeAmtInput').value) || 0;
+      const pr = getPrice(tradeSym);
+      if (amt <= 0 || pr <= 0) return toast('Nhập số lượng hợp lệ.');
+
+      if (tradeSide === 'buy') {
+        if (amt > (state.balances.USD || 0) + 1e-8) return toast('Số dư USD không đủ.');
+        const qty = amt / pr;
+        state.balances.USD = Number(((state.balances.USD || 0) - amt).toFixed(6));
+        state.balances[tradeSym] = Number(((state.balances[tradeSym] || 0) + qty).toFixed(6));
+        state.history.unshift({ time: new Date().toLocaleTimeString('vi-VN'), desc: `MUA ${fmtQty(qty, tradeSym)} ${tradeSym} @ ${fmtMoney(pr)}` });
+        toast(`Đã mua ${fmtQty(qty, tradeSym)} ${tradeSym}.`);
+      } else {
+        if (amt > (state.balances[tradeSym] || 0) + 1e-8) return toast(`Số dư ${tradeSym} không đủ.`);
+        const usd = amt * pr;
+        state.balances[tradeSym] = Number(((state.balances[tradeSym] || 0) - amt).toFixed(6));
+        state.balances.USD = Number(((state.balances.USD || 0) + usd).toFixed(6));
+        state.history.unshift({ time: new Date().toLocaleTimeString('vi-VN'), desc: `BÁN ${fmtQty(amt, tradeSym)} ${tradeSym} → ${fmtMoney(usd)}` });
+        toast(`Đã bán ${fmtQty(amt, tradeSym)} ${tradeSym}.`);
+      }
+
+      state.history = state.history.slice(0, 30);
+      document.getElementById('tradeAmtInput').value = '';
+      saveState();
+      renderTrade();
+    }
+
+    function setTradeChartType(t) {
+      tradeChartType = t;
+      document.getElementById('cTypeCandle').className = t === 'candle' ? 'px-3 py-1 rounded-lg font-bold bg-blue-600 text-white' : 'px-3 py-1 rounded-lg font-bold bg-slate-100 text-slate-700';
+      document.getElementById('cTypeLine').className = t === 'line' ? 'px-3 py-1 rounded-lg font-bold bg-blue-600 text-white' : 'px-3 py-1 rounded-lg font-bold bg-slate-100 text-slate-700';
+      drawTradeCanvas();
+    }
+
+    function drawTradeCanvas() {
+      const canvas = document.getElementById('tradeCanvas');
+      if (!canvas || canvas.offsetParent === null) return;
+      const dpr = window.devicePixelRatio || 1;
+      const r = canvas.getBoundingClientRect();
+      canvas.width = r.width * dpr;
+      canvas.height = r.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const candles = prices[tradeSym]?.candles || [];
+      if (candles.length < 2) return;
+      const padL = 8, padR = 64, padT = 14, padB = 20;
+      const pw = r.width - padL - padR, ph = r.height - padT - padB;
+      const vals = candles.flatMap(c => [c.high, c.low]);
+      const min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
+      const yOf = v => padT + (1 - (v - min) / span) * ph;
+
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#64748b';
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (i / 4) * ph;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(r.width - padR, y); ctx.stroke();
+        ctx.fillText(fmtMoney(max - (i / 4) * span), r.width - padR + 6, y + 4);
+      }
+
+      if (tradeChartType === 'line') {
+        ctx.beginPath();
+        candles.forEach((c, i) => {
+          const x = padL + (i / (candles.length - 1)) * pw;
+          const y = yOf(c.close);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      } else {
+        const step = pw / candles.length;
+        const bw = Math.max(4, step * 0.55);
+        candles.forEach((c, i) => {
+          const cx = padL + i * step + step / 2;
+          const up = c.close >= c.open;
+          const col = up ? '#059669' : '#e11d48';
+          ctx.strokeStyle = col;
+          ctx.beginPath(); ctx.moveTo(cx, yOf(c.high)); ctx.lineTo(cx, yOf(c.low)); ctx.stroke();
+          const y1 = yOf(c.open), y2 = yOf(c.close);
+          ctx.fillStyle = col;
+          ctx.fillRect(cx - bw / 2, Math.min(y1, y2), bw, Math.max(2, Math.abs(y2 - y1)));
+        });
+      }
+    }
+
+    function renderTrade() {
+      const a = ASSET_MAP[tradeSym] || ASSETS[0];
+      const p = prices[a.symbol] || { price: a.basePrice, change24h: a.change24h };
+      const up = p.change24h >= 0;
+
+      document.getElementById('tradeLogo').src = a.logo;
+      document.getElementById('tradeTechTag').textContent = a.tech;
+      document.getElementById('tradeDesc').textContent = a.desc;
+      document.getElementById('tradePriceText').textContent = fmtMoney(p.price);
+      document.getElementById('tradeChangeText').textContent = `${up ? '+' : ''}${p.change24h.toFixed(2)}%`;
+      document.getElementById('tradeChangeText').className = `text-sm font-bold ${up ? 'text-emerald-600' : 'text-rose-600'}`;
+
+      calcTradeEst();
+      drawTradeCanvas();
+
+      document.getElementById('tradeHistoryBox').innerHTML = state.history.length
+        ? state.history.map(h => `<div class="flex justify-between p-2 rounded-xl bg-slate-50"><span>${h.desc}</span><span class="text-slate-400">${h.time}</span></div>`).join('')
+        : `<div class="text-slate-400 text-center py-3 font-sans">Chưa có giao dịch nào.</div>`;
+    }
+
+    // SWAP
+    function populateSwap() {
+      const all = ['USD', ...ASSETS.map(a => a.symbol)];
+      const opts = all.map(s => `<option value="${s}">${s} — ${ASSET_MAP[s]?.name || s}</option>`).join('');
+      const inS = document.getElementById('swapInSym');
+      const outS = document.getElementById('swapOutSym');
+      inS.innerHTML = opts; outS.innerHTML = opts;
+      inS.value = 'USD'; outS.value = 'NVDA';
+      calcSwap();
+    }
+
+    function flipSwap() {
+      const a = document.getElementById('swapInSym');
+      const b = document.getElementById('swapOutSym');
+      const t = a.value; a.value = b.value; b.value = t;
+      calcSwap();
+    }
+
+    function maxSwap() {
+      const s = document.getElementById('swapInSym').value;
+      document.getElementById('swapInAmt').value = state.balances[s] || 0;
+      calcSwap();
+    }
+
+    function calcSwap() {
+      const sIn = document.getElementById('swapInSym')?.value || 'USD';
+      const sOut = document.getElementById('swapOutSym')?.value || 'NVDA';
+      const amt = parseFloat(document.getElementById('swapInAmt')?.value) || 0;
+      document.getElementById('swapFromBal').textContent = `${fmtQty(state.balances[sIn] || 0, sIn)} ${sIn}`;
+      document.getElementById('swapToBal').textContent = `${fmtQty(state.balances[sOut] || 0, sOut)} ${sOut}`;
+
+      const pIn = getPrice(sIn), pOut = getPrice(sOut);
+      if (sIn === sOut || amt <= 0 || pIn <= 0 || pOut <= 0) {
+        document.getElementById('swapOutAmt').value = '';
+        return;
+      }
+      document.getElementById('swapOutAmt').value = fmtQty((amt * pIn) / pOut, sOut);
+    }
+
+    function runSwap() {
+      const sIn = document.getElementById('swapInSym').value;
+      const sOut = document.getElementById('swapOutSym').value;
+      const amt = parseFloat(document.getElementById('swapInAmt').value) || 0;
+      if (sIn === sOut) return toast('Chọn 2 tài sản khác nhau.');
+      if (amt <= 0 || amt > (state.balances[sIn] || 0) + 1e-8) return toast('Số dư không đủ.');
+
+      const out = (amt * getPrice(sIn)) / getPrice(sOut);
+      state.balances[sIn] = Number(((state.balances[sIn] || 0) - amt).toFixed(6));
+      state.balances[sOut] = Number(((state.balances[sOut] || 0) + out).toFixed(6));
+      state.history.unshift({ time: new Date().toLocaleTimeString('vi-VN'), desc: `SWAP ${fmtQty(amt, sIn)} ${sIn} → ${fmtQty(out, sOut)} ${sOut}` });
+      document.getElementById('swapInAmt').value = '';
+      saveState();
+      calcSwap();
+      toast(`Hoán đổi thành công sang ${fmtQty(out, sOut)} ${sOut}!`);
+    }
+
+    // EARN
+    function renderEarn() {
+      let sumUsd = 0;
+      EARN_ITEMS.forEach(e => { sumUsd += (state.earn[e.id] || 0) * getPrice(e.sym); });
+      document.getElementById('earnTotalUsd').textContent = fmtMoney(sumUsd);
+
+      document.getElementById('earnGrid').innerHTML = EARN_ITEMS.map(e => {
+        const meta = ASSET_MAP[e.sym] || { logo: '' };
+        const st = state.earn[e.id] || 0;
+        const av = state.balances[e.sym] || 0;
+        return `
+          <div class="glass-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <img src="${meta.logo}" alt="${e.sym}" class="w-8 h-8 rounded-full object-cover bg-slate-100" />
+                <div>
+                  <div class="font-extrabold text-sm">${e.sym}</div>
+                  <div class="text-[11px] text-slate-500">Gửi: ${fmtQty(st, e.sym)} • Ví: ${fmtQty(av, e.sym)}</div>
+                </div>
+              </div>
+              <span class="text-sm font-extrabold font-mono-num text-emerald-600">${e.apr}% APR</span>
+            </div>
+            <div class="flex gap-2">
+              <input id="eIn-${e.id}" type="number" step="any" min="0" placeholder="Số lượng" class="w-full px-3 py-2 rounded-xl text-xs font-mono-num bg-slate-50 border border-slate-200" />
+              <button onclick="doEarn('${e.id}', true)" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white">Gửi</button>
+              <button onclick="doEarn('${e.id}', false)" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800">Rút</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function doEarn(id, isDeposit) {
+      const item = EARN_ITEMS.find(x => x.id === id);
+      const amt = parseFloat(document.getElementById('eIn-' + id)?.value) || 0;
+      if (!item || amt <= 0) return toast('Nhập số lượng hợp lệ.');
+      if (isDeposit) {
+        if (amt > (state.balances[item.sym] || 0) + 1e-8) return toast('Số dư không đủ.');
+        state.balances[item.sym] = Number(((state.balances[item.sym] || 0) - amt).toFixed(6));
+        state.earn[id] = Number(((state.earn[id] || 0) + amt).toFixed(6));
+      } else {
+        if (amt > (state.earn[id] || 0) + 1e-8) return toast('Số đang gửi không đủ.');
+        state.earn[id] = Number(((state.earn[id] || 0) - amt).toFixed(6));
+        state.balances[item.sym] = Number(((state.balances[item.sym] || 0) + amt).toFixed(6));
+      }
+      document.getElementById('eIn-' + id).value = '';
+      saveState();
+      renderEarn();
+      toast('Đã cập nhật gói Sinh lời.');
+    }
+
+    // WALLET & IO
+    function renderWallet() {
+      document.getElementById('walletTotalUsd').textContent = fmtMoney(getTotalNetWorthUsd());
+      document.getElementById('walletConnSummary').textContent = state.wallet.connected
+        ? `${state.wallet.provider || 'Wallet'}: ${state.wallet.address}${state.wallet.signature ? ' • Chữ ký hợp lệ' : ''}`
+        : 'Chưa liên kết ví Web3';
+
+      const syms = ['USD', ...ASSETS.map(a => a.symbol)];
+      document.getElementById('walletTableBody').innerHTML = syms
+        .filter(s => (state.balances[s] || 0) > 0 || s === 'USD' || s === 'BTC' || s === 'NVDA')
+        .map(s => {
+          const m = ASSET_MAP[s] || { name: s, logo: '' };
+          const bal = state.balances[s] || 0;
+          const pr = getPrice(s);
+          return `
+            <tr>
+              <td class="py-2.5">
+                <div class="flex items-center gap-2">
+                  <img src="${m.logo}" alt="${s}" class="w-7 h-7 rounded-full object-cover bg-slate-100" />
+                  <span class="font-extrabold font-sans">${s}</span>
+                  <span class="text-xs text-slate-400 font-sans">${m.name}</span>
+                </div>
+              </td>
+              <td class="py-2.5 text-right font-bold">${fmtQty(bal, s)}</td>
+              <td class="py-2.5 text-right text-slate-500">${fmtMoney(pr)}</td>
+              <td class="py-2.5 text-right font-extrabold">${fmtMoney(bal * pr)}</td>
+            </tr>
+          `;
+        }).join('');
+    }
+
+    function openDeposit() { ioMode = 'deposit'; openIo('Nạp tài sản vào hồ sơ'); }
+    function openWithdraw() { ioMode = 'withdraw'; openIo('Rút tài sản khỏi hồ sơ'); }
+
+    function openIo(title) {
+      document.getElementById('ioTitle').textContent = title;
+      const syms = ['USD', ...ASSETS.map(a => a.symbol)];
+      document.getElementById('ioAssetSel').innerHTML = syms.map(s => `<option value="${s}">${s} (${fmtQty(state.balances[s] || 0, s)})</option>`).join('');
+      document.getElementById('ioAmtInput').value = '';
+      document.getElementById('ioModal').classList.remove('hidden');
+    }
+
+    function closeIoModal() { document.getElementById('ioModal').classList.add('hidden'); }
+
+    function confirmIo() {
+      const s = document.getElementById('ioAssetSel').value;
+      const amt = parseFloat(document.getElementById('ioAmtInput').value) || 0;
+      if (amt <= 0) return toast('Nhập số lượng hợp lệ.');
+      if (ioMode === 'deposit') {
+        state.balances[s] = Number(((state.balances[s] || 0) + amt).toFixed(6));
+        toast(`Đã nạp ${fmtQty(amt, s)} ${s}.`);
+      } else {
+        if (amt > (state.balances[s] || 0) + 1e-8) return toast('Số dư không đủ.');
+        state.balances[s] = Number(((state.balances[s] || 0) - amt).toFixed(6));
+        toast(`Đã rút ${fmtQty(amt, s)} ${s}.`);
+      }
+      saveState();
+      closeIoModal();
+      renderPriceViews();
+    }
+
+    let toastT = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastT);
+      toastT = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function renderPriceViews() {
+      renderTopBar();
+      renderHome();
+      renderMarketsList();
+      renderTrade();
+      calcSwap();
+      renderEarn();
+      renderWallet();
     }
 
     function renderAll() {
-      renderProfileBanner();
-      renderCategoryFilters();
-      populateTradeCoinSelect();
-      populateSwapSelects();
-      renderSwapHistory();
-      renderDynamicPriceViews();
+      renderSubCategories();
+      populateTradeSelect();
+      populateSwap();
+      renderWeb3WalletOptions();
+      renderPriceViews();
     }
 
-    // Khởi tạo ngay
-    initFallbackMarketData();
-    applyTheme();
+    // Khởi tạo
+    initPrices();
     renderAll();
-    switchTab('markets');
-    refreshPrices(false);
+    switchTab('home');
+    refreshAllPrices(false);
 
-    // Đồng bộ giá thật CoinGecko mỗi 30 giây & nhịp biến động trực tiếp mỗi 2.5 giây
-    setInterval(() => refreshPrices(false), 30000);
-    setInterval(() => {
-      nudgeLiveTick();
-      renderDynamicPriceViews();
-    }, 2500);
+    // Nếu người dùng vừa xác nhận ví và quay trở lại trang qua URL redirect
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('wallet_return') === '1') {
+      openWalletModal();
+      toast('Đã quay lại NOVA X — hãy bấm "Ký xác nhận ngay" để hoàn tất.');
+    }
 
-    window.addEventListener('resize', () => {
-      if (activeTab === 'trade') drawSpotChart();
-    });
+    setInterval(() => refreshAllPrices(false), 30000);
+    setInterval(() => { tickPrices(); renderPriceViews(); }, 2500);
+    window.addEventListener('resize', () => { if (currentTab === 'trade') drawTradeCanvas(); });
   </script>
 </body>
 </html>
